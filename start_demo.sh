@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
+export PROJ_NETWORK=OFF
+export PYTHONUTF8=1
 cd "$(dirname "$0")"
 if [ ! -x .venv/bin/python ]; then
   command -v python3.12 >/dev/null || { echo 'Please install CPython 3.12 first.'; exit 1; }

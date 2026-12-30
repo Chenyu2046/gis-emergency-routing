@@ -2,6 +2,7 @@
 Rendered visual review is an independent human/agent operation, indicated only when performed.
 """
 import argparse,hashlib,json,math,zipfile,re
+from xml.etree import ElementTree as ET
 from pathlib import Path
 from pptx import Presentation
 
@@ -27,7 +28,28 @@ def verify(file,kind,receipt,visual_reviewed):
         media=[n for n in z.namelist() if n.startswith('ppt/media/')]
         assert (len(media)==0 if kind=='public' else len(media)>=8)
         notes=[n for n in z.namelist() if re.fullmatch(r'ppt/notesSlides/notesSlide\d+\.xml',n)];assert len(notes)==20
-    return {'kind':kind,'sha256':sha,'bytes':r['byteCount'],'slides':20,'native_charts':4,'native_tables':3,'media_parts':len(media),'package_findings':0,'layout_findings':0,'reimport_pass':True,'chart_validation_pass':True,'all_slides_rendered_and_visual_reviewed':visual_reviewed,'claim_boundary':'Structural validation and reviewed render, if marked; not Microsoft PowerPoint hardware execution.'}
+        # Headline numbers and native table labels must also match experiment
+        # sources; chart values alone are not enough to validate a whole deck.
+        def slide_text(i):
+            e=ET.fromstring(z.read(f'ppt/slides/slide{i}.xml'))
+            return '\n'.join(x.text for x in e.iter() if x.tag.endswith('}t') and x.text)
+        qa=json.loads(Path('experiments/published/course_topology_audit.json').read_text())['mode_topology']
+        h=json.loads(Path('experiments/published/ground_failure_inventory_audit.json').read_text())['demo_drive_aggregate']
+        c=json.loads(Path('experiments/published/candidate_site_review.json').read_text())['scenario_results'];base=next(x for x in c if x['k']==6 and x['threshold_s']==900 and x['scenario']=='baseline_all');strict=next(x for x in c if x['k']==6 and x['threshold_s']==900 and x['scenario'].endswith('80pct_sampled_slope_le10deg'))
+        n=int(re.search(r'(\d+) passed',Path('experiments/published/final_pytest.txt').read_text()).group(1))
+        browsers=[json.loads(Path('experiments/published/'+p).read_text()) for p in ('final_browser_checks.json','browser_state_regression_p16.json','browser_ground_failure_p16.json','browser_candidate_p16.json')]
+        count=sum(len(b['checks']) for b in browsers)
+        tokens={2:[f"{scenarios[1]['drive_network_time_s']-scenarios[0]['drive_network_time_s']:.2f} s",f"+{scenarios[2]['reselected_coverage_pct']-scenarios[2]['fixed_coverage_pct']:.2f} pp"],
+                8:[f"{qa['drive']['directed_edges']:,}",f"{qa['walk']['directed_edges']:,}",f"{qa['drive']['undirected_physical_segments']:,}",f"{qa['walk']['undirected_physical_segments']:,}"],
+                12:[f"{scenarios[0]['fixed_covered_population']:,.0f}",f"{scenarios[0]['fixed_coverage_pct']:.2f}%",f"{scenarios[0]['population_total']:,.2f}"],
+                15:[f"{h['baseline_time_s']/60:.1f} min",f"{h['blocked_time_s']/60:.1f} min",f"{h['baseline_edge_count']} 条",f"{h['blocked_edge_count']} 条"],
+                17:[f"{base['coverage_rate_pct']:.2f}%",f"{strict['coverage_rate_pct']:.2f}%",f"{base['covered_population']:,.0f}",f"{strict['covered_population']:,.0f}"],
+                19:[f"{sum(x['combinations'] for x in sens['exhaustive_checks']):,}",f"{json.loads(Path('experiments/published/independent_coverage_oracle.json').read_text())['actual_boolean_decisions']:,}"],
+                20:[f"{n} / {n}",str(count),'真实浏览器','Windows 实机']}
+        for i,values in tokens.items():
+            txt=slide_text(i)
+            for value in values:assert value in txt,(i,value)
+    return {'kind':kind,'sha256':sha,'bytes':r['byteCount'],'slides':20,'native_charts':4,'native_tables':3,'media_parts':len(media),'package_findings':0,'layout_findings':0,'reimport_pass':True,'chart_validation_pass':True,'headline_and_native_table_value_validation_pass':True,'all_slides_rendered_and_visual_reviewed':visual_reviewed,'claim_boundary':'Structural validation and reviewed render, if marked; not Microsoft PowerPoint hardware execution.'}
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--kind',choices=('public','private'),required=True);p.add_argument('--pptx',type=Path,required=True);p.add_argument('--receipt',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--visual-reviewed',action='store_true');a=p.parse_args()
     r=verify(a.pptx,a.kind,a.receipt,a.visual_reviewed);a.out.write_text(json.dumps(r,indent=2)+'\n');print(r)

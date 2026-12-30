@@ -9,7 +9,7 @@ from pathlib import Path
 def run(out,log):
     src=Path.cwd();out.parent.mkdir(parents=True,exist_ok=True);log.parent.mkdir(parents=True,exist_ok=True)
     if not (src/'data/processed/emergency_data.gpkg').is_file():raise FileNotFoundError('authorized real database is required')
-    with tempfile.TemporaryDirectory(prefix='gis-clean-runtime-') as tmp:
+    with tempfile.TemporaryDirectory(prefix='gis-clean-runtime 中文 空格-') as tmp:
         root=Path(tmp)
         for d in ('backend/app','data/processed','data/private_input','frontend/dist','scripts','config'):
             if not (src/d).is_dir():continue
@@ -78,7 +78,7 @@ def run(out,log):
                 cand=next(f['properties']['fac_id'] for f in m['facilities_geojson']['features'] if f['properties']['selection_eligible'])
                 iso=get('/api/v1/service-area/isochrone',{'facility_id':cand,'thresholds_sec':[300,600,900],'include_reachable_edges':False});assert len(iso['statistics'])==3
                 opt=get('/api/v1/siting/mclp',{'k':3,'service_threshold_sec':600,'include_geometries':False,'include_demands':False});assert math.isclose(opt['coverage_rate_pct'],7.269676972088221,abs_tol=1e-9)
-                result={'status':'PASS','host':'Linux CPU x86_64 CPython 3.12','fresh_environment_no_inherited_site_packages':True,'source_raw_not_present':True,'dev_dependencies_absent':True,'install_and_start_ready_ms':ready_ms,'pip_check':check.stdout.strip(),'installed_distributions':versions['packages'],'database_sha256':hashlib.sha256((root/'data/processed/emergency_data.gpkg').read_bytes()).hexdigest(),'route_time_s':a['summary']['network_time_s'],'detour_time_s':b['summary']['network_time_s'],'coverage_pct':opt['coverage_rate_pct'],'actual_http_checks':['health','index','meta','roads','population','terrain_slope','route','detour','isochrone','siting']+water_check+history_checks+candidate_checks,'claim_boundary':'Actual clean Linux first-install and launcher, no Windows hardware execution; public PyPI was used for dependency installation.'}
+                result={'status':'PASS','host':'Linux CPU x86_64 CPython 3.12','fresh_environment_no_inherited_site_packages':True,'unicode_and_space_install_path_verified':True,'source_raw_not_present':True,'dev_dependencies_absent':True,'install_and_start_ready_ms':ready_ms,'pip_check':check.stdout.strip(),'installed_distributions':versions['packages'],'database_sha256':hashlib.sha256((root/'data/processed/emergency_data.gpkg').read_bytes()).hexdigest(),'route_time_s':a['summary']['network_time_s'],'detour_time_s':b['summary']['network_time_s'],'coverage_pct':opt['coverage_rate_pct'],'actual_http_checks':['health','index','meta','roads','population','terrain_slope','route','detour','isochrone','siting']+water_check+history_checks+candidate_checks,'claim_boundary':'Actual clean Linux first-install and launcher, no Windows hardware execution; public PyPI was used for dependency installation.'}
                 out.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))
             finally:
                 try:os.killpg(process.pid,signal.SIGTERM)

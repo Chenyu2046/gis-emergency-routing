@@ -1,7 +1,7 @@
 {
   "kind": "public",
-  "sha256": "b8ca32c263f13308daa4203acfb18a40b2b8cc0801455aa0489417f9c62bc595",
-  "bytes": 158469,
+  "sha256": "2fa143483f6b86d5b17d1398a3abd50c82dec896346699b3884018cf6a04cd61",
+  "bytes": 158514,
   "slides": 20,
   "native_charts": 4,
   "native_tables": 3,
@@ -10,6 +10,7 @@
   "layout_findings": 0,
   "reimport_pass": true,
   "chart_validation_pass": true,
+  "headline_and_native_table_value_validation_pass": true,
   "all_slides_rendered_and_visual_reviewed": true,
   "claim_boundary": "Structural validation and reviewed render, if marked; not Microsoft PowerPoint hardware execution."
 }

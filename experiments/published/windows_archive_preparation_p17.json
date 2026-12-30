@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "actual_wheel_count": 31,
+  "archive_sha256": "7fb6468d6e09d25e9a433c3d4bd961e751e1bac784bde3fe66db2884ca027791",
+  "pinned_lock_match": true,
+  "actual_all_wheel_sha256_verified": true,
+  "unicode_space_path_extraction_test": true,
+  "reuse_verified": true,
+  "target_no_index_resolution_pass": true,
+  "target": "CPython 3.12 win_amd64",
+  "synthetic_safety_and_static_batch_test_count": 5,
+  "static_batch_contract_pass": true,
+  "windows_native_execution": false,
+  "claim_boundary": "Actual archive extraction and target dependency resolution on Linux; no physical Windows installation or execution."
+}
