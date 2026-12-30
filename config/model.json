@@ -1,0 +1,31 @@
+{
+  "dataset_version": "dujiangyan-20261201-worldpop2025-copdem2021",
+  "study_area": "四川省都江堰市城区及龙门山前缘（教学研究范围）",
+  "bbox": [
+    103.58,
+    30.96,
+    103.7,
+    31.05
+  ],
+  "buffer": [
+    103.565,
+    30.95,
+    103.715,
+    31.06
+  ],
+  "epsg": 32648,
+  "snap_max_m": 300,
+  "walk_access_kmh": 4.5,
+  "slope_sample_m": 30,
+  "terrain_slope_low": 8,
+  "terrain_slope_high": 15,
+  "risk_fuel_industry_m": [
+    150,
+    300
+  ],
+  "risk_water_m": [
+    50,
+    120
+  ],
+  "isochrone_buffer_m": 80
+}

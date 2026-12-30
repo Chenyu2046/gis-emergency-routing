@@ -1,0 +1,20 @@
+# API 契约 v1.1
+
+统一前缀 /api/v1；数据版本和模式图来自实际 GPKG。响应 {"code":0,"message":"ok","data":{...}}，不可达 code=2001（200，空路线，代价null）；非法参数400/422、缺失数据503。所有 GeoJSON lon,lat、EPSG:4326。
+
+| 方法 | 路径 | 请求/响应主要字段 |
+|---|---|---|
+| GET | /network/meta | 真实双模式统计、研究区、设施/环境图层、候选数、人口分母、demo |
+| GET | /network/roads?network_mode=drive | 物理 segment_id、对应 edge_ids、road_class、risk_proxy_level |
+| GET | /network/pick?lon=...&lat=...&network_mode=drive&radius_m=... | 地图点选后端空间索引拾取合法物理段，规避 Canvas 遮挡；返回 segment_id、edge_ids、distance_m |
+| GET | /network/population | demand_id、格人口、吸附状态 |
+| POST | /route/plan | origin/destination、network_mode、algorithm、impedance；返回 snapped_origin/destination、route_geojson、summary、metrics |
+| POST | /service-area/isochrone | center 或 facility_id、network_mode、direction、thresholds_sec；返回截断可达线、近似等时圈及网络覆盖统计 |
+| POST | /siting/mclp | k、service_threshold_sec、walk、candidate_ids(可选)、include_geometries/include_demands；返回固定分母、覆盖、轮次、选址点与需求状态 |
+| POST | /scenario/compare | route_request 和/或 siting_request（不含内嵌场景），外层共用场景；基线/受阻路线及沿用原址/重选址数据 |
+
+所有 POST 分析场景字段：blocked_segment_ids（物理段双向关闭）、blocked_edge_ids（单向关闭）、damage_factors（edge_id→0<factor≤1）、avoid_polygons（GeoJSON 多边形）。已阻断优先于降速。无关模式物理段报告不适用；未知 ID 拒绝。点吸附最大距离300m，可从 meta 查配置。walk 的估计总时长含接驳，drive 报告网络时长。
+
+Siting 固定总人口为有效原始格网权重总和，未吸附仍计入分母；候选37个初筛实际构图后37个可吸附，仍非官方认定设施。isochrone 几何为近似展示面，不按包含点面积统计网络覆盖。
+
+所有实现使用请求级不可变图，不自动修改全局基础权重。详情由 FastAPI 自动生成 /docs，示例“加载示例路线”来自私有真实实验 demo.json（可用命令重新生成）。
