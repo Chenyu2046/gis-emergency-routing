@@ -1,6 +1,6 @@
 """Delivery integrity and startup preflight; no third-party imports for hash checks."""
 from __future__ import annotations
-import argparse,hashlib,importlib,importlib.metadata,platform,re,sqlite3,sys
+import argparse,hashlib,importlib,importlib.metadata,platform,re,sqlite3,struct,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -28,8 +28,8 @@ def check_hash_manifest(root):
 def check_runtime(root):
     problems=[]
     print('Python:',sys.version.split()[0],platform.system(),platform.machine())
-    if sys.version_info[:2]!=(3,12):problems.append('This delivery was tested on Python 3.12. Use a 64-bit CPython 3.12 environment before installing pinned dependencies.')
-    for mod in ('fastapi','uvicorn','pydantic','geopandas','rasterio','scipy','pyproj','shapely','networkx','numpy','pyogrio'):
+    if sys.version_info[:2]!=(3,12) or struct.calcsize('P')!=8:problems.append('This delivery was tested on Python 3.12. Use a 64-bit CPython 3.12 environment before installing pinned dependencies.')
+    for mod in ('fastapi','uvicorn','pydantic','geopandas','rasterio','scipy','pyproj','shapely','networkx','numpy','pyogrio','PIL'):
         try:importlib.import_module(mod)
         except Exception as e:problems.append(f'import {mod}: {e}')
     gpkg=root/'data/processed/emergency_data.gpkg';raw=root/'data/raw/metadata.md'

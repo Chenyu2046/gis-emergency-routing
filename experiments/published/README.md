@@ -15,3 +15,14 @@
 - `runtime_p7.json`：同源数据库AB/BA/AB三对，静态GeoJSON及完整等时圈语义全一致；路线中位数轻微回退，不作全部加速声明。
 - `endpoint_gap_summary.json`：真实非边界度1节点0.5/1/3/5m邻近非关联物理段的聚合诊断，不自动连线、不公开坐标与ID。
 - 合成7节点手算图见 `docs/hand_calculation.md`，不是实际研究区道路。
+
+## P8 新实测证据
+- `model_uncertainty.json`：真实空间投影误差/坡度复采样/边权重算、缓冲阈值边界差异，实际240对OD模型反事实和6组接驳假设敏感性；非现场观测值。
+- `windows_runtime_wheel_verification.json`：真实下载31个Win64 CPython3.12 wheel并核对官方PyPI SHA、内部RECORD、兼容标签与独立Windows依赖标记闭包；单独离线运行依赖包不公开，目标--no-index dry-run不等于Windows实体安装。
+
+- `turn_restriction_audit.json`：实际唯一no_u_turn正权互逆环的源/生产图独立审查，真实480次搜索及440可达路线的验证；不是一般转向法规。
+- `endurance_p8.json`：4客户端10周期120次真实HTTP混合请求，均与空闲基准语义等值；额外37候选60min统计、60min单级等时圈均实际通过，资源峰值与负载耗时如实记录。
+
+- `endurance_p8_long.json`：4客户端60轮720真实HTTP请求、167.106秒，语义完全一致且基线不变；六级最大阈值真实正确但41.88秒/21.15MB/峰值930.53MiB，保留这个负向极限几何事实。
+
+- `clean_linux_runtime.json`：真正新venv从PyPI安装精简运行依赖、实际launch和10个HTTP；独立证明演示不依赖已有开发环境或原始数据。

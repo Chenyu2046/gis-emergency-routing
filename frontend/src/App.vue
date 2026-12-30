@@ -113,6 +113,8 @@ function polygonIssue(points){
 }
 function undoPolygonPoint(){drawPoints.value=drawPoints.value.slice(0,-1);problem.value='';drawPolygons()}
 function finishPolygon(){
+  if(polygons.value.length>=20){problem.value='最多保存20个避灾区域，请清空现有情景后重绘。';return}
+  const total=polygons.value.reduce((a,p)=>a+p.coordinates[0].length,0)+drawPoints.value.length+1;if(total>4096){problem.value='全部避灾区域顶点超出4096个坐标位置，请简化或清空。';return}
   const issue=polygonIssue(drawPoints.value);if(issue){problem.value=issue;return}
   const pts=drawPoints.value.map(p=>[p.lon,p.lat]);pts.push(pts[0])
   polygons.value=[...polygons.value,{type:'Polygon',coordinates:[pts]}];drawPoints.value=[];intent.value='';map.getContainer().style.cursor='';drawPolygons()
@@ -134,7 +136,7 @@ async function onMapClick(e){
     try{const point=map.latLngToContainerPoint(e.latlng);const near=map.containerPointToLatLng([point.x+7,point.y]);const radius=Math.max(5,Math.min(100,map.distance(e.latlng,near)));const selected=await api('/network/pick?network_mode='+requestedMode+'&lon='+p.lon+'&lat='+p.lat+'&radius_m='+radius);if(v!==pickVersion||dead||mode.value!==requestedMode||intent.value!==requestedIntent)return;problem.value='';if(requestedIntent==='damage')toggleDamage(selected.segment_id);else toggleBlock(selected.segment_id)}catch(err){if(v===pickVersion&&!dead)problem.value=err.message}
     return
   }
-  if(intent.value==='polygon'){if(!inside(p,meta.value?.routing_buffer_wgs84)){problem.value='请在路由缓冲边界内绘制避灾区域。';return}problem.value='';drawPoints.value=[...drawPoints.value,p];drawPolygons();return}
+  if(intent.value==='polygon'){if(drawPoints.value.length>=511){problem.value='最多添加511个不同顶点（另1个闭合点），请撤销或确认。';return}if(!inside(p,meta.value?.routing_buffer_wgs84)){problem.value='请在路由缓冲边界内绘制避灾区域。';return}problem.value='';drawPoints.value=[...drawPoints.value,p];drawPolygons();return}
   if(['origin','destination','center'].includes(intent.value)&&!inside(p,meta.value?.bbox_wgs84)){problem.value='请在深色虚线研究区范围内点选位置。';return}
   problem.value=''
   if(intent.value==='origin'){origin.value=p;changedOD()}

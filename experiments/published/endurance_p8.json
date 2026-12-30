@@ -1,0 +1,146 @@
+{
+  "status": "PASS",
+  "database_sha256": "117b132866f88d29255f7593661a05b225edae0bec975d92d55641848b6585a7",
+  "cycles": 10,
+  "workers": 4,
+  "mixed_actual_requests": 120,
+  "mixed_duration_s": 24.924511980000716,
+  "mixed_throughput_req_s": 4.814537596414618,
+  "all_semantic_results_equal_to_idle_reference": true,
+  "logic_invariant_baseline_restored_after_stress": true,
+  "process_resources": {
+    "ready": {
+      "ms": 11894.538927000212,
+      "rss_mib": 436.2578125,
+      "fds": 11,
+      "threads": 19
+    },
+    "warmed": {
+      "elapsed_s": 15.246481417999348,
+      "rss_mib": 460.515625,
+      "fds": 11,
+      "threads": 19
+    },
+    "quiescent": {
+      "elapsed_s": 51.95983508900008,
+      "rss_mib": 520.4609375,
+      "fds": 10,
+      "threads": 21
+    }
+  },
+  "peak": {
+    "rss_mib": 520.4609375,
+    "fds": 15,
+    "threads": 21
+  },
+  "latency_by_case": {
+    "roads_drive": {
+      "n": 10,
+      "idle_ms_single": 240.355322999676,
+      "mixed_latency_ms_p50": 569.3856949997098,
+      "mixed_latency_ms_p95": 1698.7427605001355,
+      "max_ms": 1752.7956220001215
+    },
+    "roads_walk": {
+      "n": 10,
+      "idle_ms_single": 190.23825300064345,
+      "mixed_latency_ms_p50": 936.0621710002306,
+      "mixed_latency_ms_p95": 1826.3114606997983,
+      "max_ms": 2042.3379539997768
+    },
+    "population": {
+      "n": 10,
+      "idle_ms_single": 34.27229200042348,
+      "mixed_latency_ms_p50": 245.5606259995875,
+      "mixed_latency_ms_p95": 655.4162136498232,
+      "max_ms": 751.0171489993809
+    },
+    "route_base": {
+      "n": 10,
+      "idle_ms_single": 24.458451000100467,
+      "mixed_latency_ms_p50": 54.85579949981911,
+      "mixed_latency_ms_p95": 341.3460762502836,
+      "max_ms": 366.09402200065233
+    },
+    "route_closure": {
+      "n": 10,
+      "idle_ms_single": 27.952882000136015,
+      "mixed_latency_ms_p50": 86.79406349983765,
+      "mixed_latency_ms_p95": 684.9416787496916,
+      "max_ms": 884.0189089996784
+    },
+    "route_damage": {
+      "n": 10,
+      "idle_ms_single": 14.951642999221804,
+      "mixed_latency_ms_p50": 246.46955599973808,
+      "mixed_latency_ms_p95": 478.13065374971285,
+      "max_ms": 544.873125999402
+    },
+    "route_walk": {
+      "n": 10,
+      "idle_ms_single": 5.277201999888348,
+      "mixed_latency_ms_p50": 214.18264499970974,
+      "mixed_latency_ms_p95": 633.5295982498791,
+      "max_ms": 697.0853009997882
+    },
+    "iso_inbound_light": {
+      "n": 10,
+      "idle_ms_single": 62.61083499975939,
+      "mixed_latency_ms_p50": 534.4258149998495,
+      "mixed_latency_ms_p95": 781.2603010999281,
+      "max_ms": 811.7680069999551
+    },
+    "iso_outbound_light": {
+      "n": 10,
+      "idle_ms_single": 305.6041709996862,
+      "mixed_latency_ms_p50": 662.3352705000798,
+      "mixed_latency_ms_p95": 932.177356549755,
+      "max_ms": 983.5633610000514
+    },
+    "siting": {
+      "n": 10,
+      "idle_ms_single": 44.78112299966597,
+      "mixed_latency_ms_p50": 409.8870305001583,
+      "mixed_latency_ms_p95": 640.0739846502801,
+      "max_ms": 673.3497490004083
+    },
+    "compare": {
+      "n": 10,
+      "idle_ms_single": 125.49950499942497,
+      "mixed_latency_ms_p50": 487.2588644998359,
+      "mixed_latency_ms_p95": 903.6912104499604,
+      "max_ms": 1005.4858809999132
+    },
+    "invalid": {
+      "n": 10,
+      "idle_ms_single": 2.4415070001850836,
+      "mixed_latency_ms_p50": 79.56660550007655,
+      "mixed_latency_ms_p95": 382.0106731998746,
+      "max_ms": 499.3476259996896
+    }
+  },
+  "largest_supported_siting_stats": {
+    "k": 37,
+    "threshold_sec": 3600,
+    "coverage_rate_pct": 97.2157049103785,
+    "elapsed_ms": 974.2809859999397,
+    "response_bytes": 48338
+  },
+  "largest_single_isochrone_threshold": {
+    "threshold_sec": 3600,
+    "statistics": [
+      {
+        "threshold_sec": 3600.0,
+        "area_km2": 92.05643398761364,
+        "reachable_nodes": 14756,
+        "reachable_edge_count": 28353,
+        "complete_edge_count": 28353,
+        "covered_population": null,
+        "direction": "outbound"
+      }
+    ],
+    "elapsed_ms": 2749.250994000249,
+    "response_bytes": 1136410
+  },
+  "claim_boundary": "Real local single-process course workload. No production, physical Windows or indefinite leak-free guarantee. Peak includes a max-threshold service area; post-warm RSS may retain allocator pages."
+}

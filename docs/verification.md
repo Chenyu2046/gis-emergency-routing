@@ -29,3 +29,8 @@ Windows 原生主机尚未现场运行；首次安装 Python 包需要联网，�
 
 ## P7 最终实测局部关卡
 实际完整私有数据33项测试全部通过（23.45s，两依赖警告，无skip），34条真实Chromium操作记录均通过、0对外网络请求、0JS异常。源地形栅格和两个本地PNG经哈希和投影判定后显示；34条记录包含异常点选、多边形自交撤销和高k完整覆盖统计。静态层三组AB/BA/AB配对、同库语义一致，冷启动Python回环守卫的11个真实HTTP请求均通过。记录见 experiments/published/runtime_p7.json, offline_cold_p7.json, endpoint_gap_summary.json。此守卫仅覆盖Python应用出站，不是OS网络断网或真实Windows现场安装，首次依赖安装仍需要网络。
+
+## P8 模型误差与课堂依赖
+完整模型敏感性及边权复算见 experiments/published/model_uncertainty.json。原路网实际GPKG的SHA未变；21,423实际物理段投影长度与测地差最大0.02146%，不是原始OSM定位误差。两模式69,641边权数值复算完全一致，30m坡度复采样结果全同；1段缓冲边界和精确距离差异单独保留。可选Windows离线轮包全部官方PyPI SHA/RECORD/Win64标签与Windows依赖闭包核过，离线 pip dry-run 成功，Windows Native未实机。前端部署可使用分离运行依赖锁。
+
+- 真正干净Linux首装复验：新venv、无原始数据及开发包、仅13直接运行锁，实际安装31运行包（另pip），launch脚本约66.15秒达到ready、pip check PASS、10项真实HTTP结果保持基线/绕行/覆盖。首轮实际发现shell引号错误并修复后重验通过；见 experiments/published/clean_linux_runtime.json。仍不能冒充Windows实机。

@@ -1,1 +1,1 @@
-Actual public-source-only Linux Python 3.12 run: 22 passed, 11 skipped (only tests needing the authorized private dataset), 2 dependency deprecation warnings in 2.46s. No private data present.
+Actual independent public-source-only P8: 25 passed, 12 skipped only because authorized real dataset was intentionally absent, 2 warnings in 2.00s.

@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "database_sha256": "117b132866f88d29255f7593661a05b225edae0bec975d92d55641848b6585a7",
+  "source_osm_restriction_relations": 1,
+  "relations_mapped_to_reciprocal_positive_cycle": 1,
+  "relations_requiring_manual_or_general_stateful_rule": 0,
+  "mapped_reciprocal_drive_transition_count": 1,
+  "stratified_actual_OD_pairs": 120,
+  "time_and_distance_Dijkstra_Astar_searches_checked": 480,
+  "reachable_routes_checked": 440,
+  "routes_with_repeated_node": 0,
+  "routes_using_mapped_prohibited_transition": 0,
+  "proof": "A positive-cost route with immediate reciprocal-edge U-turn returns to the preceding node. Removing that 2-edge cycle strictly reduces both modeled impedance costs. Thus it cannot be in an optimum of the present static edge-weight model. It does not prove general legal turn-aware routing or directed per-edge isochrone statistics with stateful turn rules."
+}

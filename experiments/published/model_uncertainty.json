@@ -1,0 +1,223 @@
+{
+  "database_sha256": "117b132866f88d29255f7593661a05b225edae0bec975d92d55641848b6585a7",
+  "status": "PASS",
+  "validity_scope": "Quantified internal model sensitivity and geographic computational uncertainty only; no field-observed speed, hazard, population or shelter capacity claims.",
+  "projection_weight_and_risk": {
+    "actual_physical_segments": 21423,
+    "projected_vs_geodesic_differ_pct": {
+      "n": 21423,
+      "min": -0.021457194101196543,
+      "median": -0.019102528453831032,
+      "p95": -0.017144222007151887,
+      "max": -0.0168322788480577
+    },
+    "absolute_projected_vs_geodesic_differ_pct": {
+      "n": 21423,
+      "min": 0.0168322788480577,
+      "median": 0.019102528453831032,
+      "p95": 0.021249478848129114,
+      "max": 0.021457194101196543
+    },
+    "projected_geometry_vs_stored_length_max_abs_m": 0.0,
+    "independent_slope_raster_sampled": {
+      "checked_unique_segments": 21423,
+      "valid_slope_segments": 21379,
+      "missing_slope_segments": 44,
+      "mismatch_count": 0
+    },
+    "risk_proxy_independent_exact_distance_test": {
+      "stored_risk_counts": {
+        "0": 10595,
+        "1": 3160,
+        "2": 7668
+      },
+      "overlapping_reference_threshold_counts": {
+        "water_high": 2902,
+        "water_mid_or_high": 4415,
+        "fuel_industry_high": 794,
+        "fuel_industry_mid_or_high": 1206,
+        "slope_mid_or_high": 6176,
+        "slope_high": 4216
+      },
+      "fuel_industry_entities": 18,
+      "major_water_entities": 75,
+      "exact_distance_vs_buffer_level_mismatch_count": 1,
+      "mismatch_max_nearest_threshold_margin_m": 0.06819465805010338,
+      "interpretation": "Direct-distance threshold check, not real hazard observations; geometric buffer discretization can differ slightly at threshold."
+    },
+    "by_mode": {
+      "drive": {
+        "directed_edges_recomputed": 29639,
+        "time_weight_max_abs_error_s": 0.0,
+        "terrain_penalty_edges": 9792,
+        "terrain_penalty_edge_share_pct": 33.03755187421978,
+        "terrain_factor": {
+          "n": 29639,
+          "min": 0.45,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "slope_deg_unique_segments": {
+          "n": 16903,
+          "min": 0.02016349695622921,
+          "median": 2.453075587749481,
+          "p95": 25.319975407918292,
+          "max": 48.33784866333008
+        },
+        "missing_slope_unique_segments": 44,
+        "classes": {
+          "unclassified": 5533,
+          "residential": 3744,
+          "tertiary": 2687,
+          "secondary": 1294,
+          "service": 1291,
+          "trunk": 657,
+          "primary": 652,
+          "motorway": 417,
+          "motorway_link": 324,
+          "tertiary_link": 118,
+          "living_street": 116,
+          "track": 54,
+          "trunk_link": 24,
+          "secondary_link": 21,
+          "primary_link": 15
+        }
+      },
+      "walk": {
+        "directed_edges_recomputed": 40002,
+        "time_weight_max_abs_error_s": 0.0,
+        "terrain_penalty_edges": 15036,
+        "terrain_penalty_edge_share_pct": 37.5881205939703,
+        "terrain_factor": {
+          "n": 40002,
+          "min": 0.45,
+          "median": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "slope_deg_unique_segments": {
+          "n": 19964,
+          "min": 0.023840835317969322,
+          "median": 3.1546173691749573,
+          "p95": 27.203342294692984,
+          "max": 48.33784866333008
+        },
+        "missing_slope_unique_segments": 37,
+        "classes": {
+          "unclassified": 5555,
+          "residential": 3744,
+          "tertiary": 2687,
+          "path": 1438,
+          "service": 1368,
+          "secondary": 1294,
+          "footway": 1202,
+          "cycleway": 783,
+          "track": 739,
+          "primary": 652,
+          "pedestrian": 156,
+          "tertiary_link": 118,
+          "living_street": 116,
+          "steps": 113,
+          "secondary_link": 21,
+          "primary_link": 15
+        }
+      }
+    }
+  },
+  "counterfactual_neutral_slope_routing": {
+    "drive": {
+      "actual_pairs": 120,
+      "reachable": 110,
+      "unreachable": 10,
+      "all_two_algorithm_results_match_under_both_models": true,
+      "route_changed_count": 7,
+      "time_reduction_pct_if_slope_neutralized": {
+        "n": 110,
+        "min": 0.0,
+        "median": 0.3256873383239316,
+        "p95": 46.51082725111567,
+        "max": 53.35333730686411
+      },
+      "counterfactual_only": true
+    },
+    "walk": {
+      "actual_pairs": 120,
+      "reachable": 111,
+      "unreachable": 9,
+      "all_two_algorithm_results_match_under_both_models": true,
+      "route_changed_count": 28,
+      "time_reduction_pct_if_slope_neutralized": {
+        "n": 111,
+        "min": 0.0,
+        "median": 0.28146528854610325,
+        "p95": 46.06862474216382,
+        "max": 53.31006156907911
+      },
+      "counterfactual_only": true
+    }
+  },
+  "snap_access_only_sensitivity_k3_10min": [
+    {
+      "input_snap_limit_m": 100,
+      "access_only_speed_kmh": 4.5,
+      "candidate_count": 24,
+      "unsnappable_cells": 3998,
+      "unsnappable_population": 146994.45531815142,
+      "total_population": 464947.5310048092,
+      "coverage_rate_pct": 6.730411821743239,
+      "covered_population": 31292.88359165099
+    },
+    {
+      "input_snap_limit_m": 200,
+      "access_only_speed_kmh": 4.5,
+      "candidate_count": 37,
+      "unsnappable_cells": 764,
+      "unsnappable_population": 24357.923247107166,
+      "total_population": 464947.5310048092,
+      "coverage_rate_pct": 7.262213172044877,
+      "covered_population": 33765.48083972869
+    },
+    {
+      "input_snap_limit_m": 300,
+      "access_only_speed_kmh": 3.5,
+      "candidate_count": 37,
+      "unsnappable_cells": 109,
+      "unsnappable_population": 4031.36633634733,
+      "total_population": 464947.5310048092,
+      "coverage_rate_pct": 6.848880614328199,
+      "covered_population": 31843.70131778597
+    },
+    {
+      "input_snap_limit_m": 300,
+      "access_only_speed_kmh": 4.5,
+      "candidate_count": 37,
+      "unsnappable_cells": 109,
+      "unsnappable_population": 4031.36633634733,
+      "total_population": 464947.5310048092,
+      "coverage_rate_pct": 7.269676972088221,
+      "covered_population": 33800.18359374936
+    },
+    {
+      "input_snap_limit_m": 300,
+      "access_only_speed_kmh": 5.5,
+      "candidate_count": 37,
+      "unsnappable_cells": 109,
+      "unsnappable_population": 4031.36633634733,
+      "total_population": 464947.5310048092,
+      "coverage_rate_pct": 7.838449531970906,
+      "covered_population": 36444.67756795675
+    },
+    {
+      "input_snap_limit_m": 500,
+      "access_only_speed_kmh": 4.5,
+      "candidate_count": 37,
+      "unsnappable_cells": 0,
+      "unsnappable_population": 0.0,
+      "total_population": 464947.5310048092,
+      "coverage_rate_pct": 7.269676972088221,
+      "covered_population": 33800.18359374936
+    }
+  ],
+  "snap_notes": "Fixed population denominator and the existing candidate eligibility; nearest node independently recomputed. Access speed affects only two straight-line connectors, not road walking speed."
+}

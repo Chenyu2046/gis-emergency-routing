@@ -12,6 +12,32 @@ from .core.mclp import coverage_map,greedy,summarize
 class UserError(Exception):
     def __init__(self,code,msg):super().__init__(msg);self.code=code
 
+MAX_AVOID_GEOMETRY_POSITIONS=512
+MAX_AVOID_SCENARIO_POSITIONS=4096
+
+def polygon_positions(geojson):
+    """Reject malformed/oversized coordinate arrays before constructing GEOS geometry.
+    Count the repeated closing position as GeoJSON serialization does. This is a
+    local user-operation budget, not a spatial approximation or route truncation.
+    """
+    if not isinstance(geojson,dict) or geojson.get('type') not in ('Polygon','MultiPolygon'):
+        raise ValueError('避灾区必须为Polygon或MultiPolygon')
+    coords=geojson.get('coordinates')
+    if not isinstance(coords,(list,tuple)) or not coords:raise ValueError('避灾区缺少坐标')
+    polygons=[coords] if geojson['type']=='Polygon' else coords
+    total=0
+    for rings in polygons:
+        if not isinstance(rings,(list,tuple)) or not rings:raise ValueError('避灾区缺少多边形环')
+        for ring in rings:
+            if not isinstance(ring,(list,tuple)) or len(ring)<4:raise ValueError('每个环至少需要三个不同顶点和闭合点')
+            total+=len(ring)
+            if total>MAX_AVOID_GEOMETRY_POSITIONS:raise ValueError(f'单个避灾区最多 {MAX_AVOID_GEOMETRY_POSITIONS} 个坐标位置（含闭合点）')
+            for pt in ring:
+                if not isinstance(pt,(list,tuple)) or len(pt)!=2 or any(type(v) not in (float,int) or not math.isfinite(v) for v in pt):raise ValueError('多边形坐标须为有效二维经纬度')
+                if not (-180<=pt[0]<=180 and -90<=pt[1]<=90):raise ValueError('多边形经纬度超出范围')
+            if tuple(ring[0])!=tuple(ring[-1]) or len({tuple(x) for x in ring[:-1]})<3:raise ValueError('多边形环未闭合或顶点不足')
+    return total
+
 def scenario_for(ds,req,mode):
     graph=ds.graphs[mode];blk=set();not_applicable=set()
     if (set(req.blocked_segment_ids)|set(req.damage_segment_factors))-ds.all_segment_ids:raise UserError(4003,'道路物理段编号不存在，请重新点选。')
@@ -20,8 +46,11 @@ def scenario_for(ds,req,mode):
         if sid in graph.segment_to_edges:blk.update(graph.segment_to_edges[sid])
         else:not_applicable.add(sid)
     blk.update(i for i in req.blocked_edge_ids if i in graph.edges_by_id)
+    polygon_position_total=0
     for g in req.avoid_polygons:
         try:
+            polygon_position_total+=polygon_positions(g)
+            if polygon_position_total>MAX_AVOID_SCENARIO_POSITIONS:raise ValueError(f'全部避灾区最多 {MAX_AVOID_SCENARIO_POSITIONS} 个坐标位置')
             poly=shape(g)
             if poly.geom_type not in ('Polygon','MultiPolygon') or poly.is_empty or not poly.is_valid:raise ValueError('避灾区需要有效、无自交的多边形')
             if not box(*ds.cfg['buffer']).covers(poly):raise ValueError('避灾区超出路由缓冲范围')

@@ -159,3 +159,27 @@ def test_missing_dataset_startup_is_read_only_and_explained(tmp_path):
         h=c.get('/healthz');assert h.status_code==503 and h.json()['data']['reason']=='missing_authorized_dataset'
         m=c.get('/api/v1/network/meta');assert m.status_code==503 and '完整交付' in m.json()['message']
     assert not missing.exists()
+
+def test_avoid_geojson_preflight_no_private_data():
+    import pytest
+    from backend.app.service import polygon_positions,MAX_AVOID_GEOMETRY_POSITIONS
+    outer=[[0,0],[1,0],[1,1],[0,0]]
+    hole=[[.1,.1],[.2,.1],[.2,.2],[.1,.1]]
+    assert polygon_positions({'type':'Polygon','coordinates':[outer]})==4
+    assert polygon_positions({'type':'MultiPolygon','coordinates':[[outer,hole],[outer]]})==12
+    for geom in ({'type':'Point','coordinates':[0,0]},{'type':'Polygon','coordinates':[[[0,0],[1,0],[1,1],[2,2]]]},
+                 {'type':'Polygon','coordinates':[[[0,0],[1,0],[True,1],[0,0]]]},{'type':'Polygon','coordinates':[[[0,0],[1,0],[1,1,0],[0,0]]]},
+                 {'type':'Polygon','coordinates':[[[0,0],[1,0],[float('nan'),1],[0,0]]]},{'type':'Polygon','coordinates':[[[0,0]]*(MAX_AVOID_GEOMETRY_POSITIONS+1)]}):
+        with pytest.raises(ValueError):polygon_positions(geom)
+
+
+def test_large_avoid_geometry_rejected_before_route_state_change(real):
+    from math import cos,sin,pi
+    req=sample_route(real);lon=req['origin']['lon'];lat=req['origin']['lat']
+    ring=[[lon+.00001*cos(i*2*pi/520),lat+.00001*sin(i*2*pi/520)] for i in range(520)];ring.append(ring[0])
+    with TestClient(create_app(dataset=real)) as c:
+        base=c.post('/api/v1/route/plan',json=req).json()['data']
+        bad=c.post('/api/v1/route/plan',json={**req,'avoid_polygons':[{'type':'Polygon','coordinates':[ring]}]})
+        assert bad.status_code==400 and '512' in bad.json()['message']
+        after=c.post('/api/v1/route/plan',json=req).json()['data']
+        assert after['scenario_version']==base['scenario_version'] and after['summary']['edge_ids']==base['summary']['edge_ids']

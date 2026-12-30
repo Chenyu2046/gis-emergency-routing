@@ -1,0 +1,229 @@
+{
+  "status": "PASS",
+  "database_sha256": "117b132866f88d29255f7593661a05b225edae0bec975d92d55641848b6585a7",
+  "cycles": 60,
+  "workers": 4,
+  "mixed_actual_requests": 720,
+  "mixed_duration_s": 167.10636335299932,
+  "mixed_throughput_req_s": 4.308633049951877,
+  "all_semantic_results_equal_to_idle_reference": true,
+  "logic_invariant_baseline_restored_after_stress": true,
+  "process_resources": {
+    "ready": {
+      "ms": 9903.506016999927,
+      "rss_mib": 436.23046875,
+      "fds": 11,
+      "threads": 19
+    },
+    "warmed": {
+      "elapsed_s": 14.140607581999575,
+      "rss_mib": 460.32421875,
+      "fds": 11,
+      "threads": 19
+    },
+    "after_mixed": {
+      "elapsed_s": 181.2473430989994,
+      "rss_mib": 462.7265625,
+      "fds": 12,
+      "threads": 21
+    },
+    "quiescent": {
+      "elapsed_s": 233.39116091100004,
+      "rss_mib": 876.28125,
+      "fds": 9,
+      "threads": 19
+    }
+  },
+  "mixed_phase_resource_windows": {
+    "first_quarter": {
+      "rss_mib": {
+        "median": 471.21484375,
+        "max": 472.41015625
+      },
+      "fds": {
+        "median": 14,
+        "max": 15
+      },
+      "threads": {
+        "median": 21,
+        "max": 21
+      }
+    },
+    "last_quarter": {
+      "rss_mib": {
+        "median": 463.3359375,
+        "max": 470.09375
+      },
+      "fds": {
+        "median": 13,
+        "max": 13
+      },
+      "threads": {
+        "median": 20,
+        "max": 21
+      }
+    },
+    "samples_n": 261
+  },
+  "peak": {
+    "rss_mib": 930.53125,
+    "fds": 15,
+    "threads": 21
+  },
+  "latency_by_case": {
+    "roads_drive": {
+      "n": 60,
+      "idle_ms_single": 336.77545199952874,
+      "mixed_latency_ms_p50": 897.8787895002824,
+      "mixed_latency_ms_p95": 1793.5848473001442,
+      "max_ms": 2729.3691320001017
+    },
+    "roads_walk": {
+      "n": 60,
+      "idle_ms_single": 317.52878400038753,
+      "mixed_latency_ms_p50": 1167.981520000012,
+      "mixed_latency_ms_p95": 2238.135966649406,
+      "max_ms": 2607.964076000826
+    },
+    "population": {
+      "n": 60,
+      "idle_ms_single": 47.025677999954496,
+      "mixed_latency_ms_p50": 230.26807700034624,
+      "mixed_latency_ms_p95": 866.0403720497009,
+      "max_ms": 1262.079523000466
+    },
+    "route_base": {
+      "n": 60,
+      "idle_ms_single": 20.930457000758906,
+      "mixed_latency_ms_p50": 85.4983324998102,
+      "mixed_latency_ms_p95": 396.6197049497622,
+      "max_ms": 698.1932949993279
+    },
+    "route_closure": {
+      "n": 60,
+      "idle_ms_single": 41.56331499962107,
+      "mixed_latency_ms_p50": 112.31299299970487,
+      "mixed_latency_ms_p95": 654.6803910002382,
+      "max_ms": 1026.7827859997851
+    },
+    "route_damage": {
+      "n": 60,
+      "idle_ms_single": 22.73909200084745,
+      "mixed_latency_ms_p50": 381.5855335001288,
+      "mixed_latency_ms_p95": 746.686136699918,
+      "max_ms": 1038.1942269996216
+    },
+    "route_walk": {
+      "n": 60,
+      "idle_ms_single": 4.446099999768194,
+      "mixed_latency_ms_p50": 268.8041959995644,
+      "mixed_latency_ms_p95": 973.8903609999395,
+      "max_ms": 1317.4358809992555
+    },
+    "iso_inbound_light": {
+      "n": 60,
+      "idle_ms_single": 70.42395400003443,
+      "mixed_latency_ms_p50": 439.14031000031173,
+      "mixed_latency_ms_p95": 1103.6579266996796,
+      "max_ms": 1307.0232840000244
+    },
+    "iso_outbound_light": {
+      "n": 60,
+      "idle_ms_single": 363.9179330002662,
+      "mixed_latency_ms_p50": 724.4467774999066,
+      "mixed_latency_ms_p95": 1426.8848578502905,
+      "max_ms": 1821.9450460001099
+    },
+    "siting": {
+      "n": 60,
+      "idle_ms_single": 59.524900999349484,
+      "mixed_latency_ms_p50": 476.7523450000226,
+      "mixed_latency_ms_p95": 949.9437849999136,
+      "max_ms": 1231.8515520000801
+    },
+    "compare": {
+      "n": 60,
+      "idle_ms_single": 152.7539809994778,
+      "mixed_latency_ms_p50": 480.13961249989734,
+      "mixed_latency_ms_p95": 993.054905849203,
+      "max_ms": 1439.640337000128
+    },
+    "invalid": {
+      "n": 60,
+      "idle_ms_single": 5.282741999508289,
+      "mixed_latency_ms_p50": 224.03634750025958,
+      "mixed_latency_ms_p95": 684.7331866004424,
+      "max_ms": 845.2124940004069
+    }
+  },
+  "largest_supported_siting_stats": {
+    "k": 37,
+    "threshold_sec": 3600,
+    "coverage_rate_pct": 97.2157049103785,
+    "elapsed_ms": 1523.0142840000553,
+    "response_bytes": 48338
+  },
+  "six_level_max_isochrone_threshold": {
+    "threshold_sec": 3600,
+    "levels": 6,
+    "statistics": [
+      {
+        "threshold_sec": 300.0,
+        "area_km2": 12.524132782479402,
+        "reachable_nodes": 1350,
+        "reachable_edge_count": 2524,
+        "complete_edge_count": 2284,
+        "covered_population": null,
+        "direction": "outbound"
+      },
+      {
+        "threshold_sec": 600.0,
+        "area_km2": 48.58877969031187,
+        "reachable_nodes": 6396,
+        "reachable_edge_count": 11806,
+        "complete_edge_count": 11481,
+        "covered_population": null,
+        "direction": "outbound"
+      },
+      {
+        "threshold_sec": 900.0,
+        "area_km2": 76.48112240456125,
+        "reachable_nodes": 10774,
+        "reachable_edge_count": 20357,
+        "complete_edge_count": 20174,
+        "covered_population": null,
+        "direction": "outbound"
+      },
+      {
+        "threshold_sec": 1800.0,
+        "area_km2": 90.2483728921702,
+        "reachable_nodes": 14156,
+        "reachable_edge_count": 27162,
+        "complete_edge_count": 27130,
+        "covered_population": null,
+        "direction": "outbound"
+      },
+      {
+        "threshold_sec": 2700.0,
+        "area_km2": 92.05666347405165,
+        "reachable_nodes": 14756,
+        "reachable_edge_count": 28353,
+        "complete_edge_count": 28353,
+        "covered_population": null,
+        "direction": "outbound"
+      },
+      {
+        "threshold_sec": 3600.0,
+        "area_km2": 92.0567356830718,
+        "reachable_nodes": 14756,
+        "reachable_edge_count": 28353,
+        "complete_edge_count": 28353,
+        "covered_population": null,
+        "direction": "outbound"
+      }
+    ],
+    "elapsed_ms": 41876.90951299919,
+    "response_bytes": 21151246
+  },
+  "claim_boundary": "Real local single-process course workload. No production, physical Windows or indefinite leak-free guarantee. Peak includes a max-threshold service area; post-warm RSS may retain allocator pages."
+}

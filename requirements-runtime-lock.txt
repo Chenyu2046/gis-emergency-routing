@@ -1,0 +1,15 @@
+# Minimal pinned direct dependencies for the prebuilt local WebGIS demo.
+# Development/real-data rebuild/testing dependencies: requirements-lock.txt.
+fastapi==0.141.1
+uvicorn==0.52.1
+pydantic==2.13.4
+numpy==2.3.5
+scipy==1.17.0
+pandas==2.2.3
+geopandas==1.2.1
+rasterio==1.5.2
+shapely==2.2.0
+pyproj==3.8.0
+pyogrio==0.13.0
+networkx==3.7
+Pillow==13.0.0

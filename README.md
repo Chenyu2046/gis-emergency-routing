@@ -4,7 +4,7 @@
 
 ## 运行
 
-已交付的私有离线演示压缩包包含已处理 GeoPackage、前端构建产物、真实输入数据、实验结果和说明。Windows 解压后确保 64 位 Python 3.12 可用，双击 **start_demo.bat**；首次安装 Python 依赖需要联网（或使用匹配 Python/系统的 wheels 目录），之后无需任何在线地图服务即可启动。Linux/macOS 用 bash start_demo.sh。浏览器打开 http://127.0.0.1:8000。运行服务仅监听本机地址。
+已交付的私有离线演示压缩包包含已处理 GeoPackage、前端构建产物、真实输入数据、实验结果和说明。Windows 解压后确保 64 位 Python 3.12 可用，双击 **start_demo.bat**；首次安装预构建演示依赖可联网，也可使用另行提供的Windows x64 CPython3.12原始wheel离线包（仅适配该平台），之后无需任何在线地图服务即可启动。Linux/macOS 用 bash start_demo.sh。浏览器打开 http://127.0.0.1:8000。运行服务仅监听本机地址。
 
 从公共仓库重新构建需要用户已授权的 Dujiangyan_GIS_Datasets_20261230.zip（未上传公开仓库）：
 
@@ -62,7 +62,7 @@ OSM © OpenStreetMap contributors，ODbL: https://www.openstreetmap.org/copyrigh
 - [完整交付范围、大小及发布限制](docs/DELIVERY.md)
 
 ### 原始课程方案五专项复核
-见 [原始需求逐项复核与残余限制](docs/course_acceptance.md)。最新 33/33 自动化测试、34 条真实浏览器检查记录已通过；NetworkX 有向/无向拓扑审计及实际悬挂边、相交歧义诊断见 [拓扑审计](experiments/published/course_topology_audit.json)。
+见 [原始需求逐项复核与残余限制](docs/course_acceptance.md)。最新 37/37 自动化测试、34 条真实浏览器检查记录已通过；NetworkX 有向/无向拓扑审计及实际悬挂边、相交歧义诊断见 [拓扑审计](experiments/published/course_topology_audit.json)。
 
 补充 [官方数据与相交复核](docs/official_data_review.md)、[PPT设计参考](docs/presentation_design.md)、[敏感性与独立穷举结果](experiments/published/sensitivity.json)。私有完整包可在安装前运行 `python scripts/doctor.py --manifest --no-runtime` 校验全部交付文件。
 
@@ -72,3 +72,11 @@ OSM © OpenStreetMap contributors，ODbL: https://www.openstreetmap.org/copyrigh
 - 预处理附同源DEM地形阴影与坡度展示PNG，EPSG:3857仅供显示，原分析投影不变；选择图层与易灾参考可叠加查看。图层为本地真实数据，不依赖在线地图。
 - 连通质量追加 [近邻悬挂端点诊断](experiments/published/endpoint_gap_summary.json)，保留不明关系不连线；[独立7节点手算图](docs/hand_calculation.md) 给出逐轮Dijkstra/A*、闭路、服务区和贪婪真值。
 - 过大 k×阈值 仅限制服务多边形绘制、不减少覆盖优化；WebGIS自动切换完整统计。API 静态层优化的 [三对配对实测](experiments/published/runtime_p7.json)、[本地冷启动守卫](experiments/published/offline_cold_p7.json) 保留真实性能及限制；不承诺整体加速，非OS断网/Windows实机验证。
+
+### P8 完整模型复核与Windows演示准备
+- [真实模型误差与敏感性](experiments/published/model_uncertainty.json)：21,423物理路段的投影/测地长度误差、独立坡度采样、69,641边权复算，风险缓冲边界差异，240对实际OD反事实、6种接驳假设固定分母。口径为内部模型，不是现场观测精度。
+- 预构建本地演示使用 `requirements-runtime-lock.txt` 13项直接运行依赖；重新预处理/测试/开发仍使用完整 `requirements-lock.txt`。启动脚本检查64位CPython3.12、精确直接依赖版本。
+- 可选Win64离线依赖包未公开到仓库；实际下载31个原始PyPI wheel，逐文件官方SHA256、RECORD、平台标签、Windows标记依赖闭包以及无索引目标 pip dry-run 均通过，见 [验证记录](experiments/published/windows_runtime_wheel_verification.json)。已取得包时将其中 wheels/ 文件夹置于项目根目录，`start_demo.bat` 先校验wheel哈希并用--no-index安装。Python解释器仍需提前安装。此验证不是Windows实机运行。
+- 区域绘制预先限制并校验几何数组，避免大/错误输入导致GEOS异常；合法地理输入及算法输出保持不变。
+
+- 真正干净Linux首装复验：新venv、无原始数据及开发包、仅13直接运行锁，实际安装31运行包（另pip），launch脚本约66.15秒达到ready、pip check PASS、10项真实HTTP结果保持基线/绕行/覆盖。首轮实际发现shell引号错误并修复后重验通过；见 experiments/published/clean_linux_runtime.json。仍不能冒充Windows实机。

@@ -1,1 +1,1 @@
-Actual all-data suite on Linux Python 3.12: 33 passed, 2 dependency deprecation warnings in 23.45s. No private-data skips.
+Actual full authorized-data P8 suite: 37 passed, 2 dependency deprecation warnings in 26.76s. No private-data skips.
