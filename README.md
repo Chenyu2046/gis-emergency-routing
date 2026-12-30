@@ -1,5 +1,51 @@
-# GIS Emergency Routing
+# GIS 应急疏散与救援路径优化系统
 
-空间信息感知综合实训 · 方案五：灾害应急疏散与救援路径优化系统。
+空间信息感知综合实训 · 方案五。四川都江堰真实公开道路、DEM、人口模型和设施数据，结合自主算法实现课堂**模拟**的救援绕行、人员疏散、服务区和避难所候选选址。不是实际灾害指挥或合规导航系统。
 
-本分支为初始化占位。开发成果在独立开发分支中推进，完成后按审核流程合并。
+## 运行
+
+已交付的私有离线演示压缩包包含已处理 GeoPackage、前端构建产物、真实输入数据、实验结果和说明。Windows 解压后确保 Python 3.11/3.12 可用，双击 **start_demo.bat**；首次安装 Python 依赖需要联网，之后无需任何在线地图服务即可启动。Linux/macOS 用 bash start_demo.sh。浏览器打开 http://127.0.0.1:8000。运行服务仅监听本机地址。
+
+从公共仓库重新构建需要用户已授权的 Dujiangyan_GIS_Datasets_20261230.zip（未上传公开仓库）：
+
+    python -m venv .venv
+    # 激活 .venv（Windows: .venv\Scripts\activate；Linux: source .venv/bin/activate）
+    python -m pip install -r requirements-lock.txt
+    python scripts/import_data.py PATH_TO_DATA_ZIP
+    python -m pipeline.build_data
+    python -m experiments.benchmark_efficiency --pairs 100 --repeats 5  # 生成固定演示 OD 和实验结果
+    cd frontend
+    npm ci
+    npm run build
+    cd ..
+    python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+
+接口文档 http://127.0.0.1:8000/docs 。如果首次运行时完整数据文件缺失，会明确报错，不生成随机假数据。重新采集全省/全国数据需要额外 1.2GB，可按 pipeline/collect_source.py 所记录的固定源链接及 GDAL 工具执行，具体以获准数据包 README 为准。
+
+## 功能
+
+- 路径规划：车辆/步行模式，最短距离/最快时间，自主 Dijkstra/A*；真实路段点选封闭，支持多边形模拟阻断，清空后恢复原路线。
+- 服务区：医院向外救援和居民向避难场所的入站疏散，独立正反图，5/10/15分钟等时圈。
+- 最大覆盖：步行入站时间，锁定固定人口格网需求分母，贪婪选址和唯一 ID 去重；禁止把已覆盖人群重复统计。
+- 情景比较：相同 OD 与同一人口分母的正常路线、模拟受阻路线、沿用原址及重新选址的估计覆盖率。
+
+## 数据与边界
+
+分析 BBox (lon,lat): 103.58,30.96,103.70,31.05；坐标投影 EPSG:32648；API GeoJSON EPSG:4326。固定 OSM/Geofabrik Sichuan 2026-12-01、Copernicus GLO-30 2021、WorldPop 2025 constrained R2025A v1。源数据与实际处理证据在私人包 metadata.md/source_manifest.json/validation.json。
+
+OSM © OpenStreetMap contributors，ODbL: https://www.openstreetmap.org/copyright ；Copernicus WorldDEM-30、WorldPop 保留数据归属和许可。候选公园/学校/体育场等为教学初筛，非官方避难所，也没有假定容量。人口是格网模型估计；坡度是 DSM 地表坡度代理；风险筛选、阻断和速度折减是课堂模拟。当前节点图未覆盖完整转向/条件交通约束，不用于真实救援导航。
+
+真实地图数据、路段与设施坐标、实际线路/实验截图、完整报告和私有数据包不提交公开仓库；私有交付完成真实数据验收。
+
+## 验收与复现
+
+    python -m pytest -q
+    python -m experiments.benchmark_efficiency --pairs 100 --repeats 5
+    python -m experiments.scenario_blockage
+
+如私有数据未导入，真实数据测试明确 skip；虚拟手算夹具仍可测试，不能把 skip 算成真实数据验收。实验输出留本地 experiments/outputs。可用 Playwright Chromium 运行浏览器验收脚本 experiments/browser_e2e.py（需真实本地服务与 demo.json；安装 Playwright 浏览器或通过 CHROMIUM_BINARY 指定合法测试运行时）。
+
+工程结构：pipeline/ 预处理、backend/app/core 自主算法、FastAPI API、frontend/ Vue/Leaflet/ECharts、experiments/ 实验、docs/ PStack 验收和接口契约。
+
+
+详见 [PStack 验收账本](docs/PSTACK.md) 与 [验证口径](docs/verification.md)。
