@@ -4,7 +4,7 @@
 
 ## 运行
 
-已交付的私有离线演示压缩包包含已处理 GeoPackage、前端构建产物、真实输入数据、实验结果和说明。Windows 解压后确保 Python 3.11/3.12 可用，双击 **start_demo.bat**；首次安装 Python 依赖需要联网，之后无需任何在线地图服务即可启动。Linux/macOS 用 bash start_demo.sh。浏览器打开 http://127.0.0.1:8000。运行服务仅监听本机地址。
+已交付的私有离线演示压缩包包含已处理 GeoPackage、前端构建产物、真实输入数据、实验结果和说明。Windows 解压后确保 64 位 Python 3.12 可用，双击 **start_demo.bat**；首次安装 Python 依赖需要联网（或使用匹配 Python/系统的 wheels 目录），之后无需任何在线地图服务即可启动。Linux/macOS 用 bash start_demo.sh。浏览器打开 http://127.0.0.1:8000。运行服务仅监听本机地址。
 
 从公共仓库重新构建需要用户已授权的 Dujiangyan_GIS_Datasets_20261230.zip（未上传公开仓库）：
 
@@ -39,9 +39,11 @@ OSM © OpenStreetMap contributors，ODbL: https://www.openstreetmap.org/copyrigh
 
 ## 验收与复现
 
+    python scripts/doctor.py
     python -m pytest -q
     python -m experiments.benchmark_efficiency --pairs 100 --repeats 5
     python -m experiments.scenario_blockage
+    python -m experiments.sensitivity
 
 如私有数据未导入，真实数据测试明确 skip；虚拟手算夹具仍可测试，不能把 skip 算成真实数据验收。实验输出留本地 experiments/outputs。可用 Playwright Chromium 运行浏览器验收脚本 experiments/browser_e2e.py（需真实本地服务与 demo.json；安装 Playwright 浏览器或通过 CHROMIUM_BINARY 指定合法测试运行时）。
 
@@ -54,10 +56,14 @@ OSM © OpenStreetMap contributors，ODbL: https://www.openstreetmap.org/copyrigh
 
 - [技术设计 v1.1（设计基线）](docs/TDD_v1.1.md)
 - [公开版实训报告](docs/report.md)
-- [公开版11页可编辑答辩 PPT（无实际地图）](docs/GIS_Plan5_Defense_Public.pptx) 和 [答辩讲稿](docs/defense_script.md)
+- [公开版20页可编辑答辩 PPT（无实际地图）](docs/GIS_Plan5_Defense_Public_20.pptx) 和 [答辩讲稿](docs/defense_script.md)
 - [2,400 对去标识实测记录与图表](experiments/published/README.md)
 - [数据来源、原始版本和许可](data/README.md)
 - [完整交付范围、大小及发布限制](docs/DELIVERY.md)
 
 ### 原始课程方案五专项复核
-见 [原始需求逐项复核与残余限制](docs/course_acceptance.md)。最新 17/17 自动化测试、21 项真实浏览器验证已通过；NetworkX 有向/无向拓扑审计及实际悬挂边、相交歧义诊断见 [拓扑审计](experiments/published/course_topology_audit.json)。
+见 [原始需求逐项复核与残余限制](docs/course_acceptance.md)。最新 30/30 自动化测试、27 条真实浏览器检查记录已通过；NetworkX 有向/无向拓扑审计及实际悬挂边、相交歧义诊断见 [拓扑审计](experiments/published/course_topology_audit.json)。
+
+补充 [官方数据与相交复核](docs/official_data_review.md)、[PPT设计参考](docs/presentation_design.md)、[敏感性与独立穷举结果](experiments/published/sensitivity.json)。私有完整包可在安装前运行 `python scripts/doctor.py --manifest --no-runtime` 校验全部交付文件。
+
+可选 NASA COOLR 历史报告层：公开官方接口查询3个历史名义点，定位1/25/50km。默认关闭，仅1km记录显示误差圈、另外两条标粗精度且不定位；不参与实际灾损权重。

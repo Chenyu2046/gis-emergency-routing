@@ -23,3 +23,5 @@ Siting 固定总人口为有效原始格网权重总和，未吸附仍计入分�
 - GET /api/v1/network/topology：每模式返回 NetworkX 有向和无向物理路段数、弱/强连通组件、边界和非边界一度节点、悬挂段及孤立单段计数。无向图仅用于拓扑连通诊断，不放宽实际有向通行。
 - 路径、服务区、选址及情景对比均接受 `damage_segment_factors: {segment_id: coefficient}`（0<coefficient<=1），将同一物理段当前模式内所有有效边的速度乘该系数；与旧 `damage_factors` 的重叠取较小系数，封闭优先。1 为恢复正常，0 用显式封闭字段，不可输入大于1的损伤系数。路径返回 affected_damage_edges。
 - 距离阻抗不受非零速度折减影响；时间阻抗增大且不会损坏 A* 下界；场景与图不可变隔离。
+
+`GET /api/v1/network/meta` 增加 `historical_reference` 可选辅助对象（availability, report_count, displayable_count, coarse_hidden_count, accuracy_distribution, features / EPSG:4326）。默认无数据时为空；已授权历史报告数据只暴露定位精度≤1km的名义点、日期、误差范围和类别，不暴露原始链接/个人字段。粗定位仅计数；任何历史报告均不参与权重和阻断。
