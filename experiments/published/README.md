@@ -26,3 +26,10 @@
 - `endurance_p8_long.json`：4客户端60轮720真实HTTP请求、167.106秒，语义完全一致且基线不变；六级最大阈值真实正确但41.88秒/21.15MB/峰值930.53MiB，保留这个负向极限几何事实。
 
 - `clean_linux_runtime.json`：真正新venv从PyPI安装精简运行依赖、实际launch和10个HTTP；独立证明演示不依赖已有开发环境或原始数据。
+
+## P9 验证
+- final_pytest.txt 43/43真实Python（两警告、无跳过）及6/6前端单测；final_browser_checks.json 43条真实操作记录，0站外/JS异常。
+- isochrone_geometry_ab.json：3+2+2七对独立进程，实际网络完全一致、近似显示面差异有量化边界；保留未压缩WKB增长的负向事实。
+- http_geometry_p9.json：同一GPKG、真实P8/P9 HTTP对照，协商压缩且解码语义相同，分别记录 wire 和 decoded 大小。
+- export_gpkg_verification.json：实际本地下载并独立复算4个GeoJSON/GPKG及2个JSON；仅聚合与SHA，不公开地理内容。
+- endurance_p9_long.json：同样720真实混合业务，语义一致；极限六级耗时/峰值/静置内存下降，但混合总时长与路线尾延迟回退，保留负向事实。

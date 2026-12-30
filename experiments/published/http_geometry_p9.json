@@ -1,0 +1,339 @@
+{
+  "status": "PASS",
+  "same_database_and_exact_network_stats": true,
+  "gzip_identity_decoded_equivalence": true,
+  "max_visual_area_relative_difference": 7.80262243280144e-07,
+  "baseline": {
+    "label": "P8_original",
+    "database_sha256": "117b132866f88d29255f7593661a05b225edae0bec975d92d55641848b6585a7",
+    "static_and_route_verification": {
+      "meta_identity_sha256": "8cb9d6053be5bbf3e92c654c1195141da4497c17e72e128ab7987953bb9956be",
+      "roads_identity_sha256": "11ed1d9fdadb0c72ca7ff78ad91f4b9c80cb29dafbc0057dc0f06643547b72c7",
+      "population_identity_sha256": "d0817039907d868f9f8e540160f0d2876de647691852cfd894c57c4691baa28b",
+      "six_statistics": [
+        {
+          "threshold_sec": 300.0,
+          "reachable_nodes": 1350,
+          "reachable_edge_count": 2524,
+          "complete_edge_count": 2284,
+          "covered_population": null,
+          "direction": "outbound"
+        },
+        {
+          "threshold_sec": 600.0,
+          "reachable_nodes": 6396,
+          "reachable_edge_count": 11806,
+          "complete_edge_count": 11481,
+          "covered_population": null,
+          "direction": "outbound"
+        },
+        {
+          "threshold_sec": 900.0,
+          "reachable_nodes": 10774,
+          "reachable_edge_count": 20357,
+          "complete_edge_count": 20174,
+          "covered_population": null,
+          "direction": "outbound"
+        },
+        {
+          "threshold_sec": 1800.0,
+          "reachable_nodes": 14156,
+          "reachable_edge_count": 27162,
+          "complete_edge_count": 27130,
+          "covered_population": null,
+          "direction": "outbound"
+        },
+        {
+          "threshold_sec": 2700.0,
+          "reachable_nodes": 14756,
+          "reachable_edge_count": 28353,
+          "complete_edge_count": 28353,
+          "covered_population": null,
+          "direction": "outbound"
+        },
+        {
+          "threshold_sec": 3600.0,
+          "reachable_nodes": 14756,
+          "reachable_edge_count": 28353,
+          "complete_edge_count": 28353,
+          "covered_population": null,
+          "direction": "outbound"
+        }
+      ],
+      "six_visual_area_km2": [
+        12.524132782479402,
+        48.58877969031187,
+        76.48112240456125,
+        90.2483728921702,
+        92.05666347405165,
+        92.0567356830718
+      ],
+      "baseline_route_time_s": 561.6327644988661,
+      "detour_route_time_s": 651.6625330678356
+    },
+    "cases": {
+      "meta": {
+        "identity": {
+          "case": "meta_identity",
+          "elapsed_ms": 19.339779999427265,
+          "decoded_json_bytes": 152869,
+          "wire_body_bytes": 152869,
+          "content_encoding": "identity",
+          "decoded_sha256": "8cb9d6053be5bbf3e92c654c1195141da4497c17e72e128ab7987953bb9956be"
+        },
+        "gzip": {
+          "case": "meta_gzip",
+          "elapsed_ms": 18.991473998539732,
+          "decoded_json_bytes": 152869,
+          "wire_body_bytes": 152869,
+          "content_encoding": "identity",
+          "decoded_sha256": "8cb9d6053be5bbf3e92c654c1195141da4497c17e72e128ab7987953bb9956be"
+        }
+      },
+      "roads": {
+        "identity": {
+          "case": "roads_identity",
+          "elapsed_ms": 262.72438199885073,
+          "decoded_json_bytes": 5721563,
+          "wire_body_bytes": 5721563,
+          "content_encoding": "identity",
+          "decoded_sha256": "11ed1d9fdadb0c72ca7ff78ad91f4b9c80cb29dafbc0057dc0f06643547b72c7"
+        },
+        "gzip": {
+          "case": "roads_gzip",
+          "elapsed_ms": 14.590121998480754,
+          "decoded_json_bytes": 5721563,
+          "wire_body_bytes": 5721563,
+          "content_encoding": "identity",
+          "decoded_sha256": "11ed1d9fdadb0c72ca7ff78ad91f4b9c80cb29dafbc0057dc0f06643547b72c7"
+        },
+        "warm_gzip": {
+          "case": "roads_gzip_warm",
+          "elapsed_ms": 22.706101000949275,
+          "decoded_json_bytes": 5721563,
+          "wire_body_bytes": 5721563,
+          "content_encoding": "identity",
+          "decoded_sha256": "11ed1d9fdadb0c72ca7ff78ad91f4b9c80cb29dafbc0057dc0f06643547b72c7"
+        }
+      },
+      "population": {
+        "identity": {
+          "case": "population_identity",
+          "elapsed_ms": 27.80102099859505,
+          "decoded_json_bytes": 1953210,
+          "wire_body_bytes": 1953210,
+          "content_encoding": "identity",
+          "decoded_sha256": "d0817039907d868f9f8e540160f0d2876de647691852cfd894c57c4691baa28b"
+        },
+        "gzip": {
+          "case": "population_gzip",
+          "elapsed_ms": 3.367526000147336,
+          "decoded_json_bytes": 1953210,
+          "wire_body_bytes": 1953210,
+          "content_encoding": "identity",
+          "decoded_sha256": "d0817039907d868f9f8e540160f0d2876de647691852cfd894c57c4691baa28b"
+        },
+        "warm_gzip": {
+          "case": "population_gzip_warm",
+          "elapsed_ms": 4.861229999733041,
+          "decoded_json_bytes": 1953210,
+          "wire_body_bytes": 1953210,
+          "content_encoding": "identity",
+          "decoded_sha256": "d0817039907d868f9f8e540160f0d2876de647691852cfd894c57c4691baa28b"
+        }
+      },
+      "six_level": {
+        "identity": {
+          "case": "six_level",
+          "elapsed_ms": 34209.78329599893,
+          "decoded_json_bytes": 21151246,
+          "wire_body_bytes": 21151246,
+          "content_encoding": "identity",
+          "decoded_sha256": "63f23481fd2b088614124b280f1a987422ebdd59ac64ca0aa75ebe6eb8ae10b6"
+        }
+      },
+      "route": {
+        "case": "route",
+        "elapsed_ms": 22.735286998795345,
+        "decoded_json_bytes": 4501,
+        "wire_body_bytes": 4501,
+        "content_encoding": "identity",
+        "decoded_sha256": "08b009cd5eb2af2ab1aa2677562fc68c87cb427691e85f3f079f320f51a1557e"
+      }
+    },
+    "peak_rss_mib": 940.453125,
+    "ready_ms": 9393.182662999607
+  },
+  "optimized": {
+    "label": "P9_optimized",
+    "database_sha256": "117b132866f88d29255f7593661a05b225edae0bec975d92d55641848b6585a7",
+    "static_and_route_verification": {
+      "meta_identity_sha256": "8cb9d6053be5bbf3e92c654c1195141da4497c17e72e128ab7987953bb9956be",
+      "roads_identity_sha256": "11ed1d9fdadb0c72ca7ff78ad91f4b9c80cb29dafbc0057dc0f06643547b72c7",
+      "population_identity_sha256": "d0817039907d868f9f8e540160f0d2876de647691852cfd894c57c4691baa28b",
+      "six_statistics": [
+        {
+          "threshold_sec": 300.0,
+          "reachable_nodes": 1350,
+          "reachable_edge_count": 2524,
+          "complete_edge_count": 2284,
+          "covered_population": null,
+          "direction": "outbound"
+        },
+        {
+          "threshold_sec": 600.0,
+          "reachable_nodes": 6396,
+          "reachable_edge_count": 11806,
+          "complete_edge_count": 11481,
+          "covered_population": null,
+          "direction": "outbound"
+        },
+        {
+          "threshold_sec": 900.0,
+          "reachable_nodes": 10774,
+          "reachable_edge_count": 20357,
+          "complete_edge_count": 20174,
+          "covered_population": null,
+          "direction": "outbound"
+        },
+        {
+          "threshold_sec": 1800.0,
+          "reachable_nodes": 14156,
+          "reachable_edge_count": 27162,
+          "complete_edge_count": 27130,
+          "covered_population": null,
+          "direction": "outbound"
+        },
+        {
+          "threshold_sec": 2700.0,
+          "reachable_nodes": 14756,
+          "reachable_edge_count": 28353,
+          "complete_edge_count": 28353,
+          "covered_population": null,
+          "direction": "outbound"
+        },
+        {
+          "threshold_sec": 3600.0,
+          "reachable_nodes": 14756,
+          "reachable_edge_count": 28353,
+          "complete_edge_count": 28353,
+          "covered_population": null,
+          "direction": "outbound"
+        }
+      ],
+      "six_visual_area_km2": [
+        12.524132782485822,
+        48.5887796902518,
+        76.48112240453283,
+        90.2483729020865,
+        92.05666385467671,
+        92.05666385467671
+      ],
+      "baseline_route_time_s": 561.6327644988661,
+      "detour_route_time_s": 651.6625330678356
+    },
+    "cases": {
+      "meta": {
+        "identity": {
+          "case": "meta_identity",
+          "elapsed_ms": 10.357928000303218,
+          "decoded_json_bytes": 152869,
+          "wire_body_bytes": 152869,
+          "content_encoding": "identity",
+          "decoded_sha256": "8cb9d6053be5bbf3e92c654c1195141da4497c17e72e128ab7987953bb9956be"
+        },
+        "gzip": {
+          "case": "meta_gzip",
+          "elapsed_ms": 7.720106001215754,
+          "decoded_json_bytes": 152869,
+          "wire_body_bytes": 39812,
+          "content_encoding": "gzip",
+          "decoded_sha256": "8cb9d6053be5bbf3e92c654c1195141da4497c17e72e128ab7987953bb9956be"
+        }
+      },
+      "roads": {
+        "identity": {
+          "case": "roads_identity",
+          "elapsed_ms": 232.62282399991818,
+          "decoded_json_bytes": 5721563,
+          "wire_body_bytes": 5721563,
+          "content_encoding": "identity",
+          "decoded_sha256": "11ed1d9fdadb0c72ca7ff78ad91f4b9c80cb29dafbc0057dc0f06643547b72c7"
+        },
+        "gzip": {
+          "case": "roads_gzip",
+          "elapsed_ms": 43.69298100027663,
+          "decoded_json_bytes": 5721563,
+          "wire_body_bytes": 747740,
+          "content_encoding": "gzip",
+          "decoded_sha256": "11ed1d9fdadb0c72ca7ff78ad91f4b9c80cb29dafbc0057dc0f06643547b72c7"
+        },
+        "warm_gzip": {
+          "case": "roads_gzip_warm",
+          "elapsed_ms": 14.721796998856007,
+          "decoded_json_bytes": 5721563,
+          "wire_body_bytes": 747740,
+          "content_encoding": "gzip",
+          "decoded_sha256": "11ed1d9fdadb0c72ca7ff78ad91f4b9c80cb29dafbc0057dc0f06643547b72c7"
+        }
+      },
+      "population": {
+        "identity": {
+          "case": "population_identity",
+          "elapsed_ms": 33.113403000243125,
+          "decoded_json_bytes": 1953210,
+          "wire_body_bytes": 1953210,
+          "content_encoding": "identity",
+          "decoded_sha256": "d0817039907d868f9f8e540160f0d2876de647691852cfd894c57c4691baa28b"
+        },
+        "gzip": {
+          "case": "population_gzip",
+          "elapsed_ms": 15.039795000120648,
+          "decoded_json_bytes": 1953210,
+          "wire_body_bytes": 206070,
+          "content_encoding": "gzip",
+          "decoded_sha256": "d0817039907d868f9f8e540160f0d2876de647691852cfd894c57c4691baa28b"
+        },
+        "warm_gzip": {
+          "case": "population_gzip_warm",
+          "elapsed_ms": 4.773151000335929,
+          "decoded_json_bytes": 1953210,
+          "wire_body_bytes": 206070,
+          "content_encoding": "gzip",
+          "decoded_sha256": "d0817039907d868f9f8e540160f0d2876de647691852cfd894c57c4691baa28b"
+        }
+      },
+      "six_level": {
+        "gzip": {
+          "case": "six_level",
+          "elapsed_ms": 11509.109290000197,
+          "decoded_json_bytes": 25781214,
+          "wire_body_bytes": 7888414,
+          "content_encoding": "gzip",
+          "decoded_sha256": "9f6fc261782aea083ca8768e7287be17cf72c3e2d0a831fa253965a4e34f7ce0"
+        },
+        "identity": {
+          "case": "six_level_identity",
+          "elapsed_ms": 9821.497077000458,
+          "decoded_json_bytes": 25781214,
+          "wire_body_bytes": 25781214,
+          "content_encoding": "identity",
+          "decoded_sha256": "9f6fc261782aea083ca8768e7287be17cf72c3e2d0a831fa253965a4e34f7ce0"
+        }
+      },
+      "route": {
+        "case": "route",
+        "elapsed_ms": 221.76982999917527,
+        "decoded_json_bytes": 4501,
+        "wire_body_bytes": 4501,
+        "content_encoding": "identity",
+        "decoded_sha256": "7de106c45a12887a196e175c29b5b89b8bf6e769508191bdbffcefc1dd474e48"
+      }
+    },
+    "peak_rss_mib": 688.30859375,
+    "ready_ms": 7555.622466999921
+  },
+  "six_level_wire_reduction_percent": 62.70473143757109,
+  "six_level_decoded_change_percent": 21.889812070645863,
+  "claim_boundary": "Single fresh process observation per HTTP arm, gzip wire body length from Content-Length. Decoded geometry may be larger; does not assert a production SLA. Independent geometry A/B tests bound display differences."
+}

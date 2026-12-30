@@ -1,1 +1,3 @@
-Actual full authorized-data P8 suite: 37 passed, 2 dependency deprecation warnings in 26.76s. No private-data skips.
+43 passed, 2 warnings in 22.52s
+Private real data present: no skipped tests.
+Frontend Node unit tests: 6/6 passed.

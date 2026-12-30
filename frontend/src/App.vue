@@ -5,17 +5,18 @@ import * as echarts from 'echarts/core'
 import {BarChart,LineChart} from 'echarts/charts'
 import {GridComponent,TooltipComponent,LegendComponent} from 'echarts/components'
 import {CanvasRenderer} from 'echarts/renderers'
+import {buildAnalysisExport,buildGeoJSONExport} from './export_analysis.js'
 echarts.use([BarChart,LineChart,GridComponent,TooltipComponent,LegendComponent,CanvasRenderer])
 
 const meta=ref(null),tab=ref('route'),mode=ref('drive'),algorithm=ref('both'),impedance=ref('time')
 const origin=ref(null),destination=ref(null),center=ref(null),facility=ref(null),direction=ref('inbound')
 const thresholdOptions=[5,10,15],thresholds=ref([5,10,15]),k=ref(3),maxMinutes=ref(10)
 const intent=ref(''),blocked=ref([]),polygons=ref([]),drawPoints=ref([]),damaged=ref({}),damageFactor=ref(.5)
-const result=ref(null),baseline=ref(null),isoResult=ref(null),sitingResult=ref(null),comparison=ref(null)
+const result=ref(null),baseline=ref(null),isoResult=ref(null),sitingResult=ref(null),comparison=ref(null),exportScope=ref('current')
 const busy=ref(false),notice=ref('正在加载真实数据…'),problem=ref(''),riskVisible=ref(false),popVisible=ref(false),waterVisible=ref(true),modeLoading=ref(false)
 const mapEl=ref(),chartEl=ref(),showChart=ref(true),historicalVisible=ref(false),terrainMode=ref('none')
 let map,roadLayer,roadsById=new Map(),hazardLayer,historicalLayer,terrainLayer,facilityLayer,areaLayer,popLayer,originLayer,resultLayer,isoLayer,coverageLayer,drawLayer,chart=null
-let routeVersion=0,workVersion=0,roadVersion=0,pickVersion=0,dead=false,lastRouteRequest=null
+let routeVersion=0,workVersion=0,roadVersion=0,pickVersion=0,dead=false,lastRouteRequest=null,lastRouteFullRequest=null,lastIsoRequest=null,lastSitingRequest=null,lastCompareRequest=null
 let populationPromise=null,resizeObserver=null
 const roadCache=new Map()
 const fmt=(n,d=0)=>n==null?'—':Number(n).toLocaleString('zh-CN',{maximumFractionDigits:d,minimumFractionDigits:d})
@@ -27,6 +28,50 @@ const modeInfo=computed(()=>meta.value?.graph_stats_by_mode?.[mode.value]||{})
 const facList=computed(()=>meta.value?.facilities_geojson?.features||[])
 const statusText=computed(()=>busy.value||modeLoading.value?'计算 / 加载中':meta.value?'数据已就绪':'等待数据')
 const activeRoute=computed(()=>result.value?.reachable===true)
+
+const demoMatches=computed(()=>{
+  const d=meta.value?.demo?.[mode.value]
+  if(!d||!origin.value||!destination.value)return false
+  const same=(p,q)=>Math.abs(p.lon-q.lon)<1e-8&&Math.abs(p.lat-q.lat)<1e-8
+  return impedance.value==='time'&&same(origin.value,d.origin)&&same(destination.value,d.destination)
+})
+const demoSegmentBlocked=computed(()=>blocked.value.includes(meta.value?.demo?.[mode.value]?.blocked_segment_id))
+function toggleDemoBlock(){
+  const d=meta.value?.demo?.[mode.value]
+  if(!d||!demoMatches.value){problem.value='请先选择最快时间并加载示例路线，再复现固定实验阻断。';return}
+  if(polygons.value.length||Object.keys(damaged.value).length||blocked.value.some(x=>x!==d.blocked_segment_id)){
+    problem.value='请先清空其他模拟情景，确保固定实验可复现。';return
+  }
+  problem.value='';toggleBlock(d.blocked_segment_id)
+}
+
+const currentExport=computed(()=>{
+  if(busy.value||!meta.value)return null
+  if(tab.value==='route'&&result.value&&lastRouteFullRequest){
+    const b=baseline.value?.scenario_version!==result.value.scenario_version?baseline.value:null
+    return {kind:'route',meta:meta.value,request:lastRouteFullRequest,result:result.value,baseline:b}
+  }
+  if(tab.value==='service'&&isoResult.value&&lastIsoRequest)return {kind:'service',meta:meta.value,request:lastIsoRequest,result:isoResult.value}
+  if(tab.value==='siting'){
+    if(exportScope.value==='comparison'&&comparison.value&&lastCompareRequest)return {kind:'comparison',meta:meta.value,request:lastCompareRequest,result:comparison.value}
+    if(sitingResult.value&&lastSitingRequest)return {kind:'siting',meta:meta.value,request:lastSitingRequest,result:sitingResult.value}
+  }
+  return null
+})
+function downloadResult(format){
+  if(!currentExport.value)return
+  try{
+    const analysis=buildAnalysisExport(currentExport.value)
+    const data=format==='geojson'?buildGeoJSONExport(analysis):analysis
+    const mime=format==='geojson'?'application/geo+json':'application/json'
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:mime})
+    const url=URL.createObjectURL(blob)
+    const a=document.createElement('a');a.href=url;a.download='GIS_'+analysis.kind+'_'+analysis.exported_utc.replace(/[:.]/g,'-')+'.'+format
+    document.body.appendChild(a);a.click();a.remove();window.setTimeout(()=>URL.revokeObjectURL(url),1000)
+    notice.value='分析结果已在本机导出（含真实地理信息，妥善私下保存）。'
+  }catch(e){problem.value=e.message}
+}
+
 const mapsHint=computed(()=>({origin:'在地图上点击起点',destination:'在地图上点击终点',center:'在地图上点击服务区中心',block:'点击真实路段以封闭或取消',damage:'点击真实路段设置/解除模拟通行折减',polygon:'连续点击设置避灾区域顶点，完成后确认'})[intent.value]||'拖动地图 · 滚轮缩放')
 async function api(path,body){
   const response=await fetch('/api/v1'+path,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
@@ -127,7 +172,7 @@ function resetScenario(){
   if(origin.value&&destination.value&&tab.value==='route')plan(false)
 }
 function changedOD(){
-  routeVersion++;busy.value=false;result.value=null;baseline.value=null;lastRouteRequest=null;resultLayer?.clearLayers()
+  routeVersion++;busy.value=false;result.value=null;baseline.value=null;lastRouteRequest=null;lastRouteFullRequest=null;resultLayer?.clearLayers()
 }
 async function onMapClick(e){
   const p={lon:+e.latlng.lng.toFixed(7),lat:+e.latlng.lat.toFixed(7)}
@@ -165,9 +210,9 @@ async function plan(keepBaseline=false){
     if((scenarioCount.value>0)&&!baseline.value){
       const b=await api('/route/plan',routeBody());if(v!==routeVersion)return;baseline.value=b
     }
-    const requestedRoute=routeBody();const r=await api('/route/plan',{...requestedRoute,...scenario()})
+    const requestedRoute=routeBody(),submittedRoute={...requestedRoute,...scenario()};const r=await api('/route/plan',submittedRoute)
     if(v!==routeVersion||dead)return
-    lastRouteRequest=requestedRoute;result.value=r;if(!scenarioCount.value)baseline.value=r
+    lastRouteRequest=requestedRoute;lastRouteFullRequest=submittedRoute;result.value=r;if(!scenarioCount.value)baseline.value=r
     paintResult(r);notice.value=r.reachable?'路线计算完成':'当前模式与情景下不可达'
   }catch(e){if(v===routeVersion){problem.value=e.message;result.value=null;resultLayer.clearLayers()}}finally{if(v===routeVersion)busy.value=false}
 }
@@ -184,7 +229,7 @@ async function iso(){
     const req={network_mode:mode.value,thresholds_sec:thresholds.value.map(t=>t*60),direction:direction.value,include_reachable_edges:false,...scenario()}
     if(facility.value!==null)req.facility_id=+facility.value;else req.center=center.value
     const d=await api('/service-area/isochrone',req);if(v!==workVersion||dead)return
-    isoResult.value=d;paintIso(d.isochrones_geojson);notice.value='服务区计算完成'
+    lastIsoRequest=req;isoResult.value=d;paintIso(d.isochrones_geojson);notice.value='服务区计算完成'
   }catch(e){if(v===workVersion){problem.value=e.message;isoResult.value=null;isoLayer.clearLayers()}}finally{if(v===workVersion)busy.value=false}
 }
 function paintSiting(r){
@@ -196,7 +241,7 @@ function paintSiting(r){
 async function siting(){
   const v=++workVersion;busy.value=true;problem.value='';comparison.value=null
   try{
-    const r=await api('/siting/mclp',{...sitingBody(),...scenario()});if(v!==workVersion||dead)return;sitingResult.value=r;paintSiting(r);notice.value='入站最大覆盖选址计算完成'
+    const req={...sitingBody(),...scenario()};const r=await api('/siting/mclp',req);if(v!==workVersion||dead)return;lastSitingRequest=req;exportScope.value='current';sitingResult.value=r;paintSiting(r);notice.value='入站最大覆盖选址计算完成'
   }catch(e){if(v===workVersion){problem.value=e.message;sitingResult.value=null;coverageLayer.clearLayers()}}finally{if(v===workVersion)busy.value=false}
 }
 async function compare(){
@@ -205,11 +250,11 @@ async function compare(){
     const b={siting_request:sitingBody(),...scenario()}
     if(lastRouteRequest)b.route_request=lastRouteRequest
     const r=await api('/scenario/compare',b);if(v!==workVersion||dead)return
-    comparison.value=r;sitingResult.value=r.siting.reselected;paintSiting(sitingResult.value);notice.value='基线 / 沿用原址 / 重选址已完成对比'
+    lastCompareRequest=b;const {siting_request,route_request,...capturedScenario}=b;lastSitingRequest={...siting_request,...capturedScenario};comparison.value=r;exportScope.value='comparison';sitingResult.value=r.siting.reselected;paintSiting(sitingResult.value);notice.value='基线 / 沿用原址 / 重选址已完成对比'
   }catch(e){if(v===workVersion)problem.value=e.message}finally{if(v===workVersion)busy.value=false}
 }
 async function switchTab(t){
-  tab.value=t;intent.value='';map?.getContainer().style.removeProperty('cursor');pickVersion++;workVersion++;routeVersion++;busy.value=false
+  tab.value=t;exportScope.value='current';intent.value='';map?.getContainer().style.removeProperty('cursor');pickVersion++;workVersion++;routeVersion++;busy.value=false
   resultLayer?.clearLayers();isoLayer?.clearLayers();coverageLayer?.clearLayers()
   if(t==='siting')mode.value='walk'
   if(t==='route'){if(result.value?.network_mode===mode.value)paintResult(result.value)}
@@ -273,6 +318,7 @@ watch([k,maxMinutes],()=>{if(tab.value==='siting')invalidateWork()})
 function fit(){if(meta.value){const [l,b,r,t]=meta.value.bbox_wgs84;map.fitBounds([[b,l],[t,r]],{padding:[20,20]})}}
 onMounted(async()=>{
   map=L.map(mapEl.value,{zoomControl:true,preferCanvas:true,attributionControl:true,minZoom:9,maxZoom:19}).setView([31.005,103.64],13)
+  L.control.scale({metric:true,imperial:false,position:'bottomleft',maxWidth:100}).addTo(map)
   for(const [p,z] of [['terrainPane',210],['waterPane',250],['populationPane',310],['roadPane',350]]){map.createPane(p).style.zIndex=z}
   if(new URLSearchParams(location.search).has('e2e'))window.__GIS_MAP_TEST__=map;map.attributionControl.setPrefix(false);map.attributionControl.addAttribution('© OpenStreetMap contributors · Copernicus DEM · WorldPop 2025')
   originLayer=L.layerGroup().addTo(map);resultLayer=L.layerGroup().addTo(map);isoLayer=L.layerGroup().addTo(map);coverageLayer=L.layerGroup().addTo(map);drawLayer=L.layerGroup().addTo(map)
@@ -327,6 +373,8 @@ onUnmounted(()=>{dead=true;resizeObserver?.disconnect();chart?.dispose();map?.re
           </template>
           <div class="divider"></div><div class="section-caption row"><span>灾损与阻断模拟</span><span class="tiny-badge">{{scenarioCount}}</span></div>
           <div class="split-buttons"><button data-testid="block" :class="{picking:intent==='block'}" @click="setIntent('block')">⚑ 点选道路</button><button data-testid="polygon" :class="{picking:intent==='polygon'}" @click="setIntent('polygon')">▱ 圈选区域</button></div>
+          <button v-if="tab==='route'&&meta?.demo?.[mode]?.blocked_segment_id!=null" class="ghost full" data-testid="demo-block" title="最快时间的固定真实路段实验，便于课堂复现" :disabled="!demoMatches||busy" @click="toggleDemoBlock">{{demoSegmentBlocked?'解除固定示例阻断':'复现固定示例阻断'}}</button>
+
           <div class="field"><label>模拟通行系数（速度折减）</label><input data-testid="damage-factor" aria-label="模拟通行系数" type="number" min="0.1" max="1" step="0.1" v-model.number="damageFactor" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbd6da;border-radius:6px;background:#fff;font:inherit"/></div>
           <button data-testid="damage" class="ghost full" :class="{picking:intent==='damage'}" @click="setIntent('damage')">⚡ 点选路段设置灾损</button>
           <div v-if="intent==='polygon'" class="split-buttons"><button data-testid="undo-polygon" :disabled="!drawPoints.length" @click="undoPolygonPoint">撤销顶点</button><button class="ghost full" @click="finishPolygon">确认区域 ({{drawPoints.length}} 点)</button></div>
@@ -371,6 +419,12 @@ onUnmounted(()=>{dead=true;resizeObserver?.disconnect();chart?.dispose();map?.re
           <div v-if="comparison?.route" class="result-card" data-testid="dispatch-route-comparison"><div class="card-top"><b>最近规划路线 · 调度比较</b><span class="ok-label">{{comparison.route.baseline.network_mode==='drive'?'车辆':'步行'}}</span></div><div class="small-row">原路径<b>{{dur(comparison.route.baseline.summary.network_time_s)}}</b></div><div class="small-row">受阻重规划<b>{{comparison.route.scenario.reachable?dur(comparison.route.scenario.summary.network_time_s):'不可达'}}</b></div><div class="small-row">网络时间差<b>{{fmt(comparison.route.network_time_delta_s,1)}}秒</b></div><div class="small-row">网络距离差<b>{{fmt(comparison.route.distance_delta_m,1)}}米</b></div><p class="hint">使用最近一次成功提交的路线参数与当前模拟阻断；路线在路径规划页查看。</p></div>
         </template>
         <div v-show="showChart&&((tab==='route'&&result?.metrics?.dijkstra&&result?.metrics?.astar)||(tab==='siting'&&sitingResult))" class="chart-card"><div class="label">{{tab==='route'?'扩展节点数量':'累计覆盖率（%）'}}</div><div ref="chartEl" class="chart"></div></div>
+        <div v-if="currentExport" class="result-card export-card" data-testid="analysis-export">
+          <div class="card-top"><b>结果导出</b><span class="ok-label">本机 · WGS84</span></div>
+          <label v-if="tab==='siting'&&comparison" class="export-scope">导出内容<select data-testid="export-scope" v-model="exportScope"><option value="current">当前选址结果</option><option value="comparison">调度方案对比</option></select></label>
+          <div class="split-buttons"><button class="ghost" data-testid="export-geojson" @click="downloadResult('geojson')">GeoJSON</button><button class="ghost" data-testid="export-analysis" @click="downloadResult('json')">分析 JSON</button></div>
+          <p class="hint">GIS 图层与完整请求、统计分开保存。含真实空间信息，仅供授权课程使用。</p>
+        </div>
         <div class="footer-note">地表坡度代理 / WorldPop 人口模型 / OSM 公开数据<br/>未覆盖完整交通转向法规，不用于真实救援指挥。</div>
       </aside>
     </main>

@@ -14,3 +14,11 @@
 @media(max-width:1050px){.panel-heading{top:-13px}.workspace{grid-template-columns:235px minmax(330px,1fr) 250px}}
 @media(max-width:840px){.workspace{grid-template-columns:1fr;display:flex;flex-direction:column}.app-shell{height:auto;min-height:100vh}.left-panel{order:1;overflow:visible;padding:10px 12px}.map-wrap{order:2;height:58vh;min-height:400px}.right-panel{order:3;overflow:visible;padding:12px}.panel-heading{position:static;padding:0}.tabs{flex-direction:row;gap:3px;margin:0}.tabs button{flex:1;justify-content:center;padding:8px 5px;gap:4px;font-size:11px}.control-body{gap:7px}.tag.snapshot{display:none}.map-toolbar{padding:9px}.map-toolbar div span{font-size:10px}.floating-tools{top:58px;right:7px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 54px)}.map-legend{bottom:29px;right:7px;gap:6px;padding:6px 8px;font-size:10px}.map-guide{bottom:10px;left:6px;max-width:calc(100% - 110px);font-size:10px;padding:5px}.right-panel .summary-grid{grid-template-columns:repeat(2,1fr)}}
 .floating-tools select{color:#3e626d;background:#fff;border:1px solid #ccdadf;border-radius:5px;padding:6px 6px;font-size:11px;font-weight:550;box-shadow:0 2px 6px #334a5212;max-width:110px}.terrain-image{image-rendering:auto}.slope-swatch{display:inline-block;width:14px;height:10px;border-radius:1px;border:1px solid #ffffff80;flex:none}.map-legend b{font-size:10px;color:#40585f}
+
+/* Local analytical export and an actual Leaflet metric scale, above map hints. */
+.export-card .export-scope{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:#607d87}
+.export-card select{color:#315d6e;background:white;border:1px solid #cbdadd;padding:6px 7px;border-radius:4px;font-size:11px}
+.export-card .ghost{font-size:11px;padding:7px 5px}
+.leaflet-bottom.leaflet-left .leaflet-control-scale{margin-bottom:48px;margin-left:14px}
+.leaflet-control-scale-line{font-size:10px!important;background:#fffffff2!important;border-color:#687f88!important;color:#355767!important}
+@media(max-width:840px){.leaflet-bottom.leaflet-left .leaflet-control-scale{margin-bottom:35px;margin-left:8px}}

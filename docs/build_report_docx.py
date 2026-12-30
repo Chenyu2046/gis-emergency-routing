@@ -54,10 +54,11 @@ def paragraph(d,text,style=None,no_indent=False):
     if no_indent:p.paragraph_format.first_line_indent=Cm(0)
     return p
 
-def add_table(d,rows):
+def add_table(d,rows,compact=False,widths=None):
     count=len(rows[0]);t=d.add_table(rows=len(rows),cols=count);t.autofit=False;t.alignment=WD_TABLE_ALIGNMENT.CENTER;t.style='Table Grid'
     # Widths match content type, avoid splitting dense text cells.
-    if count==4:w=[3.05,4.05,3.7,5.6]
+    if widths:w=widths
+    elif count==4:w=[3.05,4.05,3.7,5.6]
     elif count==5:w=[3.0,2.8,4.0,3.9,2.7]
     elif count==7:w=[2.75]+[2.27]*6
     elif count==3:w=[7.1,4.65,4.65]
@@ -70,7 +71,7 @@ def add_table(d,rows):
             hdr=OxmlElement('w:tblHeader');trpr.append(hdr)
         for j,txt in enumerate(row):
             cell=t.cell(i,j);cell.width=Cm(w[j]);cell.vertical_alignment=WD_CELL_VERTICAL_ALIGNMENT.CENTER
-            cell.text='';p=cell.paragraphs[0];p.paragraph_format.first_line_indent=Cm(0);p.paragraph_format.space_before=Pt(2);p.paragraph_format.space_after=Pt(3);p.paragraph_format.line_spacing=1.12
+            cell.text='';p=cell.paragraphs[0];p.paragraph_format.first_line_indent=Cm(0);p.paragraph_format.space_before=Pt(0.5 if compact else 2);p.paragraph_format.space_after=Pt(1 if compact else 3);p.paragraph_format.line_spacing=1.0 if compact else 1.12
             p.alignment=WD_ALIGN_PARAGRAPH.LEFT if j==0 or (count==4 and j>=1) else WD_ALIGN_PARAGRAPH.CENTER
             run=p.add_run(txt);set_font(run,9.3,i==0,'FFFFFF' if i==0 else '202020')
             tcPr=cell._tc.get_or_add_tcPr();shade=OxmlElement('w:shd');shade.set(qn('w:fill'),'214D53' if i==0 else ('F2F6F2' if i%2==0 else 'FFFFFF'));tcPr.append(shade)
@@ -95,7 +96,7 @@ def cover(d):
 def main(root,out):
     src=root/'docs/private/实训总报告.md';text=src.read_text(encoding='utf-8');text=text.split('## 最终课程专项复验补充')[0];lines=text.splitlines();start=lines.index('## 摘要');lines=lines[start:]
     d=Document();setup(d);cover(d)
-    maps=root/'docs/private/presentation/maps';shots=root/'experiments/outputs/e2e-p8-final';exper=root/'experiments/outputs';figures={
+    maps=root/'docs/private/presentation/maps';shots=root/'experiments/outputs/e2e-p9-final';exper=root/'experiments/outputs';figures={
       '## 3 网络构建与空间数据库':[(maps/'terrain.png','图 1　研究区地形、骨干道路与水系（Copernicus GLO-30、OSM 真实来源；研究区非行政边界）',10.4),(maps/'population_facilities.png','图 2　人口格网和医院/候选设施（WorldPop 2025 模型、OSM；非官方避难场所）',10.4)],
       '### 4.2 Dijkstra 与 A*':[(maps/'risk.png','图 3　坡度与危险环境参考分级（教学代理，非灾害概率或官方隐患图）',9.5)],
       '### 4.3 方向敏感服务区':[(maps/'hand_calculation.png','图 4　独立合成7节点、10有向边手算图（L为米，t为秒；非真实研究区空间数据）',15.4)],
@@ -103,7 +104,8 @@ def main(root,out):
       '### 6.3 灾损情景比较（均为模拟）':[(exper/'efficiency.png','图 7　真实同输入基线组平均扩展节点（包含不可达样本）',14.9)],
       '### 6.4 最大覆盖曲线':[(maps/'route_comparison.png','图 8　同一真实道路 OD 的模型基线与模拟闭路绕行（非真实事故）',13.5)],
       '### 6.5 深度迭代：敏感性与独立精确校验':[(shots/'07_isochrone_overview.png','图 9　实际交互入站等时圈，着色范围为可达路网缓冲近似',16.0),(shots/'08_siting_overview.png','图 10　真实格网与候选设施计算的最大覆盖及服务范围结果',16.0)],
-      '## 7 运行、演示与学习总结':[(shots/'14_slope_risk_overlay.png','图 11　真实坡度栅格、易灾路段代理和水系环境的本机叠加展示',15),(exper/'coverage_curve.png','图 12　10 分钟阈值下 k=1～6 实际覆盖率曲线，分母固定',14.6)]}
+      '### 6.11 本地导出与独立GIS复核（P9）':[(shots/'15_local_export.png','图 11　实际浏览器本地结果导出与米制比例尺（真实数据不公开）',13.5)],
+      '## 7 运行、演示与学习总结':[(shots/'14_slope_risk_overlay.png','图 12　真实坡度栅格、易灾路段代理和水系环境的本机叠加展示',15),(exper/'coverage_curve.png','图 13　10 分钟阈值下 k=1～6 实际覆盖率曲线，分母固定',14.6)]}
     i=0
     while i<len(lines):
         x=lines[i].strip()
@@ -124,12 +126,11 @@ def main(root,out):
         else:paragraph(d,x,no_indent=x.startswith('**关键词'))
         i+=1
     # Evidence index and a truthful division template, not fake student roles.
-    d.add_page_break()
     d.add_heading('附录 A　交付材料与验收索引',1)
-    add_table(d,[['交付材料','实际文件（项目根目录）','状态'],['原始数据与校验','data/raw/metadata.md、source_manifest.json','可追溯'],['空间数据库','data/processed/emergency_data.gpkg、graph_qa.json','实测'],['历史参考层','data/private_input/historical_hazards/','可选，不改变权重'],['算法与API源码','backend/app；pipeline','源码+测试'],['真实前端与截图','frontend/dist；experiments/outputs/e2e-p8-final/','实测生产构建'],['实验与验收','experiments/published/；docs/course_acceptance.md','原始需求逐项'],['答辩','20页PPT与逐页讲稿','完整，可编辑']])
+    add_table(d,[['交付材料','实际文件（项目根目录）','状态'],['原始数据与校验','data/raw/metadata.md、source_manifest.json','可追溯'],['空间数据库','data/processed/emergency_data.gpkg、graph_qa.json','实测'],['历史参考层','data/private_input/historical_hazards/','可选，不改变权重'],['算法与API源码','backend/app；pipeline','源码+测试'],['真实前端与截图','frontend/dist；experiments/outputs/e2e-p9-final/','实测生产构建'],['实验与验收','experiments/published/；docs/course_acceptance.md','原始需求逐项'],['答辩','20页PPT与逐页讲稿','完整，可编辑']],compact=True,widths=[4.3,9.1,3.0])
     d.add_heading('附录 B　小组真实分工及指导审核（待组员填写）',1)
     paragraph(d,'原始课程要求地学分析、算法实现、后端数据库、前端报告四类角色轮换。以下留空由实际小组核对贡献及答辩分工，不记录虚构个人经历。',no_indent=True)
-    add_table(d,[['成员姓名/学号','实际承担及代码/材料佐证','答辩分工'],*[['待填','待填','待填'] for _ in range(7)]])
+    add_table(d,[['成员姓名/学号','实际承担及代码/材料佐证','答辩分工'],*[['待填','待填','待填'] for _ in range(7)]],compact=True,widths=[4.0,8.5,3.9])
     paragraph(d,'指导教师对选题/研究区/数据源的审核意见：待确认。课程最终格式、实际贡献与评定应由学生团队和授课教师按学校要求完成。',no_indent=True)
     out.parent.mkdir(parents=True,exist_ok=True);d.save(out);print(out)
 if __name__=='__main__':

@@ -16,10 +16,10 @@ def main():
     errors=[];external=[];checks={}
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path=os.getenv("CHROMIUM_BINARY") or None,headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
-        context=browser.new_context(viewport={'width':1440,'height':900},locale='zh-CN')
+        context=browser.new_context(viewport={'width':1440,'height':900},locale='zh-CN',accept_downloads=True)
         page=context.new_page();page.set_default_timeout(90000)
         def offline(r):
-            if not r.request.url.startswith(a.url+'/') and not r.request.url.startswith('data:'):
+            if not r.request.url.startswith(a.url+'/') and not r.request.url.startswith('data:') and not r.request.url.startswith('blob:'+a.url+'/'):
                 external.append(r.request.url);r.abort()
             else:r.continue_()
         page.route('**/*',offline)
@@ -31,6 +31,12 @@ def main():
         expect(page.get_by_test_id('notice')).to_contain_text('真实来源图层加载完成',timeout=90000)
         expect(page.get_by_test_id('topology-summary')).to_contain_text('无向物理路段')
         checks['topology_summary_visible']=True
+        expect(page.locator('.leaflet-control-scale-line')).to_be_visible();assert page.locator('.leaflet-control-scale-line').inner_text().strip().endswith(('m','km'));checks['metric_map_scale_visible']=True
+        (a.out/'exports').mkdir(exist_ok=True)
+        def export_result(button,name):
+            with page.expect_download(timeout=90000) as d:page.get_by_test_id(button).click()
+            download=d.value;assert download.suggested_filename.endswith('.'+name.rsplit('.',1)[-1]);dest=a.out/'exports'/name;download.save_as(dest)
+            return json.loads(dest.read_text(encoding='utf8'))
         if meta.get('terrain',{}).get('available'):
             with page.expect_response(lambda r:'/network/terrain/hillshade?' in r.url) as r:page.get_by_test_id('terrain-select').select_option('hillshade')
             assert r.value.status==200;expect(page.get_by_test_id('terrain-summary')).to_contain_text('30m');page.screenshot(path=str(a.out/'12_hillshade.png'));checks['terrain_hillshade_real_png']=True
@@ -62,7 +68,16 @@ def main():
         assert base['reachable'] and base['metrics']['cost_consistent']
         checks['baseline_time_s']=base['summary']['network_time_s'];checks['baseline_route_edges']=len(base['summary']['edge_ids'])
         assert abs(base['summary']['network_time_s']-demo['baseline_time_s'])<1e-4
+        # Actual local browser download from the computed route, not an injected object.
+        gx=export_result('export-geojson','baseline-route.geojson');assert gx['type']=='FeatureCollection' and gx['metadata']['kind']=='route';assert gx['features'][0]['geometry']==base['route_geojson']['geometry'];assert gx['features'][0]['properties']['analysis_layer']=='planned_route';checks['local_route_geojson_export']=True
+        page.screenshot(path=str(a.out/'15_local_export.png'));page.locator('.right-panel').evaluate('(e)=>e.scrollTop=0')
         page.screenshot(path=str(a.out/'01_route.png'))
+        # Reproducible classroom shortcut applies the *same real road ID*;
+        # independent manual pixel-click verification remains below.
+        with page.expect_response(lambda r:r.url.endswith('/route/plan') and r.request.method=='POST') as r:page.get_by_test_id('demo-block').click()
+        fixed=r.value.json()['data'];assert sid in r.value.request.post_data_json['blocked_segment_ids'] and math.isclose(fixed['summary']['network_time_s'],demo['detour_time_s'],abs_tol=1e-6)
+        with page.expect_response(lambda r:r.url.endswith('/route/plan') and r.request.method=='POST') as r:page.get_by_test_id('demo-block').click()
+        assert math.isclose(r.value.json()['data']['summary']['network_time_s'],base['summary']['network_time_s'],abs_tol=1e-6);checks['classroom_fixed_real_block_shortcut']=True
         # Map is actually operated through a pixel click. The test-only hook is
         # used to position the viewport and compute midpoint screen coordinates.
         page.get_by_test_id('block').click()
@@ -76,8 +91,9 @@ def main():
         detour=r.value.json()['data'];assert detour['reachable'] and detour['summary']['network_time_s']>base['summary']['network_time_s']
         assert not set(detour['summary']['edge_ids'])&set(detour['affected_blocked_edges'])
         checks['detour_time_s']=detour['summary']['network_time_s'];checks['blocked_segment_clicked']=True
+        exported=export_result('export-analysis','blocked-route-analysis.json');assert exported['kind']=='route' and sid in exported['input']['blocked_segment_ids'];assert math.isclose(exported['output']['summary']['network_time_s'],detour['summary']['network_time_s'],abs_tol=1e-7);assert math.isclose(exported['baseline']['summary']['network_time_s'],base['summary']['network_time_s'],abs_tol=1e-7);checks['local_blocked_route_analysis_export']=True
         page.get_by_role('button',name='◎ 全域').click();page.wait_for_timeout(400);expect(page.get_by_test_id('route-result')).to_be_visible()
-        page.screenshot(path=str(a.out/'02_detour.png'))
+        page.locator('.right-panel').evaluate('(e)=>e.scrollTop=0');page.screenshot(path=str(a.out/'02_detour.png'))
         with page.expect_response(lambda r:r.url.endswith('/route/plan') and r.request.method=='POST') as r:page.get_by_test_id('reset').click()
         assert math.isclose(r.value.json()['data']['summary']['network_time_s'],base['summary']['network_time_s'])
         checks['reset_restores']=True
@@ -143,14 +159,16 @@ def main():
         iso=r.value.json()['data'];assert iso['direction']=='inbound' and len(iso['statistics'])==3
         assert all(x['covered_population'] is not None for x in iso['statistics'])
         checks['inbound_thresholds']=len(iso['statistics']);expect(page.get_by_test_id('iso-result')).to_be_visible()
-        page.screenshot(path=str(a.out/'03_isochrone.png'));page.get_by_role('button',name='◎ 全域').click();page.wait_for_timeout(350);page.screenshot(path=str(a.out/'07_isochrone_overview.png'))
+        geo=export_result('export-geojson','inbound-isochrone.geojson');actual=[f for f in geo['features'] if f['properties']['analysis_layer']=='isochrones'];assert [f['geometry'] for f in actual]==[f['geometry'] for f in iso['isochrones_geojson']['features']];checks['local_service_area_geojson_export']=True
+        page.locator('.right-panel').evaluate('(e)=>e.scrollTop=0');page.screenshot(path=str(a.out/'03_isochrone.png'));page.get_by_role('button',name='◎ 全域').click();page.wait_for_timeout(350);page.screenshot(path=str(a.out/'07_isochrone_overview.png'))
         # Changing one threshold must clear stale result before any explicit recomputation.
-        page.get_by_role('checkbox',name='15 分钟').uncheck();expect(page.get_by_test_id('iso-result')).to_have_count(0);checks['threshold_change_invalidates_previous_result']=True;page.get_by_role('checkbox',name='15 分钟').check()
+        page.get_by_role('checkbox',name='15 分钟').uncheck();expect(page.get_by_test_id('iso-result')).to_have_count(0);checks['threshold_change_invalidates_previous_result']=True;expect(page.get_by_test_id('analysis-export')).to_have_count(0);checks['stale_analysis_export_removed']=True;page.get_by_role('checkbox',name='15 分钟').check()
         page.get_by_role('button',name='03 避难所选址').click()
         with page.expect_response(lambda r:r.url.endswith('/siting/mclp') and r.request.method=='POST',timeout=120000) as r:page.get_by_test_id('siting').click()
         sol=r.value.json()['data'];assert len(sol['selected_facilities'])==3 and math.isclose(sol['total_population'],meta['population']['population_total'])
         checks['selected_facilities']=len(sol['selected_facilities']);checks['coverage_rate_pct']=sol['coverage_rate_pct'];expect(page.get_by_test_id('siting-result')).to_be_visible()
-        page.screenshot(path=str(a.out/'04_siting.png'));page.get_by_role('button',name='◎ 全域').click();page.wait_for_timeout(350);page.screenshot(path=str(a.out/'08_siting_overview.png'))
+        gx=export_result('export-geojson','siting-coverage.geojson');assert gx['metadata']['service_area_geometries_included'];assert sum(f['properties']['analysis_layer']=='selected_facilities' for f in gx['features'])==3;assert sum(f['properties']['analysis_layer']=='selected_demand_coverage' for f in gx['features'])==len(sol['demands_geojson']['features']);checks['local_siting_geojson_export']=True
+        page.locator('.right-panel').evaluate('(e)=>e.scrollTop=0');page.screenshot(path=str(a.out/'04_siting.png'));page.get_by_role('button',name='◎ 全域').click();page.wait_for_timeout(350);page.screenshot(path=str(a.out/'08_siting_overview.png'))
         with page.expect_response(lambda r:r.url.endswith('/scenario/compare') and r.request.method=='POST',timeout=120000) as r:page.get_by_test_id('compare').click()
         comp=r.value.json()['data']
         assert sid in r.value.request.post_data_json['blocked_segment_ids']
@@ -158,6 +176,7 @@ def main():
         assert comp['siting']['fixed_after']['coverage_rate_pct']<=comp['siting']['baseline']['coverage_rate_pct']+1e-9
         checks['compare_with_actual_blocked_route']=True
         checks['compare_blocked_time_delta_s']=comp['route']['network_time_delta_s']
+        expect(page.get_by_test_id('export-scope')).to_have_value('comparison');e=export_result('export-analysis','scenario-comparison.json');assert e['kind']=='comparison' and sid in e['input']['blocked_segment_ids'] and math.isclose(e['output']['route']['network_time_delta_s'],comp['route']['network_time_delta_s'],abs_tol=1e-7);checks['local_comparison_analysis_export']=True
         expect(page.get_by_test_id('comparison')).to_be_visible();page.get_by_test_id('dispatch-route-comparison').scroll_into_view_if_needed();expect(page.get_by_test_id('dispatch-route-comparison')).to_contain_text('网络时间差');checks['route_dispatch_comparison_visible']=True;page.screenshot(path=str(a.out/'05_comparison.png'))
         page.get_by_test_id('reset').click()
         with page.expect_response(lambda r:r.url.endswith('/scenario/compare') and r.request.method=='POST',timeout=120000) as r:page.get_by_test_id('compare').click()
@@ -168,6 +187,7 @@ def main():
         page.get_by_role('slider',name='选址数量').fill('37');page.locator('.control-body select').select_option('20')
         with page.expect_response(lambda r:r.url.endswith('/siting/mclp') and r.request.method=='POST') as r:page.get_by_test_id('siting').click()
         high=r.value.json()['data'];assert len(high['selected_facilities'])==37 and not high['service_area_geometries_included'];expect(page.get_by_test_id('siting-result')).to_contain_text('隐藏逐设施服务面');checks['high_k_stats_preserved_geometry_budget']=True
+        gx=export_result('export-geojson','high-k-coverage.geojson');assert not gx['metadata']['service_area_geometries_included'] and sum(f['properties']['analysis_layer']=='selected_facilities' for f in gx['features'])==37 and not any(f['properties']['analysis_layer']=='selected_service_areas' for f in gx['features']);checks['high_k_export_no_invented_service_geometry']=True
         page.get_by_role('button',name='01 路径规划').click()
         with page.expect_response(lambda r:r.url.endswith('/route/plan') and r.request.method=='POST') as r:page.get_by_test_id('demo').click()
         wr=r.value.json()['data'];assert wr['network_mode']=='walk' and wr['reachable']

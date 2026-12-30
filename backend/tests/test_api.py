@@ -183,3 +183,37 @@ def test_large_avoid_geometry_rejected_before_route_state_change(real):
         assert bad.status_code==400 and '512' in bad.json()['message']
         after=c.post('/api/v1/route/plan',json=req).json()['data']
         assert after['scenario_version']==base['scenario_version'] and after['summary']['edge_ids']==base['summary']['edge_ids']
+
+
+def test_gzip_content_negotiation_public_unit():
+    from backend.app.http_json import accepts_gzip,byte_response
+    from types import SimpleNamespace
+    import gzip
+    assert accepts_gzip('gzip, deflate, br')
+    assert accepts_gzip('GZIP;q=0.5')
+    assert accepts_gzip('*;q=0.8')
+    assert not accepts_gzip('gzip;q=0,*;q=1')
+    assert not accepts_gzip('gzip;q=bad')
+    assert not accepts_gzip('identity')
+    raw=b'{"data":"'+b'a'*100000+b'"}'
+    r=byte_response(raw,SimpleNamespace(headers={'accept-encoding':'gzip'}))
+    assert r.headers['content-encoding']=='gzip' and r.headers['vary']=='Accept-Encoding'
+    assert gzip.decompress(r.body)==raw and len(r.body)<len(raw)
+    a=byte_response(raw,SimpleNamespace(headers={'accept-encoding':'gzip;q=0'}))
+    assert 'content-encoding' not in a.headers and a.body==raw
+    assert 'content-encoding' not in byte_response(b'{}',SimpleNamespace(headers={'accept-encoding':'gzip'})).headers
+
+
+def test_real_gzip_preserves_actual_map_and_service_data(real):
+    with TestClient(create_app(dataset=real)) as c:
+        url='/api/v1/network/roads?network_mode=drive'
+        a=c.get(url,headers={'Accept-Encoding':'identity'});g=c.get(url,headers={'Accept-Encoding':'gzip'});g2=c.get(url,headers={'Accept-Encoding':'gzip'})
+        assert a.content==g.content==g2.content and 'content-encoding' not in a.headers and g.headers['content-encoding']=='gzip'
+        assert int(g.headers['content-length'])<int(a.headers['content-length']) and int(g.headers['content-length'])==int(g2.headers['content-length'])
+        assert c.app.state.static_json['drive'][1] is not None
+        fac=real.candidates[0].id;req={'facility_id':fac,'thresholds_sec':[300,600,900],'include_reachable_edges':False}
+        a=c.post('/api/v1/service-area/isochrone',json=req,headers={'Accept-Encoding':'identity'})
+        b=c.post('/api/v1/service-area/isochrone',json=req,headers={'Accept-Encoding':'gzip'})
+        assert a.json()==b.json()
+        # If this actual output is above the budget, the negotiated body is compressed.
+        if len(a.content)>=32768:assert b.headers['content-encoding']=='gzip' and int(b.headers['content-length'])<int(a.headers['content-length'])

@@ -1,0 +1,257 @@
+{
+  "status": "PASS",
+  "database_sha256": "117b132866f88d29255f7593661a05b225edae0bec975d92d55641848b6585a7",
+  "cycles": 60,
+  "workers": 4,
+  "mixed_actual_requests": 720,
+  "mixed_duration_s": 176.9859310209995,
+  "mixed_throughput_req_s": 4.068119967764961,
+  "all_semantic_results_equal_to_idle_reference": true,
+  "logic_invariant_baseline_restored_after_stress": true,
+  "process_resources": {
+    "ready": {
+      "ms": 9384.731723001096,
+      "rss_mib": 436.38671875,
+      "fds": 11,
+      "threads": 19
+    },
+    "warmed": {
+      "elapsed_s": 12.926071984000373,
+      "rss_mib": 464.97265625,
+      "fds": 11,
+      "threads": 19
+    },
+    "after_mixed": {
+      "elapsed_s": 189.91224130500086,
+      "rss_mib": 478.25390625,
+      "fds": 12,
+      "threads": 21
+    },
+    "quiescent": {
+      "elapsed_s": 213.45729377800126,
+      "rss_mib": 549.52734375,
+      "fds": 9,
+      "threads": 19
+    }
+  },
+  "mixed_phase_resource_windows": {
+    "first_quarter": {
+      "rss_mib": {
+        "median": 469.78125,
+        "max": 474.47265625
+      },
+      "fds": {
+        "median": 14,
+        "max": 15
+      },
+      "threads": {
+        "median": 20,
+        "max": 21
+      }
+    },
+    "last_quarter": {
+      "rss_mib": {
+        "median": 478.25390625,
+        "max": 478.85546875
+      },
+      "fds": {
+        "median": 13,
+        "max": 13
+      },
+      "threads": {
+        "median": 21,
+        "max": 21
+      }
+    },
+    "samples_n": 271
+  },
+  "peak": {
+    "rss_mib": 675.5859375,
+    "fds": 15,
+    "threads": 22
+  },
+  "latency_by_case": {
+    "roads_drive": {
+      "n": 60,
+      "idle_ms_single": 315.103655000712,
+      "mixed_latency_ms_p50": 857.9305200000817,
+      "mixed_latency_ms_p95": 2105.0217794987475,
+      "max_ms": 2833.1645939997543,
+      "median_decoded_response_bytes": 5721563.0,
+      "median_wire_response_bytes": 747740.0
+    },
+    "roads_walk": {
+      "n": 60,
+      "idle_ms_single": 206.59250900098414,
+      "mixed_latency_ms_p50": 1135.767417500574,
+      "mixed_latency_ms_p95": 2357.872030000726,
+      "max_ms": 2931.675763000385,
+      "median_decoded_response_bytes": 6749430.0,
+      "median_wire_response_bytes": 886772.0
+    },
+    "population": {
+      "n": 60,
+      "idle_ms_single": 45.863826000640984,
+      "mixed_latency_ms_p50": 241.58506099956867,
+      "mixed_latency_ms_p95": 848.4612622998609,
+      "max_ms": 1391.7579549997754,
+      "median_decoded_response_bytes": 1953210.0,
+      "median_wire_response_bytes": 206070.0
+    },
+    "route_base": {
+      "n": 60,
+      "idle_ms_single": 31.645019000279717,
+      "mixed_latency_ms_p50": 89.80852449985832,
+      "mixed_latency_ms_p95": 561.0323923010579,
+      "max_ms": 797.0896150000044,
+      "median_decoded_response_bytes": 4501.0,
+      "median_wire_response_bytes": 4501.0
+    },
+    "route_closure": {
+      "n": 60,
+      "idle_ms_single": 27.289883999401354,
+      "mixed_latency_ms_p50": 224.38925799997378,
+      "mixed_latency_ms_p95": 859.6366562499497,
+      "max_ms": 1752.6631240016286,
+      "median_decoded_response_bytes": 4328.0,
+      "median_wire_response_bytes": 4328.0
+    },
+    "route_damage": {
+      "n": 60,
+      "idle_ms_single": 16.724213999623316,
+      "mixed_latency_ms_p50": 286.4253005000137,
+      "mixed_latency_ms_p95": 909.4101013010002,
+      "max_ms": 2873.411013000805,
+      "median_decoded_response_bytes": 4508.0,
+      "median_wire_response_bytes": 4508.0
+    },
+    "route_walk": {
+      "n": 60,
+      "idle_ms_single": 4.918833999909111,
+      "mixed_latency_ms_p50": 223.80605899979855,
+      "mixed_latency_ms_p95": 639.6670067998454,
+      "max_ms": 1429.6853180003382,
+      "median_decoded_response_bytes": 6380.0,
+      "median_wire_response_bytes": 6380.0
+    },
+    "iso_inbound_light": {
+      "n": 60,
+      "idle_ms_single": 33.576470999832964,
+      "mixed_latency_ms_p50": 524.736946998928,
+      "mixed_latency_ms_p95": 1499.740847650173,
+      "max_ms": 1958.5129079987382,
+      "median_decoded_response_bytes": 36727.0,
+      "median_wire_response_bytes": 13207.0
+    },
+    "iso_outbound_light": {
+      "n": 60,
+      "idle_ms_single": 215.127849000055,
+      "mixed_latency_ms_p50": 922.0497079995766,
+      "mixed_latency_ms_p95": 1410.0674186009198,
+      "max_ms": 1753.3424110006308,
+      "median_decoded_response_bytes": 282733.0,
+      "median_wire_response_bytes": 99452.0
+    },
+    "siting": {
+      "n": 60,
+      "idle_ms_single": 50.1873519988294,
+      "mixed_latency_ms_p50": 439.7373579995474,
+      "mixed_latency_ms_p95": 1094.9092770993047,
+      "max_ms": 1613.3572060007282,
+      "median_decoded_response_bytes": 4443.0,
+      "median_wire_response_bytes": 4443.0
+    },
+    "compare": {
+      "n": 60,
+      "idle_ms_single": 147.29656999952567,
+      "mixed_latency_ms_p50": 501.5169305006566,
+      "mixed_latency_ms_p95": 969.8396597003008,
+      "max_ms": 1382.343140001467,
+      "median_decoded_response_bytes": 25696.5,
+      "median_wire_response_bytes": 25696.5
+    },
+    "invalid": {
+      "n": 60,
+      "idle_ms_single": 2.3242520001076628,
+      "mixed_latency_ms_p50": 176.76838750048773,
+      "mixed_latency_ms_p95": 580.036103049224,
+      "max_ms": 645.0437679995957,
+      "median_decoded_response_bytes": 77.0,
+      "median_wire_response_bytes": 77.0
+    }
+  },
+  "largest_supported_siting_stats": {
+    "k": 37,
+    "threshold_sec": 3600,
+    "coverage_rate_pct": 97.2157049103785,
+    "elapsed_ms": 1088.268588999199,
+    "response_bytes": 48338,
+    "wire_response_bytes": 6214,
+    "content_encoding": "gzip"
+  },
+  "six_level_max_isochrone_threshold": {
+    "threshold_sec": 3600,
+    "levels": 6,
+    "statistics": [
+      {
+        "threshold_sec": 300.0,
+        "area_km2": 12.524132782485822,
+        "reachable_nodes": 1350,
+        "reachable_edge_count": 2524,
+        "complete_edge_count": 2284,
+        "covered_population": null,
+        "direction": "outbound"
+      },
+      {
+        "threshold_sec": 600.0,
+        "area_km2": 48.5887796902518,
+        "reachable_nodes": 6396,
+        "reachable_edge_count": 11806,
+        "complete_edge_count": 11481,
+        "covered_population": null,
+        "direction": "outbound"
+      },
+      {
+        "threshold_sec": 900.0,
+        "area_km2": 76.48112240453283,
+        "reachable_nodes": 10774,
+        "reachable_edge_count": 20357,
+        "complete_edge_count": 20174,
+        "covered_population": null,
+        "direction": "outbound"
+      },
+      {
+        "threshold_sec": 1800.0,
+        "area_km2": 90.2483729020865,
+        "reachable_nodes": 14156,
+        "reachable_edge_count": 27162,
+        "complete_edge_count": 27130,
+        "covered_population": null,
+        "direction": "outbound"
+      },
+      {
+        "threshold_sec": 2700.0,
+        "area_km2": 92.05666385467671,
+        "reachable_nodes": 14756,
+        "reachable_edge_count": 28353,
+        "complete_edge_count": 28353,
+        "covered_population": null,
+        "direction": "outbound"
+      },
+      {
+        "threshold_sec": 3600.0,
+        "area_km2": 92.05666385467671,
+        "reachable_nodes": 14756,
+        "reachable_edge_count": 28353,
+        "complete_edge_count": 28353,
+        "covered_population": null,
+        "direction": "outbound"
+      }
+    ],
+    "elapsed_ms": 13286.677246000181,
+    "response_bytes": 25781214,
+    "wire_response_bytes": 7888414,
+    "content_encoding": "gzip"
+  },
+  "claim_boundary": "Real local single-process course workload. No production, physical Windows or indefinite leak-free guarantee. Peak includes a max-threshold service area; post-warm RSS may retain allocator pages."
+}

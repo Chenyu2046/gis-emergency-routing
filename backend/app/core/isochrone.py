@@ -13,6 +13,8 @@ class IsoLevel:
     reached_lines:list
     reached_nodes:list
     polygon:object
+    visual_buffer_inputs:int=0
+    visual_nesting_padding_applied:bool=False
 
 def service_area(graph,center,thresholds,scenario=EMPTY,*,inbound=False,center_access_s=0.,buffer_m=80.):
     thresholds=sorted(set(thresholds))
@@ -21,6 +23,15 @@ def service_area(graph,center,thresholds,scenario=EMPTY,*,inbound=False,center_a
     budget=max(thresholds)-center_access_s
     all_dist=threshold_dijkstra(graph,center,budget,scenario,reverse=inbound) if budget>=0 else {}
     levels=[]
+    # Only display geometry is incrementally covered. All network edge and node
+    # traversal outputs and costs below are still recomputed exactly per threshold.
+    full_visual=set();seen_fractions={};center_point_added=False
+    visual_keys={}
+    def visual_key(eid):
+        if eid not in visual_keys:
+            e=graph.edges_by_id[eid]
+            visual_keys[eid]=(e.segment_id,min(e.coords,e.coords[::-1]))
+        return visual_keys[eid]
     for limit in thresholds:
         available=limit-center_access_s
         dist={n:d for n,d in all_dist.items() if d<=available}
@@ -36,16 +47,36 @@ def service_area(graph,center,thresholds,scenario=EMPTY,*,inbound=False,center_a
                 if frac<1:line=substring(line,0,frac,normalized=True)
                 if line.geom_type!='LineString' or line.length==0:continue
                 lines.append((e.edge_id,e.segment_id,frac,line))
-        # Buffer geometry is explicitly a visual proxy, not a coverage calculation.
-        pieces=[x[3] for x in lines]
-        if not pieces and center in dist:pieces=[Point(graph.nodes[center])]
-        # Avoid noding the entire large road network before buffering. Buffer each
-        # reachable line first, then dissolve with vectorized GEOS union. This is
-        # a visualization proxy; 4 quadrant segments are sufficient at 80m.
-        polygon=shapely.union_all(shapely.buffer(pieces,buffer_m,quad_segs=4)) if pieces else GeometryCollection()
-        if levels and not levels[-1].polygon.is_empty:
-            # GEOS rounding on buffered arc vertices can leave sub-millimetre slivers.
-            # A 0.1 mm outward tolerance guarantees visual nesting, never coverage.
-            polygon=polygon.union(levels[-1].polygon).buffer(0.0001)
-        levels.append(IsoLevel(limit,dist,lines,list(dist),polygon))
+        # A physical line that is fully reachable stays fully covered for
+        # all subsequent larger thresholds. Opposite directed edges can share
+        # this visual buffer, never their network information.
+        # Canonical coordinates prevent accidental deduplication of different
+        # geometries even if a synthetic graph reuses a segment identifier.
+        new_pieces=[]
+        for eid,sid,frac,line in lines:
+            key=visual_key(eid)
+            if frac==1. and key not in full_visual:
+                full_visual.add(key);new_pieces.append(line)
+        for eid,sid,frac,line in lines:
+            if visual_key(eid) in full_visual or frac<=seen_fractions.get(eid,0.):continue
+            seen_fractions[eid]=frac
+            new_pieces.append(line)
+        if not lines and center in dist and not center_point_added:
+            center_point_added=True
+            new_pieces.append(Point(graph.nodes[center]))
+        previous=levels[-1].polygon if levels else GeometryCollection()
+        padded=False
+        if new_pieces:
+            buffered=list(shapely.buffer(new_pieces,buffer_m,quad_segs=4))
+            if not previous.is_empty:buffered.append(previous)
+            polygon=shapely.union_all(buffered)
+            # GEOS may leave tiny floating-point differences in topology at a
+            # boundary. Use only the same explicit 0.1mm display padding if
+            # the union fails to cover the previous level; do not repeatedly
+            # round thousands of already-covered vertices unconditionally.
+            if not previous.is_empty and not polygon.covers(previous):
+                polygon=polygon.buffer(0.0001);padded=True
+        else:
+            polygon=previous
+        levels.append(IsoLevel(limit,dist,lines,list(dist),polygon,len(new_pieces),padded))
     return levels

@@ -62,7 +62,7 @@ OSM © OpenStreetMap contributors，ODbL: https://www.openstreetmap.org/copyrigh
 - [完整交付范围、大小及发布限制](docs/DELIVERY.md)
 
 ### 原始课程方案五专项复核
-见 [原始需求逐项复核与残余限制](docs/course_acceptance.md)。最新 37/37 自动化测试、34 条真实浏览器检查记录已通过；NetworkX 有向/无向拓扑审计及实际悬挂边、相交歧义诊断见 [拓扑审计](experiments/published/course_topology_audit.json)。
+见 [原始需求逐项复核与残余限制](docs/course_acceptance.md)。最新 43/43 Python 自动化测试、6/6 前端单元测试、43 条真实浏览器检查记录已通过；NetworkX 有向/无向拓扑审计及实际悬挂边、相交歧义诊断见 [拓扑审计](experiments/published/course_topology_audit.json)。
 
 补充 [官方数据与相交复核](docs/official_data_review.md)、[PPT设计参考](docs/presentation_design.md)、[敏感性与独立穷举结果](experiments/published/sensitivity.json)。私有完整包可在安装前运行 `python scripts/doctor.py --manifest --no-runtime` 校验全部交付文件。
 
@@ -80,3 +80,8 @@ OSM © OpenStreetMap contributors，ODbL: https://www.openstreetmap.org/copyrigh
 - 区域绘制预先限制并校验几何数组，避免大/错误输入导致GEOS异常；合法地理输入及算法输出保持不变。
 
 - 真正干净Linux首装复验：新venv、无原始数据及开发包、仅13直接运行锁，实际安装31运行包（另pip），launch脚本约66.15秒达到ready、pip check PASS、10项真实HTTP结果保持基线/绕行/覆盖。首轮实际发现shell引号错误并修复后重验通过；见 experiments/published/clean_linux_runtime.json。仍不能冒充Windows实机。
+
+### P9 分析结果与真实等时圈性能
+- WebGIS右侧当前分析支持本地JSON/GeoJSON下载（不上传），米制比例尺与固定示例阻断/恢复按钮便于课堂验证；任意图上操作仍可用。见 [实机演示手册](docs/demo_runbook.md)、[答辩高频问答](docs/defense_qa.md)。
+- GIS复核可运行 `python scripts/convert_export_gpkg.py 输入.geojson 输出.gpkg`，分层投影EPSG:32648；4份真实浏览器下载和2份JSON已独立核验（[验证统计](experiments/published/export_gpkg_verification.json)）。高k统计模式不虚构服务面。
+- [七对独立进程](experiments/published/isochrone_geometry_ab.json)：六级计算中位41.47→10.58s、峰值823.3→479.3MiB，网络数据完全一致；展示面首对各级1cm互相包含，未压缩WKB增约22%。[HTTP单臂实际对比](experiments/published/http_geometry_p9.json)六级响应体21.15→7.89MB gzip（-62.70%），反而解码25.78MB；不做公网性能承诺。
