@@ -53,8 +53,13 @@ P15 安装与发布边界：真正新Linux x86_64 CPython3.12环境（无继承�
 - 证据：experiments/published/browser_candidate_p16.json、export_candidate_p16.json、export_gpkg_verification_p16.json、export_ground_failure_p16.json、clean_linux_runtime_p16.json。独立来源场所轮廓不是实际避难设施可靠性认证，不虚构容量或正式资格。
 
 
-## P17 最终安装与证据闭环
+## P17 安装与证据闭环
 
-P17 完成最终验收：60/60 Python（21.72秒、2条依赖警告、0跳过），8/8 Node，70条真实浏览器交互记录（47主链+3状态+9历史+11候选，0外网请求/0页面异常）。真实新Linux x86_64 CPython3.12在中文和空格路径下用启动脚本实际安装31个运行依赖（另pip），57.21秒达到健康状态、16项HTTP通过；已安装应用Python回环守卫17项HTTP通过，非回环尝试0。可选离线Windows x64 CPython3.12轮包在中文/空格目录实际解包校验31个SHA，确认运行锁一致、重复启动复用及目标平台无索引dry-run；启动脚本和归档拒绝不匹配/篡改/非法路径并保留已有文件。没有实体Windows执行，Linux首次安装使用PyPI。
+P17 阶段验收：60/60 Python（21.72秒、2条依赖警告、0跳过），8/8 Node，70条真实浏览器交互记录（47主链+3状态+9历史+11候选，0外网请求/0页面异常）。真实新Linux x86_64 CPython3.12在中文和空格路径下用启动脚本实际安装31个运行依赖（另pip），57.21秒达到健康状态、16项HTTP通过；已安装应用Python回环守卫17项HTTP通过，非回环尝试0。可选离线Windows x64 CPython3.12轮包在中文/空格目录实际解包校验31个SHA，确认运行锁一致、重复启动复用及目标平台无索引dry-run；启动脚本和归档拒绝不匹配/篡改/非法路径并保留已有文件。没有实体Windows执行，Linux首次安装使用PyPI。
 
 最终完整授权包解压后可运行 `python scripts/check_course_evidence.py --manifest` 交叉核验每个文件、公开Git blobs、真实空间数据、模型输出、实验记录、20页PPT和可编辑报告的证据一致性（不是重新跑空间模型）。原始课程全文逐条私有矩阵及学生提交检查清单位于 `docs/private/`。
+
+
+## P18 实际 Windows CI 暴露的编码兼容修复
+
+P18 通过实际 hosted Windows-latest CI 暴露的 CP1252 默认编码错误补齐跨平台缺口：原P17公开测试收集失败，Ubuntu及前端成功；修复项目源/配置/实验文本I/O显式UTF-8并以.gitattributes锁定运行锁LF、batch CRLF。真实原UTF-8配置使用CP1252明确失败；模拟非UTF-8默认下正控成功，强制ASCII文件文本编码的拓扑子集4/4通过。P18全量61/61真实Python（22.35秒、2警告、0跳过）。最终托管CI实际结果单独记录，公开CI不含完整私有空间数据，不等同实体Windows全应用验收。 再次修复后实际P18全新Linux中文/空格路径首装63.32秒、16项HTTP，回环守卫17项HTTP且非回环尝试0；真实证据 `experiments/published/clean_linux_runtime_p18.json`。

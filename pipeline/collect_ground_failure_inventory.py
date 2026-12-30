@@ -83,11 +83,11 @@ def main():
  start=time.perf_counter();before=sha(a.database);ds=Dataset(a.database)
  aoi=box(*ds.cfg['bbox']);buffer=box(*ds.cfg['buffer']);tx=Transformer.from_crs(4326,32648,always_xy=True).transform;inv=Transformer.from_crs(32648,4326,always_xy=True).transform
  if a.fetch:acquire(a.source_dir,ds.cfg['buffer'])
- source=json.loads((a.source_dir/'source_metadata.json').read_text());assert {x['layer_id'] for x in source}=={1,2}
+ source=json.loads((a.source_dir/'source_metadata.json').read_text(encoding='utf-8'));assert {x['layer_id'] for x in source}=={1,2}
  records=collections.defaultdict(list);geo=[];repair=0;invalid_after=0;core_counts=collections.Counter()
  for m in source:
   name=m['name'];f=a.source_dir/f'{name}.geojson';idf=a.source_dir/f'{name}_ids.json';assert sha(f)==m['sha256'] and sha(idf)==m['ids_sha256'] and m['query_out_sr']==4326 and m['layer_native_sr']==3857
-  data=json.loads(f.read_text());ids=json.loads(idf.read_text())['objectIds'];assert data['type']=='FeatureCollection' and len(data['features'])==m['count']==len(ids)
+  data=json.loads(f.read_text(encoding='utf-8'));ids=json.loads(idf.read_text(encoding='utf-8'))['objectIds'];assert data['type']=='FeatureCollection' and len(data['features'])==m['count']==len(ids)
   assert {r['properties']['OBJECTID'] for r in data['features']}==set(ids)
   for row in data['features']:
    props=row['properties'];g=shape(row['geometry']);n=props['inventory_name'];assert n in CITATIONS and props['source_link']==CITATIONS[n]['source']
@@ -124,7 +124,7 @@ def main():
  assert scenes['F1_xu_polygon_intersection']<=scenes['F2_xu_polygon_within_30m']
  assert scenes['F1_xu_polygon_intersection'] and len(scenes['F1_xu_polygon_intersection'])<=2000
  # Existing route reference sample, not constructed to maximize a result.
- raw_nodes,raw_rows,_=raw(a.database);history=list(csv.DictReader(Path('experiments/outputs/benchmark.csv').open()))
+ raw_nodes,raw_rows,_=raw(a.database);history=list(csv.DictReader(Path('experiments/outputs/benchmark.csv').open(encoding='utf-8',newline='')))
  comparisons=[];private=[];demo=None
  for mode in ('drive','walk'):
   graph=ds.graphs[mode];pairs=sorted({(int(r['u']),int(r['v'])) for r in history if r['mode']==mode and r['impedance']=='time' and r['scenario']=='A_baseline'});assert len(pairs)==100

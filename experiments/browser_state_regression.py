@@ -41,7 +41,7 @@ async def main():
             return (await future.value)
         async def download(name):
             async with page.expect_download() as future:await page.get_by_test_id('export-analysis').click()
-            d=await future.value;target=a.out/name;await d.save_as(target);return json.loads(target.read_text())
+            d=await future.value;target=a.out/name;await d.save_as(target);return json.loads(target.read_text(encoding='utf-8'))
         await page.goto(a.url+'/?e2e=1',wait_until='domcontentloaded');await expect(page.get_by_test_id('notice')).to_contain_text('真实来源图层加载完成')
         await route_response(page.get_by_test_id('demo'));await expect(page.get_by_test_id('route-result')).to_be_visible()
         await page.get_by_role('button',name='02 服务区分析').click()
@@ -111,6 +111,6 @@ async def main():
         await browser.close()
     assert not external and not errors,(external,errors)
     result={'status':'REPRODUCED' if before else 'PASS','actual_live_server':True,'negative_control':before,'checks':checks,'external_network_requests':len(external),'browser_page_errors':len(errors),'claim_boundary':'Real local Chromium, genuine backend responses. Only latency was controlled for one response; no fabricated data. Exact geographic results remain private.'}
-    (a.out/'state_regression_summary.json').write_text(json.dumps(result,indent=2)+'\n');print(result,flush=True)
+    (a.out/'state_regression_summary.json').write_text(json.dumps(result,indent=2)+'\n', encoding='utf-8');print(result,flush=True)
 
 if __name__=='__main__':asyncio.run(main())

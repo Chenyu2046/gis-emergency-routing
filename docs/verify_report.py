@@ -45,7 +45,7 @@ def verify(word,pdf,pages_dir,expected_map,entries,tables,images,visual=False):
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--pdf',type=Path,required=True);p.add_argument('--map',type=Path,required=True);p.add_argument('--extract-page-map',action='store_true');p.add_argument('--docx',type=Path);p.add_argument('--pages-dir',type=Path);p.add_argument('--entries',type=int);p.add_argument('--tables',type=int);p.add_argument('--images',type=int);p.add_argument('--out',type=Path);p.add_argument('--visual-reviewed',action='store_true');a=p.parse_args()
     if a.extract_page_map:
-        m=page_map(a.pdf);a.map.write_text(json.dumps(m,indent=2,ensure_ascii=False)+'\n');print(f'{len(m)} contents headings')
+        m=page_map(a.pdf);a.map.write_text(json.dumps(m,indent=2,ensure_ascii=False)+'\n', encoding='utf-8');print(f'{len(m)} contents headings')
     else:
         assert a.docx and a.pages_dir and a.entries and a.tables and a.images and a.out
-        d=verify(a.docx,a.pdf,a.pages_dir,json.loads(a.map.read_text()),a.entries,a.tables,a.images,a.visual_reviewed);a.out.write_text(json.dumps(d,indent=2)+'\n');print(d)
+        d=verify(a.docx,a.pdf,a.pages_dir,json.loads(a.map.read_text(encoding='utf-8')),a.entries,a.tables,a.images,a.visual_reviewed);a.out.write_text(json.dumps(d,indent=2)+'\n', encoding='utf-8');print(d)

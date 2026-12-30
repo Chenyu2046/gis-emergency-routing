@@ -62,6 +62,6 @@ def main():
         with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
             for row,result in zip(rows,pool.map(verify_pypi,rows)):row.update(result)
     result={'status':'PASS','target':'Windows x64 / CPython 3.12','wheel_count':len(rows),'direct_locked_count':len(lock),'active_target_dependency_edges':len(closure),'target_environment_marker_evaluation':True,'wheel_tag_and_record_checks':True,'official_pypi_digests_verified':a.verify_pypi,'bytes':sum(row['size_bytes'] for row in rows),'wheels':rows,'target_dependency_closure':closure,'claim_boundary':'Wheel integrity/platform/dependency closure verified, not installed/executed on a Windows host.'}
-    (a.directory/'WHEEL_SHA256SUMS.txt').write_text(''.join(f"{r['sha256']}  {r['wheel']}\n" for r in rows))
-    a.out.write_text(json.dumps(result,indent=2)+'\n');print('PASS',len(rows),'wheels, target closure',len(closure),'active requirements, bytes',result['bytes'])
+    (a.directory/'WHEEL_SHA256SUMS.txt').write_text(''.join(f"{r['sha256']}  {r['wheel']}\n" for r in rows), encoding='utf-8')
+    a.out.write_text(json.dumps(result,indent=2)+'\n', encoding='utf-8');print('PASS',len(rows),'wheels, target closure',len(closure),'active requirements, bytes',result['bytes'])
 if __name__=='__main__':main()

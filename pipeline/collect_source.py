@@ -216,7 +216,7 @@ def population(sources,prepared):
  xyz=sources/'population_aoi.xyz'
  run('gdal_translate','-q','-of','XYZ',out,xyz)
  rows=[]; nodata=0;outside=0;row_count=0
- with xyz.open() as f:
+ with xyz.open(encoding="utf-8") as f:
   for i,line in enumerate(f):
    x,y,v=map(float,line.split());row_count+=1
    if not (l<=x<=r and b<=y<=t):
@@ -282,26 +282,26 @@ def main():
    for name,(url,size,t) in SOURCES.items():download(sources/name,url,size)
   for name,(url,size,t) in SOURCES.items():
    assert (sources/name).stat().st_size==size,f'wrong source size: {name}'
-  expected=(sources/(OSM+'.md5')).read_text().split()[0]
+  expected=(sources/(OSM+'.md5')).read_text(encoding='utf-8').split()[0]
   assert digest(sources/OSM,'md5')==expected,'OSM MD5 mismatch'
  stages=('vectors','dem','population') if a.stage=='all' else (a.stage,)
  for stage in stages:
   if stage=='vectors':
-   assert digest(sources/OSM,'md5')==(sources/(OSM+'.md5')).read_text().split()[0]
+   assert digest(sources/OSM,'md5')==(sources/(OSM+'.md5')).read_text(encoding='utf-8').split()[0]
    s=extract(sources/OSM,p);js(p/'osm_stats.json',s);print(json.dumps(s,ensure_ascii=False),flush=True)
   elif stage=='dem':
    s=dem(sources,p);js(p/'dem_stats.json',s);print('DEM done',flush=True)
   elif stage=='population':
    s=population(sources,p);js(p/'population_stats.json',s);print('Population done',s['valid_aoi_cells'],s['population_estimate_total'],flush=True)
  if a.stage in ('all','finalize'):
-  stats={name:json.loads((p/(file+'_stats.json')).read_text()) for name,file in [('osm','osm'),('dem','dem'),('population','population')]}
+  stats={name:json.loads((p/(file+'_stats.json')).read_text(encoding='utf-8')) for name,file in [('osm','osm'),('dem','dem'),('population','population')]}
   manifests={}
   for name,(url,size,version) in SOURCES.items():
    src=sources/name
    assert src.stat().st_size==size
    manifests[name]={'url':url,'size_bytes':size,'version':version,'sha256':digest(src,'sha256'),
                     'source_file_local_mtime_utc':datetime.fromtimestamp(src.stat().st_mtime,timezone.utc).isoformat()}
-  manifests[OSM]['official_md5']=(sources/(OSM+'.md5')).read_text().split()[0]
+  manifests[OSM]['official_md5']=(sources/(OSM+'.md5')).read_text(encoding='utf-8').split()[0]
   js(p/'source_manifest.json',{'validation_date_utc':utcnow(),'sources':manifests})
   geo(p/'aoi.geojson',[feat(CORE,{'name':'analysis_bbox','coordinates_order':'min_lon,min_lat,max_lon,max_lat'}),feat(ROUTE,{'name':'routing_buffer'})])
   js(p/'stats.json',stats);metadata(root,stats,manifests)

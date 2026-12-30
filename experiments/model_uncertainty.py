@@ -144,9 +144,9 @@ def main():
     verify,detail=verify_projection_slope_risk(a.data,a.raw,ds,edges);print('weight QA',verify,flush=True)
     route,route_tr=no_slope_routing(ds,edges,a.pairs);sens,sens_tr=access_sensitivity(ds,a.data)
     result={'database_sha256':hashlib.sha256(a.data.read_bytes()).hexdigest(),'status':'PASS','validity_scope':'Quantified internal model sensitivity and geographic computational uncertainty only; no field-observed speed, hazard, population or shelter capacity claims.','projection_weight_and_risk':verify,'counterfactual_neutral_slope_routing':route,'snap_access_only_sensitivity_k3_10min':sens,'snap_notes':'Fixed population denominator and the existing candidate eligibility; nearest node independently recomputed. Access speed affects only two straight-line connectors, not road walking speed.'}
-    a.public.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+    a.public.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n', encoding='utf-8')
     detail.update(slope_route_pairs=route_tr,snap_sensitivity_candidate_ids=sens_tr)
-    a.private.write_text(json.dumps(detail,ensure_ascii=False,indent=2)+'\n')
+    a.private.write_text(json.dumps(detail,ensure_ascii=False,indent=2)+'\n', encoding='utf-8')
     print('PASS model uncertainty verification',flush=True)
 
 if __name__=='__main__':main()

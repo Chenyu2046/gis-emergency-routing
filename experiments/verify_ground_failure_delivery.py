@@ -12,7 +12,7 @@ from pyproj import Transformer
 
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def load(p):return json.loads(p.read_text(encoding='utf8'))
-def write(p,v):p.write_text(json.dumps(v,indent=2)+'\n');print(json.dumps(v,indent=2))
+def write(p,v):p.write_text(json.dumps(v,indent=2)+'\n', encoding='utf-8');print(json.dumps(v,indent=2))
 
 def rebuild(original,recreated,original_summary,recreated_summary,out):
     s0=load(original_summary);s1=load(recreated_summary)

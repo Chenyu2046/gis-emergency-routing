@@ -16,7 +16,7 @@ BUFFER=[103.565,30.95,103.715,31.06]
 def test_optional_ground_failure_absence_and_untrusted_manifest(tmp_path):
     assert load_ground_failure_reference(tmp_path/'none',BBOX,BUFFER,set())==({'available':False},None)
     p=tmp_path/'invalid';p.mkdir()
-    (p/'display_metadata.json').write_text(json.dumps({'risk_rule_use':True,'event_date':'2008-05-12'}))
+    (p/'display_metadata.json').write_text(json.dumps({'risk_rule_use':True,'event_date':'2008-05-12'}), encoding='utf-8')
     with pytest.raises(ValueError,match='provenance, scope or use invalid'):
         load_ground_failure_reference(p,BBOX,BUFFER,set())
 
@@ -35,10 +35,10 @@ def test_ground_failure_pinned_integrity_negative_controls(real,tmp_path):
     with pytest.raises(ValueError,match='local derived SHA mismatch'):
         load_ground_failure_reference(dst,real.cfg['bbox'],real.cfg['buffer'],real.all_segment_ids)
     display.write_bytes(original)
-    scenarios=dst/'scenario_segments.json';d=json.loads(scenarios.read_text())
+    scenarios=dst/'scenario_segments.json';d=json.loads(scenarios.read_text(encoding='utf-8'))
     key='F1_xu_polygon_intersection';d['scenarios'][key][0]=-987
-    scenarios.write_text(json.dumps(d))
-    metadata=dst/'display_metadata.json';m=json.loads(metadata.read_text());m['scenario_sha256']=hashlib.sha256(scenarios.read_bytes()).hexdigest();metadata.write_text(json.dumps(m))
+    scenarios.write_text(json.dumps(d), encoding='utf-8')
+    metadata=dst/'display_metadata.json';m=json.loads(metadata.read_text(encoding='utf-8'));m['scenario_sha256']=hashlib.sha256(scenarios.read_bytes()).hexdigest();metadata.write_text(json.dumps(m), encoding='utf-8')
     with pytest.raises(ValueError,match='scenario segment identity mismatch'):
         load_ground_failure_reference(dst,real.cfg['bbox'],real.cfg['buffer'],real.all_segment_ids)
 

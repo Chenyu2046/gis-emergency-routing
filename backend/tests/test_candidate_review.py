@@ -11,7 +11,7 @@ from backend.app.main import create_app
 def test_candidate_review_optional_absence_and_bad_hash(tmp_path):
     assert load_candidate_review(tmp_path/'none',tmp_path/'none.gpkg',{},[])==({'available':False},None)
     p=tmp_path/'invalid';p.mkdir()
-    (p/'candidate_review.json').write_text('{}')
+    (p/'candidate_review.json').write_text('{}', encoding='utf-8')
     with pytest.raises(ValueError,match='pinned source/database hash mismatch'):
         load_candidate_review(p,tmp_path/'none',{},[])
 
@@ -38,7 +38,7 @@ def test_actual_candidate_review_identity_geometry_policy(real):
 
 def test_actual_four_policy_siting_and_comparison_fixed_denominator(real):
     real_available(real)
-    trace=json.loads((real.path.parent.parent/'private_input/candidate_review/candidate_review.json').read_text())['scenario_results']
+    trace=json.loads((real.path.parent.parent/'private_input/candidate_review/candidate_review.json').read_text(encoding='utf-8'))['scenario_results']
     expected={(x['scenario'],x['threshold_s'],x['k']):x for x in trace}
     den=real.qa['population_total']
     with TestClient(create_app(dataset=real)) as c:

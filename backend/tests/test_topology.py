@@ -55,3 +55,19 @@ def test_real_networkx_and_dangling(real):
         assert t['weak_components']==q['wcc_count'] and t['strong_components']==q['scc_count']
         assert t['degree_one_nodes']>0 and t['dangling_physical_segments']>0
         assert t['boundary_degree_one_nodes']+t['non_boundary_degree_one_nodes']==t['degree_one_nodes']
+
+def test_utf8_model_config_with_non_utf8_default(monkeypatch):
+    """Regression for the actual Windows CP1252 CI collection failure."""
+    import importlib
+    from pathlib import Path
+    import pytest
+    import pipeline.build_data as build_data
+    cfg=build_data.ROOT/'config/model.json'
+    # Negative control: the old default-decoding behavior fails on this real source.
+    with pytest.raises(UnicodeDecodeError):cfg.read_bytes().decode('cp1252')
+    original=Path.read_text
+    def emulate_windows_default(self,encoding=None,errors=None):
+        return original(self,encoding=encoding or 'cp1252',errors=errors)
+    monkeypatch.setattr(Path,'read_text',emulate_windows_default)
+    module=importlib.reload(build_data)
+    assert '都江堰' in module.CFG['study_area'] and module.CFG['epsg']==32648

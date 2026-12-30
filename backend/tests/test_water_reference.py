@@ -11,7 +11,7 @@ def test_optional_water_reference_absence_and_invalid_manifest(tmp_path):
     assert m=={'available':False} and p is None
     # Explicit synthetic integrity negative control, not geographic test data.
     wrong=tmp_path/'wrong';wrong.mkdir()
-    (wrong/'source_metadata.json').write_text(json.dumps({'source_tile_sha256':'0'*64,'risk_rule_use':True}))
+    (wrong/'source_metadata.json').write_text(json.dumps({'source_tile_sha256':'0'*64,'risk_rule_use':True}), encoding='utf-8')
     with pytest.raises(ValueError,match='provenance or use mismatch'):
         load_water_reference(wrong,(103.58,30.96,103.70,31.05))
 

@@ -16,7 +16,7 @@ def render(root,outdir):
     aoi=gpd.read_file(base,layer='aoi');core=aoi[aoi.name=='analysis_bbox'];buffer=aoi[aoi.name!='analysis_bbox']
     hazards=gpd.read_file(base,layer='hazard_environment')
     water=hazards[(hazards.category=='waterbody_reference')|((hazards.category=='waterway_reference')&hazards.source_tag.isin(['waterway=river','waterway=canal','waterway=riverbank']))]
-    scenario=json.loads((source/'scenario_segments.json').read_text());d=scenario['demo_drive'];closed=roads[roads.segment_id.isin(scenario['scenarios']['F1_xu_polygon_intersection'])]
+    scenario=json.loads((source/'scenario_segments.json').read_text(encoding='utf-8'));d=scenario['demo_drive'];closed=roads[roads.segment_id.isin(scenario['scenarios']['F1_xu_polygon_intersection'])]
     assert len(roads)==21423 and len(xu)==198 and len(li)==156 and len(gu)==76 and len(closed)==90 and all(x.crs.to_epsg()==32648 for x in (roads,xu,li,gu,core,buffer,water))
     for p in ['/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc','/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc']:
         if Path(p).is_file():font_manager.fontManager.addfont(p)

@@ -80,16 +80,16 @@ def run(root,check_manifest=False):
     check(close(hb['actual_historical_demo_baseline_s'],hs['baseline_time_s']) and close(hb['actual_historical_demo_blocked_s'],hs['blocked_time_s']) and hb['actual_f1_physical_segments']==90 and hb['source_display_features']==430,'historical UI and source simulation agreement')
     check(close(cb['actual_strict_coverage_pct'],ce['coverage_pct']) and close(cb['fixed_model_population_denominator'],qa['population_total']) and ce['unique_population_grid_ids'] and ce['selected_ids_exact_match_independent_p14_trace'],'candidate browser and GIS export consistency')
     result['decision_evidence']={'original_baseline_s':a[0]['drive_network_time_s'],'original_detour_s':a[1]['drive_network_time_s'],'stress_fixed_pct':a[2]['fixed_coverage_pct'],'stress_reselected_pct':a[2]['reselected_coverage_pct'],'historical_F1_demo_base_s':hs['baseline_time_s'],'historical_F1_demo_simulated_s':hs['blocked_time_s'],'historical_display_geometries':430,'explicit_candidate_counts':[37,32,36,29],'candidate_k6_15min_base_pct':cb['actual_k6_15m_baseline_coverage_pct'],'candidate_k6_15min_strict_pct':cb['actual_strict_coverage_pct'],'fixed_model_population':qa['population_total']}
-    tests=Path(pub/'final_pytest.txt').read_text();n=int(re.search(r'(\d+) passed',tests).group(1));check(f'{n} passed' in repo['private_test_result'] and 'no skip' in tests,'pytest evidence mismatch')
+    tests=Path(pub/'final_pytest.txt').read_text(encoding='utf-8');n=int(re.search(r'(\d+) passed',tests).group(1));check(f'{n} passed' in repo['private_test_result'] and 'no skip' in tests,'pytest evidence mismatch')
     browser=read(pub/'final_browser_checks.json');state=read(pub/'browser_state_regression_p16.json');browsers=[browser,state,hb,cb]
     counts=[len(x['checks']) for x in browsers]
     check(counts==[47,3,9,11] and all(x['status']=='PASS' for x in browsers),'actual browser receipt group mismatch')
     check(browser['checks']['external_network_requests']==0 and browser['checks']['browser_page_errors']==0 and state['external_network_requests']==state['browser_page_errors']==hb['external_requests']==hb['page_errors']==cb['external_requests']==cb['page_errors']==0,'browser network/error evidence')
     check(repo['frontend_node_tests']=='8/8 passed','frontend count mismatch')
-    clean=read(pub/'clean_linux_runtime_p17.json');offline=read(private/'offline-cold-p17-final.json');wheels=read(pub/'windows_archive_preparation_p17.json')
+    clean=read(pub/'clean_linux_runtime_p18.json');offline=read(private/'offline-cold-p18-final.json');wheels=read(pub/'windows_archive_preparation_p17.json')
     check(clean['status']=='PASS' and clean['unicode_and_space_install_path_verified'] is True and len(clean['actual_http_checks'])==16 and offline['status']=='PASS' and len(offline['actual_http_checks'])==17 and offline['application_python_nonloop_attempts']==0 and wheels['actual_wheel_count']==31 and wheels['target_no_index_resolution_pass'] is True and wheels['windows_native_execution'] is False,'installation evidence')
     result['test_evidence']={'full_real_python_tests':n,'frontend_unit_tests':8,'actual_browser_record_groups':counts,'browser_external_requests_total':0,'browser_page_errors_total':0,'clean_linux_install_path_unicode_and_space':True,'clean_linux_actual_local_http':16,'installed_loopback_guard_actual_local_http':17,'application_nonloop_attempts':0,'windows_target_wheel_archive_hashes_verified':31,'windows_native_execution':False}
-    rp=read(private/'report_p17_integrity.json');word=private/'实训报告_方案五_可编辑.docx';pdf=private/'实训报告_方案五_可编辑.pdf'
+    rp=read(private/'report_p18_integrity.json');word=private/'实训报告_方案五_可编辑.docx';pdf=private/'实训报告_方案五_可编辑.pdf'
     check(sha(word)==rp['docx_sha256'] and sha(pdf)==rp['pdf_sha256'] and rp['all_pages_rendered_and_visually_reviewed'] and rp['no_blank_pages'] and rp['contents_page_ref_match'],'report integrity evidence')
     decks={}
     for kind,file,receipt in [('private',private/'presentation/GIS_Plan5_Defense_20.pptx',private/'presentation/20_deck_verification.json'),('public',root/'docs/GIS_Plan5_Defense_Public_20.pptx',pub/'presentation20_validation.json')]:
@@ -97,6 +97,8 @@ def run(root,check_manifest=False):
         decks[kind]=deck_structure(file,kind=='private')
     result['delivery_materials']={'report_pages':rp['pages'],'report_tables':rp['tables'],'report_images':rp['images'],'report_native_contents_entries':rp['contents_entries'],'powerpoint':decks}
     check((private/'原始PDF条款终验矩阵.md').is_file() and (private/'最终提交前检查清单.md').is_file(),'required original-PDF/hand-off materials missing')
+    loc=read(pub/'windows_locale_regression_p18.json');check(loc['status']=='PASS' and loc['actual_source_cp1252_negative_control'] and loc['explicit_utf8_non_utf8_default_positive_control'] and loc['actual_full_real_python_tests_passes']==n,'P18 Windows locale regression gate')
+    result['windows_locale_regression']={'real_original_ci_failure':loc['actual_windows_p17_run'],'local_default_non_utf8_positive':True,'full_pytests':n,'complete_private_windows_app_execution':False}
     result['status']='PASS';result['claim_boundary']='Verifies local identity and consistency of measured evidence, not actual Windows hardware, real emergency safety, official shelter capacity or approval, or teacher grading.'
     return result
 

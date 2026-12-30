@@ -17,7 +17,7 @@ async def run(url,out):
     policies={x['id']:x for x in m['candidate_review']['policies']}
     assert [x['count'] for x in policies.values()]==[37,32,36,29]
     strict='mapped_footprint_gt1000m2_and_80pct_sampled_slope_le10deg';area='mapped_footprint_gt1000m2';point='point_slope_le10deg'
-    trace=json.loads(Path('data/private_input/candidate_review/candidate_review.json').read_text())['scenario_results']
+    trace=json.loads(Path('data/private_input/candidate_review/candidate_review.json').read_text(encoding='utf-8'))['scenario_results']
     target={(x['scenario'],x['threshold_s'],x['k']):x for x in trace}
     den=m['population']['population_total'];checks={};external=[];errors=[];siting_requests=[]
     async with async_playwright() as p:
@@ -80,10 +80,10 @@ async def run(url,out):
         await page.screenshot(path=str(out/'20_candidate_strict.png'))
         async with page.expect_download() as dd:await page.get_by_test_id('export-analysis').click()
         dest=out/'strict_candidate_analysis.json';await (await dd.value).save_as(dest)
-        x=json.loads(dest.read_text());assert x['input']['candidate_ids']==policies[strict]['candidate_ids'] and x['analysis_context']['candidate_screen']['id']==strict
+        x=json.loads(dest.read_text(encoding='utf-8'));assert x['input']['candidate_ids']==policies[strict]['candidate_ids'] and x['analysis_context']['candidate_screen']['id']==strict
         async with page.expect_download() as dd:await page.get_by_test_id('export-geojson').click()
         gpath=out/'strict_candidate_coverage.geojson';await (await dd.value).save_as(gpath)
-        gd=json.loads(gpath.read_text());assert gd['metadata']['analysis_context']['candidate_screen']['id']==strict
+        gd=json.loads(gpath.read_text(encoding='utf-8'));assert gd['metadata']['analysis_context']['candidate_screen']['id']==strict
         checks['actual_json_geojson_exports_preserve_policy_and_candidate_ids']=True
         async with page.expect_response(lambda r:r.url.endswith('/scenario/compare')) as rr:await page.get_by_test_id('compare').click()
         response=await rr.value;assert response.status==200
@@ -104,7 +104,7 @@ async def run(url,out):
         await browser.close()
     assert not external and not errors,(external,errors)
     out_data={'status':'PASS','checks':checks,'check_count':len(checks),'source_reference_group':44,'candidate_counts':[37,32,36,29],'actual_k6_15m_baseline_coverage_pct':baseline['coverage_rate_pct'],'actual_strict_coverage_pct':filtered['coverage_rate_pct'],'fixed_model_population_denominator':den,'external_requests':0,'page_errors':0,'claim_boundary':'Real local Chromium, real backend responses and actual private data; one response latency controlled, not fabricated. Teaching filter not official safety qualification or capacity.'}
-    (out/'candidate_browser_checks.json').write_text(json.dumps(out_data,indent=2)+'\n');print(json.dumps(out_data,indent=2))
+    (out/'candidate_browser_checks.json').write_text(json.dumps(out_data,indent=2)+'\n', encoding='utf-8');print(json.dumps(out_data,indent=2))
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--url',default='http://127.0.0.1:8765');p.add_argument('--out',type=Path,required=True);a=p.parse_args();asyncio.run(run(a.url,a.out))

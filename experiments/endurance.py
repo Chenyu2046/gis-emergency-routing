@@ -21,7 +21,7 @@ def fingerprint(obj):
 def resources(pid):
     f=Path('/proc')/str(pid)
     try:
-        status={x.split(':',1)[0]:x.split(':',1)[1].strip() for x in (f/'status').read_text().splitlines() if ':' in x}
+        status={x.split(':',1)[0]:x.split(':',1)[1].strip() for x in (f/'status').read_text(encoding='utf-8').splitlines() if ':' in x}
         return {'rss_mib':rss(pid),'fds':len(list((f/'fd').iterdir())),'threads':int(status['Threads'])}
     except (OSError,KeyError,ValueError):
         return {'rss_mib':rss(pid),'fds':None,'threads':None}
@@ -132,12 +132,12 @@ def run(cycles,workers,output,raw):
             peaks={k:max((x[k] for x in samples if x[k] is not None),default=None) for k in ('rss_mib','fds','threads')}
             result={'status':'PASS','database_sha256':hashlib.sha256(Path('data/processed/emergency_data.gpkg').read_bytes()).hexdigest(),'cycles':cycles,'workers':workers,'mixed_actual_requests':len(records),'mixed_duration_s':mixed_sec,'mixed_throughput_req_s':len(records)/mixed_sec,'all_semantic_results_equal_to_idle_reference':True,'logic_invariant_baseline_restored_after_stress':True,'process_resources':phases,'mixed_phase_resource_windows':plateau,'peak':peaks,'latency_by_case':summary,'largest_supported_siting_stats':{'k':37,'threshold_sec':3600,'coverage_rate_pct':h['coverage_rate_pct'],'elapsed_ms':high_ms,'response_bytes':len(high.content),'wire_response_bytes':int(high.headers.get('content-length',len(high.content))),'content_encoding':high.headers.get('content-encoding','identity')},'six_level_max_isochrone_threshold':{'threshold_sec':3600,'levels':6,'statistics':l['statistics'],'elapsed_ms':large_ms,'response_bytes':len(large.content),'wire_response_bytes':int(large.headers.get('content-length',len(large.content))),'content_encoding':large.headers.get('content-encoding','identity')},'claim_boundary':'Real local single-process course workload. No production, physical Windows or indefinite leak-free guarantee. Peak includes a max-threshold service area; post-warm RSS may retain allocator pages.'}
             # Never include actual geo identifiers or coordinates in public result.
-            output.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2),flush=True)
+            output.write_text(json.dumps(result,indent=2)+'\n', encoding='utf-8');print(json.dumps(result,indent=2),flush=True)
         finally:
             done.set();mon.join(2);c.close();proc.terminate()
             try:proc.wait(15)
             except subprocess.TimeoutExpired:proc.kill();proc.wait()
-            raw.write_text(json.dumps({'measurements':records,'resource_samples':samples},indent=2)+'\n')
+            raw.write_text(json.dumps({'measurements':records,'resource_samples':samples},indent=2)+'\n', encoding='utf-8')
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--cycles',type=int,default=10);p.add_argument('--workers',type=int,default=4);p.add_argument('--out',type=Path,default=Path('experiments/published/endurance_p8.json'));p.add_argument('--raw',type=Path,default=Path('docs/private/endurance_p8_raw.json'));a=p.parse_args();run(a.cycles,a.workers,a.out,a.raw)

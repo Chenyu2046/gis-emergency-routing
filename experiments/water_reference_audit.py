@@ -42,7 +42,7 @@ def summary(d):
     return {'intersection_count':int((d<=1e-8).sum()),'within_50m':int((d<=50).sum()),'within_120m':int((d<=120).sum()),'median_m':float(np.median(d)),'p95_m':float(np.percentile(d,95))}
 def main():
     p=argparse.ArgumentParser();p.add_argument('--database',type=Path,default=Path('data/processed/emergency_data.gpkg'));p.add_argument('--source-dir',type=Path,default=Path('data/private_input/water_reference'));p.add_argument('--out',type=Path,default=Path('experiments/published/water_reference_audit.json'));p.add_argument('--private-out',type=Path,default=Path('data/private_input/water_reference/road_water_reference.gpkg'));a=p.parse_args()
-    before=sha(a.database);began=time.perf_counter();meta=json.loads((a.source_dir/'source_metadata.json').read_text())
+    before=sha(a.database);began=time.perf_counter();meta=json.loads((a.source_dir/'source_metadata.json').read_text(encoding='utf-8'))
     assert meta['source_tile_sha256']==EXPECTED_SHA and meta['risk_rule_use'] is False
     for f,h in meta['files_sha256'].items():assert sha(a.source_dir/f)==h
     roads=gpd.read_file(a.database,layer='edges');assert roads.crs.to_epsg()==32648

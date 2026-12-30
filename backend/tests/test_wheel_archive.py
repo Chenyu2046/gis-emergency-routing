@@ -48,4 +48,4 @@ def test_manifest_case_collision_and_windows_batch_static_contract():
     assert all(c>=32 or c in (9,10,13) for c in b)
     for key in (b':fallbackpython',b':install_deps',b':localwheels',b'scripts\\prepare_wheel_archive.py',b'scripts\\verify_wheel_bundle.py',b'--no-index --find-links=wheels',b'PROJ_NETWORK=OFF'):
         assert key in b
-    s=Path('start_demo.sh').read_text();assert 'export PROJ_NETWORK=OFF' in s
+    s=Path('start_demo.sh').read_text(encoding='utf-8');assert 'export PROJ_NETWORK=OFF' in s

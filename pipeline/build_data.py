@@ -20,7 +20,7 @@ from pipeline.rules import access_mode, directions, base_speed, slope_factor, ba
 from backend.app.core.topology import topology_views,audit_intersections
 
 ROOT=Path(__file__).resolve().parents[1]
-CFG=json.loads((ROOT/'config/model.json').read_text())
+CFG=json.loads((ROOT/'config/model.json').read_text(encoding='utf-8'))
 TX=Transformer.from_crs(4326,CFG['epsg'],always_xy=True)
 EPSG=CFG['epsg']
 
@@ -39,14 +39,14 @@ def verify_raw(raw):
     names=['roads.geojson','roads_complete.osm','dem_30m_wgs84.tif','dem_30m_utm48n.tif','slope_deg_utm48n.tif','population_2025_100m.tif','population_cells.csv','hospitals.geojson','shelter_candidates.geojson','hazard_environment.geojson','aoi.geojson','metadata.md','source_manifest.json','validation.json']
     missing=[n for n in names if not (raw/n).is_file()]
     if missing:raise FileNotFoundError(f'Missing real data files: {missing}. Extract the authorized dataset package; no fake fallback.')
-    v=json.loads((raw/'validation.json').read_text())
+    v=json.loads((raw/'validation.json').read_text(encoding='utf-8'))
     if v.get('checks')!='PASS':raise ValueError('source dataset not validated')
     hashes={n:digest(raw/n) for n in names}
     checksum=raw/'PACKAGE_SHA256SUMS.txt'
     if not checksum.exists():
         raise FileNotFoundError('Copy SHA256SUMS.txt from delivered package as data/raw/PACKAGE_SHA256SUMS.txt.')
     source_hashes={}
-    for line in checksum.read_text().splitlines():
+    for line in checksum.read_text(encoding='utf-8').splitlines():
         h,n=line.split('  ',1)
         if n.startswith('prepared/'):source_hashes[n[len('prepared/'):]]=h
     for n,h in hashes.items():

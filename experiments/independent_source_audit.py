@@ -45,7 +45,7 @@ def facility_source(raw,path):
     f=gpd.read_file(path,layer='facilities');assert f.crs.to_epsg()==32648
     source={}
     for kind in ('hospitals','shelter_candidates'):
-        j=json.loads((raw/(kind+'.geojson')).read_text())
+        j=json.loads((raw/(kind+'.geojson')).read_text(encoding='utf-8'))
         for g in j['features']:
             p=g['properties'];key=(str(p['osm_type']),int(p['osm_id']));assert key not in source and g['geometry']['type']=='Point';source[key]=(g,kind)
     assert len(source)==len(f)==47
@@ -104,5 +104,5 @@ def main():
     fd=nearest_exhaustive(f,*m['drive'],f.drive_node_id,f.drive_snap_dist_m)
     assert w['not_snapped']==109 and fw['not_snapped']==0 and fd['not_snapped']==1
     result={'status':'PASS','database_sha256':sha(a.data),'source_sha256':{n:sha(a.raw/n) for n in ('population_2025_100m.tif','population_cells.csv','hospitals.geojson','shelter_candidates.geojson')},'population_raw_to_gpkg':rawpop,'facility_raw_to_gpkg':fac,'brute_force_nearest':{'demand_walk':w,'facility_walk':fw,'facility_drive':fd},'all_actual_distance_pairs':sum(i['actual_euclidean_distance_pairs'] for i in (w,fw,fd)),'elapsed_s':time.perf_counter()-start,'claim_boundary':'Independent internal source/projection/snap arithmetic only. Modelled cells and OSM POIs do not verify actual population, shelter authorization, entrances or access routes.'}
-    a.out.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2),flush=True)
+    a.out.write_text(json.dumps(result,indent=2)+'\n', encoding='utf-8');print(json.dumps(result,indent=2),flush=True)
 if __name__=='__main__':main()

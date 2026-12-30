@@ -117,7 +117,7 @@ def check_scenario(ds,edges,demands,facilities,name,segments,edge_ids,factors,ba
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--database',type=Path,default=Path('data/processed/emergency_data.gpkg'));p.add_argument('--scenario-results',type=Path,default=Path('experiments/outputs/scenario_results.json'));p.add_argument('--out',type=Path,default=Path('experiments/published/independent_coverage_oracle.json'));p.add_argument('--private',type=Path,default=Path('docs/private/independent_coverage_trace.json'));a=p.parse_args()
-    edges,demands,facilities=read_tables(a.database);ds=Dataset(a.database);history=json.loads(a.scenario_results.read_text())
+    edges,demands,facilities=read_tables(a.database);ds=Dataset(a.database);history=json.loads(a.scenario_results.read_text(encoding='utf-8'))
     assert len(edges)==40002 and len(demands)==11096 and len(facilities)==37
     B=history[1]['segment_ids'];C=history[2]['segment_ids'];added=set(C)-set(B)
     d_edges=[r for r in edges if r[1] in added and not r[-1]]
@@ -133,5 +133,5 @@ def main():
             for k,v in result['k3_10min'].items():assert math.isclose(v,past[k],abs_tol=1e-9)
         summaries.append(result);trace.append({'scenario':name,'segments':segments,'directed_edge_ids':edge_ids,'factors':f,'thresholds':details});print(name,'PASS',result['actual_boolean_decisions'],result['k3_10min'],flush=True)
     result={'status':'PASS','database_sha256':hashlib.sha256(a.database.read_bytes()).hexdigest(),'independence':'SQLite direct fields, reversed SciPy CSR shortest paths with parallel arcs MIN; independent subset/marginal math.fsum, then compare against production graph, greedy and assigned cost. Both straight-line connector costs included.','mode':'walk','candidate_count':len(facilities),'demand_count':len(demands),'total_population':math.fsum(x[1] for x in demands),'actual_boolean_decisions':sum(r['actual_boolean_decisions'] for r in summaries),'all_threshold_scenario_candidate_sets_exact':True,'all_greedy_selected_rounds_and_population_exact':True,'scenario_results':summaries,'claim_boundary':'Internal real-data model consistency only; no field population, shelter safety, capacity or travel-time validation. D is explicitly simulated.'}
-    a.out.write_text(json.dumps(result,indent=2)+'\n');a.private.write_text(json.dumps(trace,indent=2)+'\n');print('PASS',result['actual_boolean_decisions'],flush=True)
+    a.out.write_text(json.dumps(result,indent=2)+'\n', encoding='utf-8');a.private.write_text(json.dumps(trace,indent=2)+'\n', encoding='utf-8');print('PASS',result['actual_boolean_decisions'],flush=True)
 if __name__=='__main__':main()

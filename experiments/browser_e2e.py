@@ -219,7 +219,7 @@ def main():
         assert not external,external
         assert not errors,errors
         checks['external_network_requests']=0;checks['browser_page_errors']=0
-        (a.out/'browser_checks.json').write_text(json.dumps({'status':'PASS','checks':checks},ensure_ascii=False,indent=2))
+        (a.out/'browser_checks.json').write_text(json.dumps({'status':'PASS','checks':checks},ensure_ascii=False,indent=2), encoding='utf-8')
         print('PASS',checks)
         browser.close()
 if __name__=='__main__':main()

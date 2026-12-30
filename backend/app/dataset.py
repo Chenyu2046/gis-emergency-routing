@@ -40,7 +40,7 @@ class Dataset:
         self.path=path
         if not path.is_file():raise FileNotFoundError('authorized GeoPackage missing')
         demo_path=path.parent/'demo.json'
-        self.demo=json.loads(demo_path.read_text()) if demo_path.exists() else {}
+        self.demo=json.loads(demo_path.read_text(encoding='utf-8')) if demo_path.exists() else {}
         with sqlite3.connect(path.resolve().as_uri()+'?mode=ro',uri=True) as c:
             metadata={k:json.loads(v) for k,v in c.execute('SELECT key,value FROM graph_meta')}
         self.cfg=metadata['config'];self.qa=metadata['qa'];self.source_validation=metadata['source_validation']

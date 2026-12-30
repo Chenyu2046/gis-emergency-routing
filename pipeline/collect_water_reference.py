@@ -73,7 +73,7 @@ def collect(source,out,bbox,download_headers=None):
 def main():
     p=argparse.ArgumentParser();p.add_argument('--source',type=Path);p.add_argument('--download',action='store_true');p.add_argument('--out',type=Path,default=Path('data/private_input/water_reference'));p.add_argument('--http-header-file',type=Path,help='optional actual curl receipt');a=p.parse_args()
     if bool(a.source)==a.download:raise SystemExit('choose exactly one --source pinned tile or --download')
-    bbox=json.loads(Path('config/model.json').read_text())['buffer']
+    bbox=json.loads(Path('config/model.json').read_text(encoding='utf-8'))['buffer']
     if a.download:
         with tempfile.TemporaryDirectory(prefix='jrc-water-tile-') as d:
             f=Path(d)/URL.rsplit('/',1)[-1]
@@ -84,7 +84,7 @@ def main():
     else:
         headers={}
         if a.http_header_file:
-            for line in a.http_header_file.read_text(errors='ignore').splitlines():
+            for line in a.http_header_file.read_text(errors='ignore', encoding='utf-8').splitlines():
                 k,sep,v=line.partition(':')
                 if sep and k.lower() in ('etag','last-modified','content-length','accept-ranges'):headers[k.lower()]=v.strip()
         result=collect(a.source,a.out,bbox,headers)

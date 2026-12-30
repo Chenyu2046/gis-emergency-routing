@@ -58,5 +58,5 @@ def main(variant,pair,output):
       threshold_ms.append(r.elapsed_ms);threshold_count+=1
  def measure(a):return {'n':len(a),'total_ms':sum(a),'mean_ms':statistics.mean(a),'p50_ms':statistics.median(a),'p95_ms':pct(a,.95),'max_ms':max(a)}
  out={'variant':variant,'pair':pair,'case_count':len(cases),'route_searches':n,'semantic_sha256':digest.hexdigest(),'threshold_searches':threshold_count,'threshold_semantic_sha256':threshold_hash.hexdigest(),'route_timings':measure(all_time),'threshold_timings':measure(threshold_ms),'groups':{'/'.join(k):measure(v) for k,v in sorted(timings.items())}}
- Path(output).write_text(json.dumps(out,indent=2)+'\n');print(variant,pair,len(tasks),out['route_timings'],out['threshold_timings'],digest.hexdigest()[:16],flush=True)
+ Path(output).write_text(json.dumps(out,indent=2)+'\n', encoding='utf-8');print(variant,pair,len(tasks),out['route_timings'],out['threshold_timings'],digest.hexdigest()[:16],flush=True)
 if __name__=='__main__':main(sys.argv[1],int(sys.argv[2]),sys.argv[3])

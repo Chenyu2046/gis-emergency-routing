@@ -42,4 +42,4 @@ def run(ds,demo,out):
     return results
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--database',type=Path,default=Path('data/processed/emergency_data.gpkg'));p.add_argument('--out',type=Path,default=Path('experiments/outputs'));a=p.parse_args()
-    ds=Dataset(a.database);demo=json.loads((a.database.parent/'demo.json').read_text());run(ds,demo,a.out)
+    ds=Dataset(a.database);demo=json.loads((a.database.parent/'demo.json').read_text(encoding='utf-8'));run(ds,demo,a.out)

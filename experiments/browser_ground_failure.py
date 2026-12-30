@@ -69,7 +69,7 @@ def run(url,out):
         # Export is actual file download and retains scenario input.
         with page.expect_download() as dd:page.get_by_test_id('export-analysis').click()
         dst=out/'historical_scenario_export.json';dd.value.save_as(dst)
-        ex=json.loads(dst.read_text());assert ex['input']['blocked_segment_ids']==d['blocked_segment_ids'];assert ex['kind']=='route'
+        ex=json.loads(dst.read_text(encoding='utf-8'));assert ex['input']['blocked_segment_ids']==d['blocked_segment_ids'];assert ex['kind']=='route'
         assert ex['analysis_context']['historical_closure']['scenario_id']=='F1_xu_polygon_intersection' and ex['analysis_context']['historical_closure']['simulation_only'] is True and 'USGS GFDB' in ex['source_attribution']
         checks['actual_download_preserves_explicit_f1_ids']=True
         before=len(route_requests);toggle.click();expect(page.locator('.tiny-badge')).to_have_text('90')
@@ -89,7 +89,7 @@ def run(url,out):
         browser.close()
     assert not external and not errors,(external,errors)
     result={'status':'PASS','checks':checks,'check_count':len(checks),'external_requests':len(external),'page_errors':len(errors),'actual_historical_demo_baseline_s':reset['summary']['network_time_s'],'actual_historical_demo_blocked_s':scenario['summary']['network_time_s'],'actual_f1_physical_segments':90,'actual_f1_drive_edges':130,'source_display_features':430,'claim_boundary':'real local Chromium; historical source and simulated closure, not real disaster navigation; no Windows native test'}
-    (out/'history_browser_checks.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))
+    (out/'history_browser_checks.json').write_text(json.dumps(result,indent=2)+'\n', encoding='utf-8');print(json.dumps(result,indent=2))
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--url',default='http://127.0.0.1:8765');p.add_argument('--out',type=Path,required=True);a=p.parse_args();run(a.url,a.out)

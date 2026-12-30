@@ -100,9 +100,9 @@ def smoke(output):
             c.close();proc.terminate()
             try:proc.wait(15)
             except subprocess.TimeoutExpired:proc.kill();proc.wait()
-    s=log.read_text();assert 'GUARD_NEGATIVE_CONTROL_PASS' in s and 'GUARD_DENIED_NONLOOP 192.0.2.1' in s and s.count('GUARD_DENIED_NONLOOP')==1 and 'Application shutdown complete' in s and proc.returncode in (0,-15),(proc.returncode,s[-1500:])
+    s=log.read_text(encoding='utf-8');assert 'GUARD_NEGATIVE_CONTROL_PASS' in s and 'GUARD_DENIED_NONLOOP 192.0.2.1' in s and s.count('GUARD_DENIED_NONLOOP')==1 and 'Application shutdown complete' in s and proc.returncode in (0,-15),(proc.returncode,s[-1500:])
     result={'status':'PASS','scope':'Fresh app process with Python socket loopback guard, PROJ network OFF. Actual local HTTP paths and terrain assets, negative guard control; not OS-level network isolation. strace/unshare were unavailable (host operation not permitted).','cold_ready_ms':elapsed,'guard_control_blocked':1,'application_python_nonloop_attempts':0,'route_baseline_time_s':baseline['summary']['network_time_s'],'route_detour_time_s':detour['summary']['network_time_s'],'siting_coverage_pct':siting['coverage_rate_pct'],'database_sha256':hashlib.sha256(Path('data/processed/emergency_data.gpkg').read_bytes()).hexdigest(),'actual_http_checks':['health','index','roads','population','hillshade','slope','historical','baseline','detour','isochrone','siting']+water_check+ground_checks+candidate_checks}
-    output.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))
+    output.write_text(json.dumps(result,indent=2)+'\n', encoding='utf-8');print(json.dumps(result,indent=2))
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--serve-guarded',action='store_true');p.add_argument('--port',type=int,default=8769);p.add_argument('--out',type=Path,default=Path('docs/private/offline-cold-smoke.json'));a=p.parse_args();server(a.port) if a.serve_guarded else smoke(a.out)

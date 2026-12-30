@@ -87,5 +87,5 @@ def main():
     assert max_area_rel<=5e-6
     a0=x['cases']['six_level']['identity'];b0=y['cases']['six_level']['identity'];b1=y['cases']['six_level']['gzip']
     result={'status':'PASS','same_database_and_exact_network_stats':True,'gzip_identity_decoded_equivalence':True,'max_visual_area_relative_difference':max_area_rel,'baseline':x,'optimized':y,'six_level_wire_reduction_percent':100*(1-b1['wire_body_bytes']/a0['wire_body_bytes']),'six_level_decoded_change_percent':100*(b0['decoded_json_bytes']/a0['decoded_json_bytes']-1),'claim_boundary':'Single fresh process observation per HTTP arm, gzip wire body length from Content-Length. Decoded geometry may be larger; does not assert a production SLA. Independent geometry A/B tests bound display differences.'}
-    a.out.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))
+    a.out.write_text(json.dumps(result,indent=2)+'\n', encoding='utf-8');print(json.dumps(result,indent=2))
 if __name__=='__main__':main()

@@ -10,5 +10,5 @@ def main():
  result={'dataset_version':ds.cfg['dataset_version'],'mode_topology':ds.topology_summary,
          'intersection_audit':audit_intersections(rows),
          'interpretation':'Common OSM node IDs determine intersections. Unconnected geometric intersections are flagged; do not fabricate road joins. Degree-one valid segments are retained.'}
- a.out.parent.mkdir(parents=True,exist_ok=True);a.out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n');print(json.dumps(result,ensure_ascii=False,indent=2))
+ a.out.parent.mkdir(parents=True,exist_ok=True);a.out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n', encoding='utf-8');print(json.dumps(result,ensure_ascii=False,indent=2))
 if __name__=='__main__':main()

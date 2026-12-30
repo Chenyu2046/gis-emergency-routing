@@ -51,11 +51,11 @@ def arm(impl,name,output):
         results.append(data)
         with gzip.open(output/f'level-{i}.wkb.gz','wb',compresslevel=3) as f:f.write(L.polygon.wkb)
     meta={'case':name,'implementation_sha256':hashlib.sha256(impl.read_bytes()).hexdigest(),'database_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'service_function_elapsed_ms':elapsed_ms,'rss_after_dataset_mib':initial,'peak_rss_before_serialization_mib':ru,'levels':results}
-    (output/'arm.json').write_text(json.dumps(meta,indent=2)+'\n');print(name,impl.name,'elapsed',round(elapsed_ms,2),'peak',round(ru,1),'visual inputs',sum(x['visual_buffer_inputs'] for x in results),flush=True)
+    (output/'arm.json').write_text(json.dumps(meta,indent=2)+'\n', encoding='utf-8');print(name,impl.name,'elapsed',round(elapsed_ms,2),'peak',round(ru,1),'visual inputs',sum(x['visual_buffer_inputs'] for x in results),flush=True)
 
 
 def compare_pair(adir,bdir,deep,proximity=.01):
-    a=json.loads((adir/'arm.json').read_text());b=json.loads((bdir/'arm.json').read_text());assert a['database_sha256']==b['database_sha256'] and a['case']==b['case']
+    a=json.loads((adir/'arm.json').read_text(encoding='utf-8'));b=json.loads((bdir/'arm.json').read_text(encoding='utf-8'));assert a['database_sha256']==b['database_sha256'] and a['case']==b['case']
     assert len(a['levels'])==len(b['levels'])
     comparisons=[]
     for i,(u,v) in enumerate(zip(a['levels'],b['levels'])):
@@ -107,5 +107,5 @@ def main():
         rr=[r for r in runs if r['case']==name]
         by[name]={'pairs':len(rr),'median_ratio_B_over_A':statistics.median(r['elapsed_ratio_B_over_A'] for r in rr),'median_baseline_ms':statistics.median(r['baseline']['service_function_elapsed_ms'] for r in rr),'median_candidate_ms':statistics.median(r['candidate']['service_function_elapsed_ms'] for r in rr),'median_peak_baseline_mib':statistics.median(r['baseline']['peak_rss_before_serialization_mib'] for r in rr),'median_peak_candidate_mib':statistics.median(r['candidate']['peak_rss_before_serialization_mib'] for r in rr),'max_visual_symmetric_difference_fraction':max(x['symmetric_difference_fraction'] for r in rr for x in r['comparison']),'all_exact_graph_outputs_equal':True,'first_pair_all_levels_mutual_containment':all(x['visual_mutual_containment'] for x in rr[0]['comparison']),'median_baseline_wkb_bytes':statistics.median(sum(x['old_wkb_bytes'] for x in r['comparison']) for r in rr),'median_candidate_wkb_bytes':statistics.median(sum(x['new_wkb_bytes'] for x in r['comparison']) for r in rr),'median_baseline_buffer_inputs':statistics.median(sum(x['old_buffer_inputs'] for x in r['comparison']) for r in rr),'median_candidate_buffer_inputs':statistics.median(sum(x['new_buffer_inputs'] for x in r['comparison']) for r in rr)}
     result={'status':'PASS','database_sha256':runs[0]['baseline']['database_sha256'],'baseline_source_sha256':runs[0]['baseline']['implementation_sha256'],'candidate_source_sha256':runs[0]['candidate']['implementation_sha256'],'fresh_process_order_alternated':True,'all_reachable_distances_nodes_raw_lines_and_coverage_equal':True,'visual_acceptance_relative_symmetric_difference_max':5e-6,'visual_region_proximity_m':args.visual_proximity_m,'by_case':by,'pair_summaries':runs,'claim_boundary':'Real model graph and service function; exact network cost and accessible lines/coverage; visual polygon is approximate with measured bounded difference. Not an actual field reachability or production SLA.'}
-    args.summary.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(by,indent=2))
+    args.summary.write_text(json.dumps(result,indent=2)+'\n', encoding='utf-8');print(json.dumps(by,indent=2))
 if __name__=='__main__':main()

@@ -75,13 +75,13 @@ def metrics(r):
 def main():
     p=argparse.ArgumentParser();p.add_argument('--pbf',type=Path,required=True);p.add_argument('--raw',type=Path,default=Path('data/raw'));p.add_argument('--database',type=Path,default=Path('data/processed/emergency_data.gpkg'));p.add_argument('--private-dir',type=Path,default=Path('data/private_input/candidate_review'));p.add_argument('--out',type=Path,default=Path('experiments/published/candidate_site_review.json'));a=p.parse_args()
     before=sha(a.database);began=time.perf_counter()
-    manifest=json.loads((a.raw/'source_manifest.json').read_text());expected=manifest['sources']['sichuan-261201.osm.pbf']
+    manifest=json.loads((a.raw/'source_manifest.json').read_text(encoding='utf-8'));expected=manifest['sources']['sichuan-261201.osm.pbf']
     assert a.pbf.stat().st_size==expected['size_bytes'] and sha(a.pbf)==expected['sha256']
-    raw=json.loads((a.raw/'shelter_candidates.geojson').read_text())['features']
+    raw=json.loads((a.raw/'shelter_candidates.geojson').read_text(encoding='utf-8'))['features']
     f=gpd.read_file(a.database,layer='facilities');f=f[f.fac_type!='hospital'].copy().sort_values('fac_id');assert len(f)==44 and int(f.selection_eligible.sum())==37 and f.crs.to_epsg()==32648
     src={(z['properties']['osm_type'],int(z['properties']['osm_id'])):z for z in raw};assert len(src)==len(f)
     get=Footprints(set(src));get.apply_file(str(a.pbf),locations=True,idx='flex_mem')
-    assert set(get.geoms)==set(src),(set(src)-set(get.geoms));aoi_g=shape(json.loads((a.raw/'aoi.geojson').read_text())['features'][0]['geometry'])
+    assert set(get.geoms)==set(src),(set(src)-set(get.geoms));aoi_g=shape(json.loads((a.raw/'aoi.geojson').read_text(encoding='utf-8'))['features'][0]['geometry'])
     assert aoi_g.is_valid
     tx=Transformer.from_crs(4326,32648,always_xy=True).transform
     hazard=gpd.read_file(a.database,layer='hazard_environment');water=hazard[(hazard.category=='waterbody_reference')|((hazard.category=='waterway_reference')&hazard.source_tag.isin(['waterway=river','waterway=canal','waterway=riverbank']))]
@@ -137,7 +137,7 @@ def main():
                 trace.append({**summ[-1],'picked_fac_ids':prod['selected'],'marginal_population':gains[:k]})
     if a.private_dir.exists():raise FileExistsError('Use a new private output directory; no evidence silently overwritten')
     a.private_dir.mkdir(parents=True)
-    (a.private_dir/'candidate_review.json').write_text(json.dumps({'rows':rows,'scenario_facility_ids':selections,'scenario_results':trace},ensure_ascii=False,indent=2)+'\n')
+    (a.private_dir/'candidate_review.json').write_text(json.dumps({'rows':rows,'scenario_facility_ids':selections,'scenario_results':trace},ensure_ascii=False,indent=2)+'\n', encoding='utf-8')
     with (a.private_dir/'candidate_review.csv').open('w',encoding='utf-8-sig',newline='') as out:
         w=csv.DictWriter(out,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
     out=a.private_dir/'candidate_review.gpkg';gpd.GeoDataFrame(grows,crs=32648).to_file(out,layer='mapped_site_reference',driver='GPKG',index=False)
@@ -156,5 +156,5 @@ def main():
      'explicit_source_access_tag_count':sum(bool(r['source_access_tag']) for r in eligible),'explicit_source_opening_hours_count':sum(bool(r['source_opening_hours']) for r in eligible),
      'scenario_eligible_counts':{k:len(v) for k,v in selections.items()},'fixed_population_denominator':den,'scenario_results':summ,'private_utm_gpkg_quick_check':True,
      'claim_boundary':'Mapped total area includes buildings, vegetation and inaccessible terrain; DSM center-sampled 30m slope and point proximity are screening proxies, NOT usable shelter area, capacity or safety. Unknown geometry is retained as unknown, not zero. Alternative >1000 m2 and slope filters are illustrative sensitivity only, not a universally applicable regulation or recommendation. No official site authorization confirmed. No changes to baseline database or application.','elapsed_s':time.perf_counter()-began}
-    a.out.write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n');print(json.dumps(summary,ensure_ascii=False,indent=2),flush=True)
+    a.out.write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n', encoding='utf-8');print(json.dumps(summary,ensure_ascii=False,indent=2),flush=True)
 if __name__=='__main__':main()

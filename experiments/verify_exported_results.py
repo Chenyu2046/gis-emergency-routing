@@ -8,7 +8,7 @@ from scripts.convert_export_gpkg import convert
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--exports',type=Path,required=True);p.add_argument('--outdir',type=Path,required=True);p.add_argument('--summary',type=Path,required=True);a=p.parse_args();a.outdir.mkdir(parents=True,exist_ok=True)
-    demo=json.loads(Path('data/processed/demo.json').read_text())['drive']
+    demo=json.loads(Path('data/processed/demo.json').read_text(encoding='utf-8'))['drive']
     expected={
         'baseline-route.geojson':{'planned_route':1},
         'inbound-isochrone.geojson':{'isochrones':3},
@@ -39,12 +39,12 @@ def main():
             if name=='siting-coverage.geojson':assert math.isclose(r['coverage_rate_pct'],7.269676972088221,abs_tol=1e-9)
             else:assert 'selected_service_areas' not in r['layers']
         records[name]=r
-    blocked=json.loads((a.exports/'blocked-route-analysis.json').read_text())
-    comparison=json.loads((a.exports/'scenario-comparison.json').read_text())
+    blocked=json.loads((a.exports/'blocked-route-analysis.json').read_text(encoding='utf-8'))
+    comparison=json.loads((a.exports/'scenario-comparison.json').read_text(encoding='utf-8'))
     assert blocked['input']['blocked_segment_ids']==[demo['blocked_segment_id']]
     assert math.isclose(blocked['output']['summary']['network_time_s'],demo['detour_time_s'],abs_tol=1e-9)
     assert math.isclose(blocked['baseline']['summary']['network_time_s'],demo['baseline_time_s'],abs_tol=1e-9)
     assert comparison['kind']=='comparison' and math.isclose(comparison['output']['route']['network_time_delta_s'],demo['detour_time_s']-demo['baseline_time_s'],abs_tol=1e-9)
     result={'status':'PASS','database_sha256':hashlib.sha256(Path('data/processed/emergency_data.gpkg').read_bytes()).hexdigest(),'actual_downloaded_geojson_converted':4,'actual_analysis_json_checked':2,'all_gpkg_SQLite_and_EPSG32648_layers_verified':True,'actual_layer_counts_and_results':records,'privacy_scope':'Only aggregate verification here; exact data in private local exported GeoJSON/GeoPackage, not public repository.'}
-    a.summary.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))
+    a.summary.write_text(json.dumps(result,indent=2)+'\n', encoding='utf-8');print(json.dumps(result,indent=2))
 if __name__=='__main__':main()

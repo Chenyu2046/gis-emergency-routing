@@ -18,7 +18,7 @@ def render(root,out):
     aoi=gpd.read_file(base,layer='aoi');study=aoi[aoi.name=='analysis_bbox'];buf=aoi[aoi.name!='analysis_bbox'];assert not study.empty and not buf.empty
     hazards=gpd.read_file(base,layer='hazard_environment');water=hazards[(hazards.category=='waterbody_reference')|((hazards.category=='waterway_reference')&hazards.source_tag.isin(['waterway=river','waterway=canal','waterway=riverbank']))]
     compare=roads[(roads.distance_jrc_positive_m<=120)&(roads.distance_osm_water_m>120)]
-    audit=json.loads((root/'experiments/published/water_reference_audit.json').read_text());assert len(compare)==audit['threshold_cross_comparison']['120m']['jrc_only']
+    audit=json.loads((root/'experiments/published/water_reference_audit.json').read_text(encoding='utf-8'));assert len(compare)==audit['threshold_cross_comparison']['120m']['jrc_only']
     with rasterio.open(src/'occurrence_30m_utm48n.tif') as ds:
         z=ds.read(1);l,b,r,t=ds.bounds;ext=(l,r,b,t)
     rgba=np.zeros((*z.shape,4),dtype=np.uint8)

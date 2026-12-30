@@ -23,7 +23,7 @@ const benchmarks=await fallback('experiments/outputs/benchmark_summary.json','ex
 const sens=await read('experiments/published/sensitivity.json');
 const scenarios=await read('experiments/published/scenario_results.json');
 const browser=await fallback('experiments/outputs/e2e-p16-final/browser_checks.json','experiments/published/final_browser_checks.json');
-const tests=Number(process.env.PPT_TEST_COUNT||60),source='来源：项目真实实验与源数据清单（课堂模拟）';
+const tests=Number(process.env.PPT_TEST_COUNT||61),source='来源：项目真实实验与源数据清单（课堂模拟）';
 const mapdir='docs/private/presentation/maps',e2e='experiments/outputs/e2e-p16-final';
 const m=(f)=>mapdir+'/'+f;const shot=(f)=>e2e+'/'+f;
 const isoAB=await read('experiments/published/isochrone_geometry_ab.json');
@@ -202,7 +202,7 @@ for(let [i,[a,b]] of [[String(tests)+' / '+String(tests),'最终 Python 单测']
 line(s,63,311,1216,311,'#3D6266',1);addText(s,63,335,550,40,'现场展示顺序',{size:20,bold:true,color:C.white,name:'Panel heading'});addText(s,63,392,535,156,'01  加载真实图层、规划路径\n02  点选或历史模拟封路、恢复\n03  生成 5/10/15 分钟等时圈\n04  候选筛选、选址比较、本地导出',{size:16,color:'#BCD6D1'});
 addText(s,671,335,522,40,'仍需确认的现实条件',{size:20,bold:true,color:C.white,name:'Panel heading'});addText(s,671,392,526,156,'官方避难所名录、容量、实时灾损\n六对几何相交、完整交通法规约束\n教师审批、真实组员分工、Windows 实机',{size:15,color:'#BCD6D1'});
 footer(s,20,'感谢聆听  |  课堂演示与实验数据均可复现',true);
-notes(s,['演示时优先跑示例路径→固定或手工封路→清空→等时圈→选址→对比→本地下载。另前端8项单测全部通过；实际新增9条历史与11条候选浏览器交互检查，整体47+3+9+11真实记录无站外/JS异常。最新干净Linux在中文和空格路径首次安装到ready57.21秒、16项实际HTTP，包含JRC本地PNG、USGS历史/F1及场所轮廓/筛选；4个实际GeoJSON独立转换为EPSG:32648 GPKG，2份JSON真实场景复核。课程核心软件已提供证据，但不代表实际救援系统得到官方认可。准备在Windows现场复验，另有Python应用进程loopback守卫17项实际本机HTTP检查，应用非回环尝试0；实际Win64离线wheel包31文件已核官方SHA、目标依赖闭包及dry-run；相邻ZIP自动SHA和锁校验/安全解包31个并复用实际验证。未实体Windows执行。将老师批准和小组真实分工补入学校交付材料。'],['docs/course_acceptance.md','docs/DELIVERY.md','experiments/published/final_browser_checks.json']);}
+notes(s,['演示时优先跑示例路径→固定或手工封路→清空→等时圈→选址→对比→本地下载。另前端8项单测全部通过；实际新增9条历史与11条候选浏览器交互检查，整体47+3+9+11真实记录无站外/JS异常。最新干净Linux在中文和空格路径首次安装到ready63.32秒、16项实际HTTP，包含JRC本地PNG、USGS历史/F1及场所轮廓/筛选；4个实际GeoJSON独立转换为EPSG:32648 GPKG，2份JSON真实场景复核。课程核心软件已提供证据，但不代表实际救援系统得到官方认可。准备在Windows现场复验，另有Python应用进程loopback守卫17项实际本机HTTP检查，应用非回环尝试0；实际Win64离线wheel包31文件已核官方SHA、目标依赖闭包及dry-run；相邻ZIP自动SHA和锁校验/安全解包31个并复用实际验证。Windows hosted P17实际发现CP1252中文配置失败，P18全部显式UTF-8修复，强制ASCII文件文本默认的拓扑子集4/4通过；CI结果见最终实际回执。未实体Windows执行。将老师批准和小组真实分工补入学校交付材料。'],['docs/course_acceptance.md','docs/DELIVERY.md','experiments/published/final_browser_checks.json']);}
 if(deck.slides.items.length!==20)throw Error('Expected 20 slides');
 await fs.mkdir(out,{recursive:true});const f=path.join(out,'draft.pptx');await(await PresentationFile.exportPptx(deck)).save(f);
 for(const [i,s] of deck.slides.items.entries()){const png=await deck.export({slide:s,format:'png',scale:1});await fs.writeFile(path.join(out,'slide-'+String(i+1).padStart(2,'0')+'.png'),new Uint8Array(await png.arrayBuffer()))}

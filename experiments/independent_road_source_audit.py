@@ -79,11 +79,11 @@ def graph_stats(edges,nodes_by_id,raw_degree):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--raw',type=Path,default=Path('data/raw'));p.add_argument('--database',type=Path,default=Path('data/processed/emergency_data.gpkg'));p.add_argument('--out',type=Path,default=Path('experiments/published/independent_road_source_audit.json'));a=p.parse_args()
-    start=time.perf_counter();cfg=json.loads(Path('config/model.json').read_text());clip=box(*cfg['buffer']);tx=Transformer.from_crs(4326,32648,always_xy=True)
+    start=time.perf_counter();cfg=json.loads(Path('config/model.json').read_text(encoding='utf-8'));clip=box(*cfg['buffer']);tx=Transformer.from_crs(4326,32648,always_xy=True)
     xml=ET.parse(a.raw/'roads_complete.osm').getroot()
     source_nodes={int(n.attrib['id']):((float(n.attrib['lon']),float(n.attrib['lat'])),{t.attrib['k']:t.attrib['v'] for t in n.findall('tag')}) for n in xml.findall('node')}
     ways={int(w.attrib['id']):([int(n.attrib['ref']) for n in w.findall('nd')],{t.attrib['k']:t.attrib['v'] for t in w.findall('tag')}) for w in xml.findall('way')}
-    features={int(f['properties']['osm_id']):f for f in json.loads((a.raw/'roads.geojson').read_text())['features']}
+    features={int(f['properties']['osm_id']):f for f in json.loads((a.raw/'roads.geojson').read_text(encoding='utf-8'))['features']}
     assert len(ways)==len(features)==2717 and set(ways)==set(features) and len(source_nodes)==23442
     source_coord_error=0.;cond=collections.Counter();expected={};expected_nodes={};physical=0;rawpairs=0;geometry_counts=collections.Counter();direction_mode_counts=collections.Counter();eligible_physical={}
     segment_key={}
@@ -147,7 +147,7 @@ def main():
     with sqlite3.connect(a.database.resolve().as_uri()+'?mode=ro',uri=True) as c:qa=json.loads(c.execute("select value from graph_meta where key='qa'").fetchone()[0])
     raw_degree=collections.Counter(n for refs,tags in ways.values() for a,b in zip(refs,refs[1:]) if a!=b for n in (a,b))
     stats={mode:graph_stats(items,nodes_by_id,raw_degree) for mode,items in mode_edges.items()}
-    prior_topology=json.loads(Path('experiments/published/course_topology_audit.json').read_text())['mode_topology']
+    prior_topology=json.loads(Path('experiments/published/course_topology_audit.json').read_text(encoding='utf-8'))['mode_topology']
     for mode,got in stats.items():
         expected_stats=prior_topology[mode];q=qa['mode_stats'][mode]
         assert all(got[k]==expected_stats[k] for k in got if k!='leaf_source_classification'),(mode,got,expected_stats)

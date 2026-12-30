@@ -173,4 +173,4 @@ def main(root,out,page_map=None):
     paragraph(d,'指导教师对选题/研究区/数据源的审核意见：待确认。课程最终格式、实际贡献与评定应由学生团队和授课教师按学校要求完成。',no_indent=True)
     out.parent.mkdir(parents=True,exist_ok=True);d.save(out);print(out)
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--root',type=Path,default=Path('.'));p.add_argument('--out',type=Path,default=Path('docs/private/实训报告_方案五_可编辑.docx'));p.add_argument('--page-map',type=Path);a=p.parse_args();main(a.root,a.out,json.loads(a.page_map.read_text()) if a.page_map else None)
+    p=argparse.ArgumentParser();p.add_argument('--root',type=Path,default=Path('.'));p.add_argument('--out',type=Path,default=Path('docs/private/实训报告_方案五_可编辑.docx'));p.add_argument('--page-map',type=Path);a=p.parse_args();main(a.root,a.out,json.loads(a.page_map.read_text(encoding='utf-8')) if a.page_map else None)

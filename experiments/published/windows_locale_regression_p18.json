@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "actual_windows_p17_run": 52834412064,
+  "failed_windows_job": 163551996500,
+  "original_windows_failure": "UnicodeDecodeError cp1252 reading UTF-8 config/model.json during pytest collection",
+  "p17_ubuntu_and_frontend_jobs_success": true,
+  "repair": "explicit UTF-8 text IO plus checkout line endings",
+  "actual_source_cp1252_negative_control": true,
+  "explicit_utf8_non_utf8_default_positive_control": true,
+  "actual_linux_ascii_default_topology_subset_passes": 4,
+  "actual_full_real_python_tests_passes": 61,
+  "windows_native_complete_data_application_execution": false,
+  "claim_boundary": "Original Windows CI fail is real; rerun conclusion must be read from final CI receipt. No private-data Windows app execution."
+}
