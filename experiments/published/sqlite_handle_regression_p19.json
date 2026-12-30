@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "tracked_actual_builder_sqlite_connections_closed": 2,
+  "actual_atomic_publish_guard_pass": true,
+  "all_25_original_graph_qa_fields_exact": true,
+  "two_added_topology_diagnostics_verified": true,
+  "six_projected_layers_all_attributes_and_geometry_wkb_exact": {
+    "nodes": 19993,
+    "edges": 69641,
+    "demand_points": 11096,
+    "facilities": 47,
+    "hazard_environment": 164,
+    "aoi": 2
+  },
+  "original_database_sha256_unchanged": "117b132866f88d29255f7593661a05b225edae0bec975d92d55641848b6585a7",
+  "claim_boundary": "Actual rebuild and strict handle lifecycle guard on Linux; temporary rebuilt GPKG does not replace authorized original.",
+  "actual_windows_p18_run": 52835638361,
+  "actual_failed_windows_job": 163556168911,
+  "original_windows_failure": "WinError 32 atomic GeoPackage replacement because SQLite connection context commits but does not close the handle",
+  "synthetic_context_not_closed_negative_control": true,
+  "tracked_export_connection_closed_before_replace": true,
+  "actual_real_export_geojson_cases": 4,
+  "actual_real_candidate_gpkg_layer_counts": {
+    "selected_demand_coverage": 11096,
+    "selected_facilities": 6,
+    "selected_service_areas": 6
+  },
+  "actual_original_history_scenario_export_verified": true,
+  "full_real_python_tests_passes": 61,
+  "windows_native_complete_data_application_execution": false
+}

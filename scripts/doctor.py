@@ -1,5 +1,6 @@
 """Delivery integrity and startup preflight; no third-party imports for hash checks."""
 from __future__ import annotations
+from contextlib import closing
 import argparse,hashlib,importlib,importlib.metadata,platform,re,sqlite3,struct,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
@@ -38,7 +39,7 @@ def check_runtime(root):
         if not raw.is_file():problems.append('Raw dataset manifest absent; public code checkout is not the private demo package.')
     else:
         try:
-            with sqlite3.connect(gpkg.resolve().as_uri()+'?mode=ro',uri=True) as c:
+            with closing(sqlite3.connect(gpkg.resolve().as_uri()+'?mode=ro',uri=True)) as c, c:
                 assert c.execute('pragma quick_check').fetchone()[0]=='ok','GeoPackage integrity check failed'
                 found={r[0]:r[1] for r in c.execute('SELECT table_name,srs_id FROM gpkg_geometry_columns')}
                 required={'nodes','edges','demand_points','facilities','hazard_environment','aoi'}

@@ -5,6 +5,7 @@ distance search checks all demand/POI points against every legal mode node
 using direct Euclidean calculations, not a spatial tree built by Dataset.
 """
 from __future__ import annotations
+from contextlib import closing
 from pathlib import Path
 import argparse,csv,hashlib,json,math,sqlite3,time
 import numpy as np
@@ -62,7 +63,7 @@ def facility_source(raw,path):
     return f,{'actual_poi_entities':len(f),'source_counts':counts,'source_eligible_candidates':int(f.selection_eligible_default.sum()),'actual_eligible_candidates':int(f.selection_eligible.sum()),'candidate_duplicate_exclusions':int(f.duplicate_of.notna().sum()),'official_status_or_capacity_not_fabricated':True,'maximum_source_vs_gpkg_projected_difference_m':maxerr}
 
 def nodes_for_modes(path):
-    with sqlite3.connect(path.resolve().as_uri()+'?mode=ro',uri=True) as c:
+    with closing(sqlite3.connect(path.resolve().as_uri()+'?mode=ro',uri=True)) as c, c:
         coords={int(i):(float(x),float(y)) for i,x,y in c.execute('select node_id,x,y from nodes')}
         out={}
         for mode in ('drive','walk'):

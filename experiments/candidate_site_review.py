@@ -5,6 +5,7 @@ Actual mapped site footprint is not usable shelter area; exposed site points,
 The storage and routing baseline remain immutable. Public output is aggregate only.
 """
 from __future__ import annotations
+from contextlib import closing
 import argparse,collections,csv,hashlib,json,math,sqlite3,time
 from pathlib import Path
 import geopandas as gpd
@@ -141,7 +142,7 @@ def main():
     with (a.private_dir/'candidate_review.csv').open('w',encoding='utf-8-sig',newline='') as out:
         w=csv.DictWriter(out,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
     out=a.private_dir/'candidate_review.gpkg';gpd.GeoDataFrame(grows,crs=32648).to_file(out,layer='mapped_site_reference',driver='GPKG',index=False)
-    with sqlite3.connect(out.resolve().as_uri()+'?mode=ro',uri=True) as c:
+    with closing(sqlite3.connect(out.resolve().as_uri()+'?mode=ro',uri=True)) as c, c:
         assert c.execute('pragma quick_check').fetchone()[0]=='ok';assert c.execute('select srs_id from gpkg_geometry_columns').fetchone()[0]==32648
     rb=gpd.read_file(out,layer='mapped_site_reference');assert len(rb)==44 and rb.fac_id.tolist()==[r['fac_id'] for r in rows]
     assert sha(a.database)==before

@@ -1,6 +1,7 @@
 """Independently reopen actual browser result downloads as GIS-compatible projected layers.
 Input files are private real interactive exports, no fabricated data.
 """
+from contextlib import closing
 from pathlib import Path
 import argparse,hashlib,json,math,sqlite3
 import geopandas as gpd
@@ -21,7 +22,7 @@ def main():
         r=convert(source,out,overwrite=True)
         assert all(r['layers'].get(k)==v for k,v in counts.items()),name
         r['source_filename']=source.name;r['output_filename']=out.name
-        with sqlite3.connect(out.resolve().as_uri()+'?mode=ro',uri=True) as c:assert c.execute('pragma quick_check').fetchone()[0]=='ok'
+        with closing(sqlite3.connect(out.resolve().as_uri()+'?mode=ro',uri=True)) as c, c:assert c.execute('pragma quick_check').fetchone()[0]=='ok'
         if name=='baseline-route.geojson':
             data=gpd.read_file(out,layer='planned_route');r['projected_route_length_m']=float(data.geometry.iloc[0].length)
             assert math.isclose(r['projected_route_length_m'],6582.722579013744,abs_tol=1e-4)

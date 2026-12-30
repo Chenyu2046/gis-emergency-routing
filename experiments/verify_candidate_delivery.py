@@ -1,4 +1,5 @@
 """Independently verify genuine candidate-screen JSON and projected GIS exports."""
+from contextlib import closing
 import argparse,hashlib,json,math,sqlite3
 from pathlib import Path
 import geopandas as gpd
@@ -19,7 +20,7 @@ def run(directory,reference,summary):
     assert demand.crs.to_epsg()==fac.crs.to_epsg()==32648 and demand['demand_id'].is_unique and set(fac.fac_id)==set(x['picked_fac_ids'])
     total=math.fsum(demand['population']);covered=math.fsum(demand.loc[demand.covered,'population'])
     assert math.isclose(total,res['total_population'],abs_tol=1e-7) and math.isclose(covered,res['covered_population'],abs_tol=1e-7)
-    with sqlite3.connect(gpkg) as c:
+    with closing(sqlite3.connect(gpkg)) as c, c:
         assert c.execute('pragma quick_check').fetchone()[0]=='ok';meta=json.loads(c.execute("SELECT value FROM gis_analysis_metadata WHERE key='export_metadata'").fetchone()[0]);assert meta['analysis_context']==ctx
     d={'status':'PASS','actual_json_sha256':hashlib.sha256(analysis.read_bytes()).hexdigest(),'geojson_sha256':receipt['source_sha256'],'gpkg_sha256':receipt['target_sha256'],'projection':'EPSG:32648','layer_counts':receipt['layers'],'candidate_count':29,'selected_count':6,'covered_population':covered,'fixed_population_denominator':total,'coverage_pct':100*covered/total,'selected_ids_exact_match_independent_p14_trace':True,'policy_and_exact_candidate_ids_retained_in_export':True,'unique_population_grid_ids':True,'private_geometry_and_specific_ids_not_published':True}
     summary.write_text(json.dumps(d,indent=2)+'\n', encoding='utf-8');print(json.dumps(d,indent=2))

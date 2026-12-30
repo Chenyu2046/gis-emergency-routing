@@ -6,6 +6,7 @@ water pixel areas and compare OSM hydrography; no changes to the routing GPKG.
 All road feature measurements stay inside the authorized private bundle.
 """
 from __future__ import annotations
+from contextlib import closing
 from pathlib import Path
 import argparse,hashlib,json,math,sqlite3,time
 import numpy as np
@@ -67,7 +68,7 @@ def main():
     result['reference_only']=True
     if a.private_out.exists():raise FileExistsError('choose a fresh output path, do not overwrite private evidence silently')
     result.to_file(a.private_out,layer='road_water_reference',driver='GPKG',index=False)
-    with sqlite3.connect(a.private_out.resolve().as_uri()+'?mode=ro',uri=True) as c:
+    with closing(sqlite3.connect(a.private_out.resolve().as_uri()+'?mode=ro',uri=True)) as c, c:
         assert c.execute('pragma quick_check').fetchone()[0]=='ok'
         assert c.execute("select srs_id from gpkg_geometry_columns where table_name='road_water_reference'").fetchone()[0]==32648
     reopened=gpd.read_file(a.private_out,layer='road_water_reference')

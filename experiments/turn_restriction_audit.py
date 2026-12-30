@@ -2,6 +2,7 @@
 Do not invent or silently enforce unknown restriction semantics.
 """
 from __future__ import annotations
+from contextlib import closing
 import argparse,hashlib,json,math,sqlite3,xml.etree.ElementTree as ET
 from pathlib import Path
 from backend.app.dataset import Dataset
@@ -18,7 +19,7 @@ def audit(data,osm,pair_count):
         members=[{k:m.attrib[k] for k in ('type','role','ref')} for m in rel.findall('member')]
         relations.append({'id':rel.attrib.get('id'),'tags':tags,'members':members})
     result=[];transitions=set();pending=0
-    with sqlite3.connect(data.resolve().as_uri()+'?mode=ro',uri=True) as c:
+    with closing(sqlite3.connect(data.resolve().as_uri()+'?mode=ro',uri=True)) as c, c:
         for rel in relations:
             def role(k):return [m for m in rel['members'] if m['role']==k]
             a,b,v=role('from'),role('to'),role('via')

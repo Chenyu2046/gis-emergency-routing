@@ -6,6 +6,7 @@ SUM. Only then compare against the production graph algorithms. Exact private
 IDs stay in the private trace; public summary has aggregate evidence.
 """
 from __future__ import annotations
+from contextlib import closing
 import argparse,hashlib,json,math,sqlite3,time
 from pathlib import Path
 import numpy as np
@@ -17,7 +18,7 @@ from backend.app.core.mclp import coverage_map,greedy,summarize
 
 
 def read_tables(path):
-    with sqlite3.connect(path.resolve().as_uri()+'?mode=ro',uri=True) as c:
+    with closing(sqlite3.connect(path.resolve().as_uri()+'?mode=ro',uri=True)) as c, c:
         edges=c.execute("SELECT edge_id,segment_id,u,v,weight_time_base_s,default_blocked FROM edges WHERE network_mode='walk' ORDER BY edge_id").fetchall()
         demands=c.execute('SELECT demand_id,population,nearest_walk_node_id,walk_access_time_s FROM demand_points ORDER BY demand_id').fetchall()
         facilities=c.execute('SELECT fac_id,walk_node_id,walk_access_time_s FROM facilities WHERE selection_eligible=1 ORDER BY fac_id').fetchall()

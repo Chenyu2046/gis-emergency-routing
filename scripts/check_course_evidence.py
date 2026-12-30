@@ -5,6 +5,7 @@ This verifies consistency of recorded measured evidence and local file identity;
 it does not rerun spatial algorithms (use pytest and the experiment commands).
 """
 from __future__ import annotations
+from contextlib import closing
 import argparse,hashlib,json,math,re,sqlite3,zipfile
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -59,7 +60,7 @@ def run(root,check_manifest=False):
     qa=read(root/'data/processed/graph_qa.json');db=root/'data/processed/emergency_data.gpkg';db_sha=sha(db)
     for n,h in qa['source_hashes'].items():check(sha(root/'data/raw'/n)==h,'unverified model source: '+n)
     check(qa['processing_crs']==32648 or qa['processing_crs']=='EPSG:32648','projected graph CRS')
-    with sqlite3.connect(db.resolve().as_uri()+'?mode=ro',uri=True) as c:
+    with closing(sqlite3.connect(db.resolve().as_uri()+'?mode=ro',uri=True)) as c, c:
         check(c.execute('pragma quick_check').fetchone()[0]=='ok','SQLite/GPKG integrity')
         actual=dict(c.execute('SELECT table_name,srs_id FROM gpkg_geometry_columns'))
         for n,count in qa['layer_counts'].items():
@@ -86,10 +87,10 @@ def run(root,check_manifest=False):
     check(counts==[47,3,9,11] and all(x['status']=='PASS' for x in browsers),'actual browser receipt group mismatch')
     check(browser['checks']['external_network_requests']==0 and browser['checks']['browser_page_errors']==0 and state['external_network_requests']==state['browser_page_errors']==hb['external_requests']==hb['page_errors']==cb['external_requests']==cb['page_errors']==0,'browser network/error evidence')
     check(repo['frontend_node_tests']=='8/8 passed','frontend count mismatch')
-    clean=read(pub/'clean_linux_runtime_p18.json');offline=read(private/'offline-cold-p18-final.json');wheels=read(pub/'windows_archive_preparation_p17.json')
+    clean=read(pub/'clean_linux_runtime_p19.json');offline=read(private/'offline-cold-p19-final.json');wheels=read(pub/'windows_archive_preparation_p17.json')
     check(clean['status']=='PASS' and clean['unicode_and_space_install_path_verified'] is True and len(clean['actual_http_checks'])==16 and offline['status']=='PASS' and len(offline['actual_http_checks'])==17 and offline['application_python_nonloop_attempts']==0 and wheels['actual_wheel_count']==31 and wheels['target_no_index_resolution_pass'] is True and wheels['windows_native_execution'] is False,'installation evidence')
     result['test_evidence']={'full_real_python_tests':n,'frontend_unit_tests':8,'actual_browser_record_groups':counts,'browser_external_requests_total':0,'browser_page_errors_total':0,'clean_linux_install_path_unicode_and_space':True,'clean_linux_actual_local_http':16,'installed_loopback_guard_actual_local_http':17,'application_nonloop_attempts':0,'windows_target_wheel_archive_hashes_verified':31,'windows_native_execution':False}
-    rp=read(private/'report_p18_integrity.json');word=private/'实训报告_方案五_可编辑.docx';pdf=private/'实训报告_方案五_可编辑.pdf'
+    rp=read(private/'report_p19_integrity.json');word=private/'实训报告_方案五_可编辑.docx';pdf=private/'实训报告_方案五_可编辑.pdf'
     check(sha(word)==rp['docx_sha256'] and sha(pdf)==rp['pdf_sha256'] and rp['all_pages_rendered_and_visually_reviewed'] and rp['no_blank_pages'] and rp['contents_page_ref_match'],'report integrity evidence')
     decks={}
     for kind,file,receipt in [('private',private/'presentation/GIS_Plan5_Defense_20.pptx',private/'presentation/20_deck_verification.json'),('public',root/'docs/GIS_Plan5_Defense_Public_20.pptx',pub/'presentation20_validation.json')]:
@@ -99,6 +100,8 @@ def run(root,check_manifest=False):
     check((private/'原始PDF条款终验矩阵.md').is_file() and (private/'最终提交前检查清单.md').is_file(),'required original-PDF/hand-off materials missing')
     loc=read(pub/'windows_locale_regression_p18.json');check(loc['status']=='PASS' and loc['actual_source_cp1252_negative_control'] and loc['explicit_utf8_non_utf8_default_positive_control'] and loc['actual_full_real_python_tests_passes']==n,'P18 Windows locale regression gate')
     result['windows_locale_regression']={'real_original_ci_failure':loc['actual_windows_p17_run'],'local_default_non_utf8_positive':True,'full_pytests':n,'complete_private_windows_app_execution':False}
+    h=read(pub/'sqlite_handle_regression_p19.json');check(h['status']=='PASS' and h['tracked_actual_builder_sqlite_connections_closed']==2 and h['tracked_export_connection_closed_before_replace'] and h['six_projected_layers_all_attributes_and_geometry_wkb_exact']==qa['layer_counts'] and h['original_database_sha256_unchanged']==db_sha and h['full_real_python_tests_passes']==n,'P19 Windows SQLite handle regression gate')
+    result['sqlite_handle_regression']={'actual_second_windows_failure_run':h['actual_windows_p18_run'],'connections_closed_before_atomic_publish':2,'six_real_spatial_layers_exact':True,'real_export_cases_verified':4,'complete_private_windows_app_execution':False}
     result['status']='PASS';result['claim_boundary']='Verifies local identity and consistency of measured evidence, not actual Windows hardware, real emergency safety, official shelter capacity or approval, or teacher grading.'
     return result
 

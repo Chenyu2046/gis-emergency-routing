@@ -63,3 +63,8 @@ P17 阶段验收：60/60 Python（21.72秒、2条依赖警告、0跳过），8/8
 ## P18 实际 Windows CI 暴露的编码兼容修复
 
 P18 通过实际 hosted Windows-latest CI 暴露的 CP1252 默认编码错误补齐跨平台缺口：原P17公开测试收集失败，Ubuntu及前端成功；修复项目源/配置/实验文本I/O显式UTF-8并以.gitattributes锁定运行锁LF、batch CRLF。真实原UTF-8配置使用CP1252明确失败；模拟非UTF-8默认下正控成功，强制ASCII文件文本编码的拓扑子集4/4通过。P18全量61/61真实Python（22.35秒、2警告、0跳过）。最终托管CI实际结果单独记录，公开CI不含完整私有空间数据，不等同实体Windows全应用验收。 再次修复后实际P18全新Linux中文/空格路径首装63.32秒、16项HTTP，回环守卫17项HTTP且非回环尝试0；真实证据 `experiments/published/clean_linux_runtime_p18.json`。
+
+
+## P19 实际 Windows GeoPackage 句柄兼容修复
+
+P19 实际Windows hosted CI 第二次发现GeoPackage原子替换的句柄问题：P18 Windows 42通过、18预期私有数据跳过、1失败（WinError 32），Ubuntu/前端成功。修复 SQLite 事务结束后显式关闭连接，确保导出、数据构建器及所有同类读取都释放句柄。实际句柄负控证明 sqlite3.Connection 上下文并不关闭；严格关闭时点正控通过；真实源全库独立重建，两连接在替换前关闭、25个原QA字段及新增2个诊断核验、六投影图层全部属性及几何WKB一致；原库哈希不变。新GeoPackage转换器实际复核四个浏览器下载GeoJSON、两分析JSON、严格候选11,096格/6设施/6面和历史F1路线。最终61/61测试（20.45秒、2警告、0skip），实际公开源43通过/18预期skip（2.52秒）。最终hosted CI回执另附，不能当作Windows实体完整私有数据应用通过。 P19再次真正独立Linux中文/空格路径首装60.17秒、16项HTTP，安装后回环守卫17项HTTP且非回环尝试0；实际 `experiments/published/clean_linux_runtime_p19.json`。

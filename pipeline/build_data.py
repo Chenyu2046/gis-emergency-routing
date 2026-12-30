@@ -3,6 +3,7 @@ Run: python -m pipeline.build_data [--raw data/raw] [--output data/processed/eme
 No network; no synthetic fallback.
 """
 from __future__ import annotations
+from contextlib import closing
 import argparse, csv, hashlib, json, math, sqlite3, xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -261,14 +262,14 @@ def build(raw,output):
     if tmp.exists():tmp.unlink()
     layers=[('nodes',frame(nodes,['osm_node_id'])),('edges',frame(edges)),('demand_points',frame(demand,['nearest_walk_node_id'])),('facilities',frame(fac,['walk_node_id','drive_node_id','duplicate_of','capacity'])),('hazard_environment',frame(risks)),('aoi',frame([{'name':f['properties']['name'],'geometry':project(shape(f['geometry']))} for f in read_features(raw/'aoi.geojson')]))]
     for name,g in layers:g.to_file(tmp,layer=name,driver='GPKG',engine='pyogrio',index=False,mode='w')
-    with sqlite3.connect(tmp) as con:
+    with closing(sqlite3.connect(tmp)) as con, con:
         con.execute('CREATE TABLE graph_meta(key TEXT PRIMARY KEY,value TEXT NOT NULL)')
         con.executemany('INSERT INTO graph_meta VALUES (?,?)',[(k,json.dumps(v,ensure_ascii=False)) for k,v in [('config',CFG),('qa',qa),('source_validation',source_qa)]])
         con.commit()
     check_layers={x[0]:len(gpd.read_file(tmp,layer=x[0])) for x in layers}
     assert check_layers['edges']==len(edges) and check_layers['demand_points']==len(demand)
     qa['layer_counts']=check_layers
-    with sqlite3.connect(tmp) as con:con.execute('UPDATE graph_meta SET value=? WHERE key=?',(json.dumps(qa,ensure_ascii=False),'qa'));con.commit()
+    with closing(sqlite3.connect(tmp)) as con, con:con.execute('UPDATE graph_meta SET value=? WHERE key=?',(json.dumps(qa,ensure_ascii=False),'qa'));con.commit()
     tmp.replace(output)
     (output.parent/'graph_qa.json').write_text(json.dumps(qa,ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps({k:v for k,v in qa.items() if k!='source_hashes'},ensure_ascii=False,indent=2))

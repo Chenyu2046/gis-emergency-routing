@@ -6,6 +6,7 @@ independent declarative access/direction policy and SciPy component counts.
 Checks all possible source segments and all produced directed edges.
 """
 from __future__ import annotations
+from contextlib import closing
 import argparse,collections,hashlib,json,math,re,sqlite3,time,xml.etree.ElementTree as ET
 from pathlib import Path
 import numpy as np
@@ -144,7 +145,7 @@ def main():
         mode_edges[mode].append((int(row.segment_id),int(row.u),int(row.v),direction))
         if len(dirs(wanted['tags'],mode))==1:oneway_counts[mode]+=1
     assert actual_keys==set(expected) and len(eligible_physical)==21423
-    with sqlite3.connect(a.database.resolve().as_uri()+'?mode=ro',uri=True) as c:qa=json.loads(c.execute("select value from graph_meta where key='qa'").fetchone()[0])
+    with closing(sqlite3.connect(a.database.resolve().as_uri()+'?mode=ro',uri=True)) as c, c:qa=json.loads(c.execute("select value from graph_meta where key='qa'").fetchone()[0])
     raw_degree=collections.Counter(n for refs,tags in ways.values() for a,b in zip(refs,refs[1:]) if a!=b for n in (a,b))
     stats={mode:graph_stats(items,nodes_by_id,raw_degree) for mode,items in mode_edges.items()}
     prior_topology=json.loads(Path('experiments/published/course_topology_audit.json').read_text(encoding='utf-8'))['mode_topology']

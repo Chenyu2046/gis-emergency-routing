@@ -6,6 +6,7 @@ Dijkstra and A*, independently checking geometry/positive route and A* lower bou
 Add a clearly simulated actual-edge partial closure/slowdown scenario.
 """
 from __future__ import annotations
+from contextlib import closing
 import argparse,collections,csv,hashlib,json,math,sqlite3,time
 from pathlib import Path
 import numpy as np
@@ -18,7 +19,7 @@ from backend.app.core.dijkstra import dijkstra
 from backend.app.core.astar import astar
 
 def raw(path):
-    with sqlite3.connect(path.resolve().as_uri()+'?mode=ro',uri=True) as c:
+    with closing(sqlite3.connect(path.resolve().as_uri()+'?mode=ro',uri=True)) as c, c:
         nodes={int(n):(float(x),float(y)) for n,x,y in c.execute('select node_id,x,y from nodes')}
         rows=collections.defaultdict(list)
         for eid,sid,u,v,mode,dist,secs,blocked in c.execute('select edge_id,segment_id,u,v,network_mode,weight_dist_m,weight_time_base_s,default_blocked from edges'):

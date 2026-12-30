@@ -6,6 +6,7 @@ not an asserted dataset version. Original independently published inventories
 can overlap. Do not count them as unique events or call them current hazards.
 """
 from __future__ import annotations
+from contextlib import closing
 import argparse,collections,csv,datetime,hashlib,json,math,shutil,sqlite3,time,urllib.parse,urllib.request
 from pathlib import Path
 import geopandas as gpd
@@ -179,7 +180,7 @@ def main():
   groups[key].to_file(gpkg,layer=layer,driver='GPKG',index=False)
  r=roads[['segment_id','road_class','length_m','risk_proxy_level','geometry']].copy();r['distance_xu_polygon_m']=dx;r['distance_li_polygon_m']=dl;r['distance_gorum_point_m']=dg;r['xu_intersects']=actual_intersects;r['li_intersects']=actual_li;r['reference_only']=True
  r.to_file(gpkg,layer='road_historical_reference',driver='GPKG',index=False)
- with sqlite3.connect(gpkg.resolve().as_uri()+'?mode=ro',uri=True) as c:
+ with closing(sqlite3.connect(gpkg.resolve().as_uri()+'?mode=ro',uri=True)) as c, c:
   assert c.execute('pragma quick_check').fetchone()[0]=='ok';assert set(x[0] for x in c.execute('select srs_id from gpkg_geometry_columns'))=={32648}
  rr=gpd.read_file(gpkg,layer='road_historical_reference');assert rr.segment_id.equals(r.segment_id.reset_index(drop=True)) and np.array_equal(rr.distance_xu_polygon_m.to_numpy(),dx) and np.array_equal(rr.distance_li_polygon_m.to_numpy(),dl)
  assert sha(a.database)==before

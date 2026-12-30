@@ -2,6 +2,7 @@
 The original real geography stays on the same computer. No network; no data invention.
 """
 from __future__ import annotations
+from contextlib import closing
 import argparse,collections,hashlib,json,os,re,sqlite3,tempfile
 from pathlib import Path
 import geopandas as gpd
@@ -37,7 +38,7 @@ def convert(source:Path,target:Path,overwrite=False):
             if not bool(g.geometry.is_valid.all()) or g.crs!=CRS.from_epsg(32648):raise ValueError(f'invalid after projected conversion: {key}')
             g.to_file(tmp,layer=key,driver='GPKG',engine='pyogrio',index=False)
             counts[key]=len(g)
-        with sqlite3.connect(tmp) as c:
+        with closing(sqlite3.connect(tmp)) as c, c:
             assert c.execute('pragma quick_check').fetchone()[0]=='ok'
             cols=dict(c.execute('SELECT table_name,srs_id FROM gpkg_geometry_columns'))
             assert set(cols)==set(counts) and all(v==32648 for v in cols.values()),cols
