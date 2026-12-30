@@ -7,6 +7,9 @@
     "terrain_slope_real_png_legend": true,
     "terrain_risk_overlay_visible": true,
     "terrain_toggle_restored": true,
+    "water_occurrence_actual_png_legend_attribution": true,
+    "water_occurrence_and_risk_reference_combined": true,
+    "water_occurrence_toggle_restored": true,
     "historical_reference_accuracy_visible": true,
     "historical_reference_toggle_restored": true,
     "outside_aoi_pick_rejected": true,
@@ -42,6 +45,7 @@
     "walk_route": true,
     "desktop_1366_no_horizontal_scroll": true,
     "narrow_412_no_horizontal_scroll": true,
+    "water_occurrence_narrow_no_horizontal_overflow": true,
     "external_network_requests": 0,
     "browser_page_errors": 0
   }

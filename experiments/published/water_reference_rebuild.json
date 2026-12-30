@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "actual_source_tile_sha256": "e95ed15fb336586f1bb5b966e95ebdf7873c8aca9a85650cff01b79f69bbfb6e",
+  "clipped_projected_png_exact_sha256": {
+    "occurrence_clip_wgs84.tif": "fa656fadd161abe7d21cb8acdd84a0819438d10508df961cca7d94fa92cc04a5",
+    "occurrence_30m_utm48n.tif": "a9197ce59cd2cd5c1041a9b9d20467ab5ffe8fce86f118d8b8103a2953575080",
+    "occurrence.png": "0730fb67fb41793c13abe943a64e9fb8c54972a339e38a4e6075a431d76bb092"
+  },
+  "native_and_utm_statistics_exact": true,
+  "claim_scope": "Repeat independent clip/nearest projection of the same authorized full tile; no routing dataset mutation."
+}

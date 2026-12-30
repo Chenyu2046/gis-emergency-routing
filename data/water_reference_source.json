@@ -1,0 +1,87 @@
+{
+  "dataset": "JRC Global Surface Water occurrence",
+  "version": "v1.5 2024",
+  "observations_period": "1984–2024",
+  "source_url": "https://s3.waw4-1.cloudferro.com/swift/v1/global-surface-water/download2024/Aggregated/VER1-5/occurrence/occurrence_100E_40N_v1_5_2024.tif",
+  "source_doc": "https://global-surface-water.appspot.com/gsw/Download_Instructions.html",
+  "license_doc": "https://global-surface-water.appspot.com/faq",
+  "source_attribution": "Source: EC JRC/Google",
+  "source_tile_filename": "occurrence_100E_40N_v1_5_2024.tif",
+  "source_tile_sha256": "e95ed15fb336586f1bb5b966e95ebdf7873c8aca9a85650cff01b79f69bbfb6e",
+  "source_tile_bytes": 22047692,
+  "source_crs": "EPSG:4326",
+  "source_tile_bounds": [
+    100.00000000000017,
+    29.99999999999997,
+    110.00000000000017,
+    39.99999999999997
+  ],
+  "source_pixel_degree": [
+    0.00025,
+    0.00025
+  ],
+  "nominal_landsat_resolution_m": 30,
+  "analysis_crs": "EPSG:32648",
+  "analysis_resolution_m": 30,
+  "display_crs": "EPSG:3857",
+  "clip_bounds_wgs84": [
+    103.56500000000017,
+    30.94999999999997,
+    103.71500000000017,
+    31.059999999999974
+  ],
+  "source_window": {
+    "col_off": 14260,
+    "row_off": 35760,
+    "width": 600,
+    "height": 440
+  },
+  "native_clip_statistics": {
+    "shape": [
+      440,
+      600
+    ],
+    "valid_pixels": 264000,
+    "nodata_or_outside_pixels": 0,
+    "zero_occurrence_pixels": 258252,
+    "positive_occurrence_pixels": 5748,
+    "one_to_nine_percent_pixels": 468,
+    "ten_to_49_percent_pixels": 1855,
+    "at_least_50_percent_pixels": 3425,
+    "valid_value_range": [
+      0,
+      98
+    ]
+  },
+  "utm_grid_statistics": {
+    "shape": [
+      413,
+      483
+    ],
+    "valid_pixels": 194070,
+    "nodata_or_outside_pixels": 5409,
+    "zero_occurrence_pixels": 189826,
+    "positive_occurrence_pixels": 4244,
+    "one_to_nine_percent_pixels": 359,
+    "ten_to_49_percent_pixels": 1340,
+    "at_least_50_percent_pixels": 2545,
+    "valid_value_range": [
+      0,
+      98
+    ]
+  },
+  "files_sha256": {
+    "occurrence_clip_wgs84.tif": "fa656fadd161abe7d21cb8acdd84a0819438d10508df961cca7d94fa92cc04a5",
+    "occurrence_30m_utm48n.tif": "a9197ce59cd2cd5c1041a9b9d20467ab5ffe8fce86f118d8b8103a2953575080",
+    "occurrence.png": "0730fb67fb41793c13abe943a64e9fb8c54972a339e38a4e6075a431d76bb092"
+  },
+  "risk_rule_use": false,
+  "source_arrival_verification_utc": "2026-12-30T18:47:58.962820+00:00",
+  "observed_http_metadata": {
+    "content-length": "22047692",
+    "accept-ranges": "bytes",
+    "last-modified": "Tue, 10 Nov 2026 14:35:00 GMT",
+    "etag": "a98501a38654545885eeea792e93739c-2"
+  },
+  "warning": "1984–2024年遥感水体出现频率参考，不是洪水概率、积水深度、实时灾情或实际封路；历史水体可能为河流、水库或正常桥下水面，不参与路权与阻断。"
+}

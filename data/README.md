@@ -39,3 +39,7 @@ WorldPop, School of Geography and Environmental Science, University of Southampt
 这里公开来源元数据、可复现采集/导入说明及数据来源校验哈希，不发布原始或衍生真实道路、栅格、POI、GPKG、具体示例路线。完整已验证数据仍在授权私有交付中。取得相应数据与合规许可后，导入本地 data/raw/ 并运行 `python -m pipeline.build_data`。
 
 NASA COOLR Reports Points 可选补充历史参考：公开API实际查得3个名义点，定位精度1/25/50km，不作为当地官方或实时危险源；仅1km点可显示误差圈，粗数据只计数。`pipeline/collect_historical.py`可复现查询，冻结数据、来源、精确坐标及SHA仅保留授权私有目录，参见 `docs/official_data_review.md`。
+
+## JRC 独立历史水体参考（P11，附加而不替换原五类输入）
+实际获取EC JRC/Google Global Surface Water v1.5 2024 occurrence 瓦片，公开官方入口见 water_reference_source.json、docs/official_data_review.md。原生EPSG:4326 0.00025°（Landsat约30m），路由缓冲裁剪真实600×440，NEAREST投影EPSG:32648 30m并另生成EPSG:3857显示PNG。Source: EC JRC/Google。
+实际裁剪与衍生GeoTIFF、PNG、逐段参考GPKG仅授权私有目录，原生产GPKG与路权保持SHA不变。历史检测水体不是洪水概率、积水深度、实时灾情或实际阻断，邻近差异留待现场核查。可独立运行 `python -m pipeline.collect_water_reference --download`（显式联网、目标新目录），再 `python -m experiments.water_reference_audit`（输出新私有参考GPKG，不覆盖旧文件）。

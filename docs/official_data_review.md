@@ -38,3 +38,11 @@ NASA GSFC 的 [COOLR 数据说明](https://gpm.nasa.gov/applications/landslides/
 - 应急管理部[官方服务页](https://www.mem.gov.cn/fw/) 的业务系统实际链接 [全国应急避难场所综合信息管理服务平台](https://bncs.mem.gov.cn/)。本轮尝试官方入口的公开GET，返回HTTP 405，检索工具亦无法打开；没有得到可下载的都江堰名录、许可、坐标系或容量。未尝试绕过登录或非公开接口。
 - 腾讯地图[2023年四川应急避难地图上线说明](https://developer.cloud.tencent.com/news/1073371) 是公众导航查询入口的产品报道，不是可复现开放空间数据集。未获取数据下载/使用许可及坐标系，不能把商业导航点位拷入WGS84/UTM数据底座或宣称官方认证。
 - 结论仍保持真实OSM候选，并以国家规划指南确保类别与时间阈值的业务合理性；现实容量/管理部门批准缺席。以上公开来源的摘要非原文转载。
+
+## P11 独立遥感历史水体参考（新增真实公开源，非灾害认定）
+- JRC Global Surface Water v1.5 2024 实际官方[数据入口](https://global-surface-water.appspot.com/download)、[下载脚本格式说明](https://global-surface-water.appspot.com/gsw/Download_Instructions.html)与[数据使用说明](https://global-surface-water.appspot.com/faq)。遥感水体出现频率记录1984–2024年的历史检测，按数据许可保留归属 Source: EC JRC/Google；基础文献 Pekel et al. (2016) DOI 10.1038/nature20584。
+- 实际HTTP 200下载官方瓦片 [occurrence_100E_40N_v1_5_2024.tif](https://s3.waw4-1.cloudferro.com/swift/v1/global-surface-water/download2024/Aggregated/VER1-5/occurrence/occurrence_100E_40N_v1_5_2024.tif)，22,047,692 bytes，SHA256 e95ed15fb336586f1bb5b966e95ebdf7873c8aca9a85650cff01b79f69bbfb6e；HTTP Last-Modified=2026-11-10 14:35:00 GMT、ETag a98501a38654545885eeea792e93739c-2。原生 WGS84 EPSG:4326、0.00025°像元，40000×40000，覆盖100–110°E/30–40°N；本区被实际覆盖。
+- 保留实际路由缓冲裁剪600×440=264,000原生像元（5748个正出现频率，范围0–98），局部原始值不改；最近邻投影到UTM48N 30m得到4,244个历史正频率像元（≥50%频率2545个），用于米制邻近计算。Web Mercator仅用于本地PNG显示。两次实际独立裁剪/投影/PNG重新生成后SHA全部一致。
+- 独立从真实像元面计算21,423物理道路与正水频、≥50%水频，以及75个OSM主要水系的最短几何距离。历史检测水体正频率120m内2,508段、OSM参考120m内4,415段，其中共同1,705、OSM独有2,710、遥感独有803。631段已有综合风险代理为0但靠近历史遥感水体，标为后续人工核查对照；不是自动认定或新增灾害段。50m共同772、OSM独有2130、遥感独有396。
+- 数据时代、遥感像元、河道宽度与OSM线/面定义不同，历史水面可能是正常水库/河流；桥梁同样可穿越水面。不能由这种邻近关系推断洪水概率、积水深度、实时险情、实际通行能力或灾损系数。可选图层默认关闭，独立道路参考GPKG不参与原网络权重，原生产GPKG SHA不变。
+- 复现：pipeline/collect_water_reference.py 与 experiments/water_reference_audit.py；私有原生裁剪、UTM栅格、显示PNG和4.4MB路段参考GPKG在 data/private_input/water_reference/。原始大瓦片不重复进离线包，直接下载地址及实际SHA保留。公开只放可追溯来源与聚合统计。

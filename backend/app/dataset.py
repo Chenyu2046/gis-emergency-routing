@@ -16,6 +16,7 @@ from .core.graph import RoadGraph,Edge
 from .core.mclp import Demand,Candidate
 from .historical import load_reference
 from .terrain import load_terrain
+from .water_reference import load_water_reference
 
 PROJECT=Transformer.from_crs(4326,32648,always_xy=True)
 DISPLAY=Transformer.from_crs(32648,4326,always_xy=True)
@@ -43,6 +44,7 @@ class Dataset:
         self.cfg=metadata['config'];self.qa=metadata['qa'];self.source_validation=metadata['source_validation']
         self.historical_reference=load_reference(path.parent.parent/'private_input/historical_hazards',self.cfg['bbox'])
         self.terrain,self.terrain_paths=load_terrain(path.parent/'terrain',self.cfg['bbox'],self.qa['source_hashes'])
+        self.water_reference,self.water_reference_path=load_water_reference(path.parent.parent/'private_input/water_reference',self.cfg['bbox'])
         if self.cfg['epsg']!=32648 or self.source_validation['checks']!='PASS':raise ValueError('database version/CRS not verified')
         node_frame=frame(path,'nodes')
         nodes={int(r.node_id):(float(r.x),float(r.y)) for r in node_frame.itertuples()}

@@ -22,3 +22,8 @@
 .leaflet-bottom.leaflet-left .leaflet-control-scale{margin-bottom:48px;margin-left:14px}
 .leaflet-control-scale-line{font-size:10px!important;background:#fffffff2!important;border-color:#687f88!important;color:#355767!important}
 @media(max-width:840px){.leaflet-bottom.leaflet-left .leaflet-control-scale{margin-bottom:35px;margin-left:8px}}
+
+/* Keep optional source-layer controls inside the map pane, even at mid-sized desktops. */
+.floating-tools{max-width:calc(100% - 54px);flex-wrap:wrap;justify-content:flex-end}.map-legend{max-height:calc(100% - 155px);overflow-y:auto;overscroll-behavior:contain}
+
+.l-line.risk-mid{border-top:3px solid #d1b36d}.l-line.risk-high{border-top:4px solid #c77c35}

@@ -46,3 +46,9 @@ Windows 原生主机尚未现场运行；首次安装 Python 包需要联网，�
 - independent_source_audit.json：源人口全部11,096格ID/权重/几何、47 POI、207,981,340点对节点穷举。
 - independent_coverage_oracle.json：独立SciPy反向图4场景×5阈值×37×11,096=8,211,040布尔，504,154可覆盖对时长最大差0秒，独立选择/增益/分母全部相同。
 - browser_state_regression_p10.json：P9三项真实负控与P10三项真实正控，0外网/JS错误；主链43真实Chromium记录、前端7/7、真实Python43/43 (26.20秒,2警告,0skip)。另实际新导出GeoJSON/JSON转换复验，见 export_gpkg_verification_p10.json。
+
+## P11 真实水体参照与全功能回归
+- 实际 JRC 2024官方源固定完整瓦片SHA，原生WGS84裁剪/UTM30m/显示PNG实际两次重生成逐SHA一致；独立21,423道路环境邻近统计与私有UTM GeoPackage读回验证。原生产GPKG SHA不变，历史水体不代表灾害概率。
+- 45项真实Python（28.37s、2依赖警告，无skip）、7前端单测、47项真实Chromium主链另3项状态专项；全部站外/JS异常0，实际四GeoJSON/二JSON重新校验。新增真实JRC PNG SHA、归属、图例、风险叠加/关闭及412px布局；原指标保持。
+
+- 最新P11在真正新Linux x86_64 CPython3.12环境中再次从公共PyPI实际安装精简运行依赖31个包（另pip），无复用开发环境、无原始全量空间数据、无pytest/httpx/osmium/Playwright/制图开发依赖；约67.12秒到健康状态，pip check 无坏依赖，11项实际HTTP含新增JRC本地PNG、正常/绕行/等时圈/选址全部通过。文件见 experiments/published/clean_linux_runtime_p11.json。未在Windows实体上执行，首次Linux依赖安装使用网络；本地运行与地图仍离线。

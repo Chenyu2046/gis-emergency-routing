@@ -38,3 +38,8 @@
 - independent_source_audit.json：独立逐像元及47设施源核对，207,981,340次实际Euclidean点到节点穷举；吸附与接驳全一致。
 - independent_coverage_oracle.json：SQLite独立读取+SciPy逆邻接，8211040候选-需求判断全同，504154可覆盖时长差0；独立贪婪四种k，并保留D模拟限制。
 - browser_state_regression_p10.json：3个实际P9旧结果问题先复现后修复，P10同真实操作3/3；主链43、前端7/7、Python43/43；export_gpkg_verification_p10.json对新导出复核。
+
+## P11 真实历史水体参考
+- water_reference_audit.json：实际官方JRC 2024频率瓦片、真裁剪/30m UTM、21,423段 vs历史水体像元面与75 OSM水系，50/120m邻近比较；非洪水危险度，不改原生产数据。
+- water_reference_rebuild.json：从同一已实际下载验证的完整官方源独立复做，原生裁剪、UTM栅格、显示PNG SHA全部一致。
+- clean_linux_runtime_p11.json：实际最新干净Linux运行锁31包、67.12s首次安装到ready、11本机HTTP含JRC；无开发包及原始数据，非Windows实机。

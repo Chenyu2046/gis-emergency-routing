@@ -25,7 +25,7 @@
 | 高程 | Copernicus GLO-30 2021，N30/E103 与 N31/E103 | WGS84，1 弧秒，DSM | 缓冲裁剪，投影至 30 m 栅格，计算坡度，沿路段采样 |
 | 人口 | WorldPop 2025 constrained R2025A v1 | WGS84，3 弧秒，每格模型人口 | 格心落在分析区且非 NoData 的 11,096 格；总估计 464,947.531 |
 | 医院/候选设施 | OSM 同期 | WGS84 点/面代表点 | 3 医院POI（2有名称可交叉确认，1无名称）与 44 候选/参考实体；37 初筛合格进入选址；7 普通 shelter 排除 |
-| 风险环境 | OSM 同期 | WGS84 矢量 | 164 个河网/水体/燃油/工业等参考实体，非经认证灾害隐患点 |
+| 风险环境 | OSM 同期；另独立JRC 1984–2024历史水体 | WGS84 矢量及实际遥感GeoTIFF | 164 个环境参考实体；历史遥感水体另处理，不作为经认证的灾害点 |
 
 OSM © OpenStreetMap contributors（ODbL）：https://www.openstreetmap.org/copyright 。数据源：https://download.geofabrik.de/asia/china/sichuan/ 。Copernicus DEM：https://registry.opendata.aws/copernicus-dem/ ，按包内 metadata.md 保留权利声明。WorldPop，University of Southampton，DOI https://doi.org/10.5258/SOTON/WP00839 ，CC-BY-4.0。固定文件名、下载时间、哈希和原始坐标系均可在 data/raw/metadata.md、source_manifest.json、validation.json、PACKAGE_SHA256SUMS.txt 查询。采集并校验时间为 2026-12-30（UTC 13:13:51），原始数据包 SHA256 为 `7956418311c20cb6a90382fc76278d506dbcd482ae87157d6c7cc814416efc23`。
 
@@ -230,7 +230,29 @@ P8 较长混合负载在完成六级最大阈值请求时，单次六级 5/10/15
 
 P10 实际在生产P9浏览器用真实后端响应复现3个状态错误：在服务区页修改阻断后返回路径页能导出过期路径；在路径页修改阻断后返回服务区页能导出旧等时圈；点选新中心时正在等待的真实旧中心响应能把过期服务结果重新显示。修复统一场景变更使所有受影响结果失效，返回同一先前OD自动重算，对已提交请求和当前字段进行结构化一致性检查，中心变化使版本失效并拒绝旧响应。以同样真实浏览器和仅延迟真实HTTP响应的负控重演，三项正控全部通过，保留负向实测证据。43项真实主链检查与3项独立状态回归、7项前端单测全部通过（0站外、0JS异常），Python43/43（26.20秒，两警告，无跳过），4份新GeoJSON和2份JSON再次独立投影核验。原路网和基础实验结果不变。见 experiments/published/browser_state_regression_p10.json。
 
+
+### 6.13 遥感历史水体与OSM邻水环境交叉核验（P11）
+
+除原五类数据，新增独立 EC JRC/Google Global Surface Water v1.5 2024 occurrence 作为地学环境参考，记录1984–2024年的历史水面出现频率，不代表洪涝易发概率。来源为官方公开下载接口，实际完整瓦片 occurrence_100E_40N_v1_5_2024.tif，22,047,692 bytes，SHA256 e95ed15fb336586f1bb5b966e95ebdf7873c8aca9a85650cff01b79f69bbfb6e；原生 EPSG:4326、0.00025°像元（Landsat约30m），覆盖100–110°E、30–40°N，2026-12-30实际取回确认。来源、HTTP ETag/更新时间、处理信息与文件校验见 data/water_reference_source.json 及授权私有目录 source_metadata.json；署名 Source: EC JRC/Google。
+
+路由缓冲从原瓦片如实裁剪600列×440行=264,000原生像元，5748像元出现频率为正，实际范围0–98%，无超范围值；最近邻重投影到EPSG:32648的30m分析栅格，194,070个有效目标像元，5,409个裁剪外目标像元保留NoData，4,244个历史正频像元（其中2545个≥50%）；不把值0解释为现实中绝无积水。按真实像元面4连通转成150个正频度面、56个≥50%频度面，共3.8196 km²和2.2905 km²的30m离散网格面积。另投影EPSG:3857生成本地显示PNG，二次独立实际处理原瓦片后原生裁剪/投影栅格/PNG的SHA全部相同。
+
+真实21,423条物理道路逐条比较与遥感正频度水体像元面、≥50%像元面和75个OSM主要水系几何的最短距离。以下为实际几何邻近统计（非真实风险等级，路由缓冲范围内）；同一真实来源下的差异交由现场专业人员核查。
+
+| 参考类型 | 距离相交段 | 50m内 | 120m内 |
+|---|---:|---:|---:|
+| OSM主要水系 | 229 | 2,902 | 4,415 |
+| JRC正频度水体像元面 | 251 | 1,168 | 2,508 |
+| JRC≥50%水体像元面 | 75 | 483 | 1,324 |
+
+120m内两来源共同1,705段、仅OSM2,710段、仅JRC803段、都不满足16,205段；631段原综合风险代理为0但接近遥感水体，提示模型环境参考不应等同实际险情。不同年份与观测分辨率、线/面表示及道路桥隧使邻近统计有合理差异，不能据此断定原OSM数据错误或现实道路淹没。额外独立路段GPKG保持EPSG:32648并逐字段读回验证，原生产图SHA不变，新增结果不自动参与速度、封闭、灾损或贪婪覆盖。对应地图标明真实源、比例尺、教学区域和“仅供核查”颜色。
+
+WebGIS新增可选“遥感水体”图层，默认关闭；原始水系/环境、坡度、易灾分级与历史报告可独立切换，界面显示水体出现频率图例、来源及非洪水概率提示。原易灾代理中/高颜色也补清晰的图例，不自动封闭。所有资料从本机加载，地理图件保留授权私有包。公开汇总：experiments/published/water_reference_audit.json、water_reference_rebuild.json，来源入口与复现见 docs/official_data_review.md。当前完整真实Python 45/45（28.37秒、2警告、无跳过），前端7/7，实际Chromium47项主链和3项独立状态回归通过，0站外网络与JS异常；最新4份实际GeoJSON、2份JSON再次投影和结果复算通过。
+
 ## 7 运行、演示与学习总结
+
+最新P11在真正新Linux x86_64 CPython3.12环境中再次从公共PyPI实际安装精简运行依赖31个包（另pip），无复用开发环境、无原始全量空间数据、无pytest/httpx/osmium/Playwright/制图开发依赖；约67.12秒到健康状态，pip check 无坏依赖，11项实际HTTP含新增JRC本地PNG、正常/绕行/等时圈/选址全部通过。文件见 experiments/published/clean_linux_runtime_p11.json。未在Windows实体上执行，首次Linux依赖安装使用网络；本地运行与地图仍离线。
+
 
 首次安装路径另做完全干净的Linux x86_64 CPython3.12验证：仅复制预处理数据库、前端产物和运行源码，故意不带原始数据，也不继承已有 Python 包；从空venv通过真正 start_demo.sh 在约66.15秒安装31个运行包（另pip）并达到health ready，pip check无破损依赖，pytest/httpx/osmium/Playwright/PPT/Word等开发包均未安装。实际10个本机HTTP功能包括静态页面、道路、人口、坡度栅格、基线561.63秒/绕行651.66秒、等时圈与7.2697%最大覆盖；首次安装使用公共PyPI。此独立测试真实发现并修复Linux启动命令内指针位数引号问题，修复后重做首装成功。Windows实体未执行，仅另行验证原始Win64轮包完整性与离线目标解析。
 
@@ -258,6 +280,8 @@ Windows：安装 64 位 Python 3.12，第一次双击 start_demo.bat，使用分
 5. Copernicus DEM GLO-30 public DSM, 2021 release, https://registry.opendata.aws/copernicus-dem/ 。
 6. WorldPop, 2025 constrained population estimates, R2025A v1, https://doi.org/10.5258/SOTON/WP00839 。
 7. 项目技术设计文档 v1.1 与 PStack 验收记录（本仓库 docs/）。
+
+9. EC JRC/Google. Global Surface Water occurrence v1.5 (2024). https://global-surface-water.appspot.com/download 。Pekel et al., 2016, DOI 10.1038/nature20584。
 
 补充官方规划依据：中华人民共和国应急管理部，2023-12-26，《应急避难场所专项规划编制指南》官方解读，https://www.mem.gov.cn/gk/zcjd/202312/t20231226_473147.shtml 。
 

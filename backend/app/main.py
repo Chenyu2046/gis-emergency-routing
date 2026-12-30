@@ -66,12 +66,17 @@ def create_app(data_path=None,dataset=None):
     @app.get('/api/v1/network/meta')
     def meta(request:Request):
         d=ds();q=d.qa
-        return adaptive_json(ok({'dataset_version':d.cfg['dataset_version'],'study_area':d.cfg['study_area'],'bbox_wgs84':d.cfg['bbox'],'routing_buffer_wgs84':d.cfg['buffer'],'crs_proj':'EPSG:32648','graph_stats_by_mode':q['mode_stats'],'topology_stats_by_mode':d.topology_summary,'population':{k:v for k,v in q.items() if k.startswith('population_')},'available_candidate_count':q['actual_eligible_candidates'],'demo':d.demo,'facilities_geojson':d.facilities_geojson,'hazards_geojson':d.hazards_geojson,'historical_reference':d.historical_reference,'terrain':d.terrain,'aoi_geojson':d.aoi_geojson,'snap_max_m':d.cfg['snap_max_m'],'data_limits':['OSM非官方路况，人口模型估计，候选场所非官方避难所。','风险和阻断为课堂模拟，未覆盖完整交通转向约束。'],'attribution':'© OpenStreetMap contributors, Copernicus DEM, WorldPop 2025'}),request)
+        return adaptive_json(ok({'dataset_version':d.cfg['dataset_version'],'study_area':d.cfg['study_area'],'bbox_wgs84':d.cfg['bbox'],'routing_buffer_wgs84':d.cfg['buffer'],'crs_proj':'EPSG:32648','graph_stats_by_mode':q['mode_stats'],'topology_stats_by_mode':d.topology_summary,'population':{k:v for k,v in q.items() if k.startswith('population_')},'available_candidate_count':q['actual_eligible_candidates'],'demo':d.demo,'facilities_geojson':d.facilities_geojson,'hazards_geojson':d.hazards_geojson,'historical_reference':d.historical_reference,'terrain':d.terrain,'water_reference':d.water_reference,'aoi_geojson':d.aoi_geojson,'snap_max_m':d.cfg['snap_max_m'],'data_limits':['OSM非官方路况，人口模型估计，候选场所非官方避难所。','风险和阻断为课堂模拟，未覆盖完整交通转向约束。'],'attribution':'© OpenStreetMap contributors, Copernicus DEM, WorldPop 2025'}),request)
     @app.get('/api/v1/network/terrain/{layer}')
     def terrain(layer:Literal['hillshade','slope']):
         file=ds().terrain_paths.get(layer)
         if file is None:return JSONResponse(status_code=404,content=ok(None,4040,'地形显示图层未生成；请使用已授权数据运行预处理。'))
         return FileResponse(file,media_type='image/png')
+    @app.get('/api/v1/network/water-reference')
+    def water_reference():
+        path=ds().water_reference_path
+        if path is None:return JSONResponse(status_code=404,content=ok(None,4040,'本地遥感历史水体参考尚未导入，可正常运行其它图层。'))
+        return FileResponse(path,media_type='image/png')
     @app.get('/api/v1/network/topology')
     def topology():return ok(ds().topology_summary)
     @app.get('/api/v1/network/roads')

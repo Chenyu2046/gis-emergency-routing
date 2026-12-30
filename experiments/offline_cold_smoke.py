@@ -68,6 +68,12 @@ def smoke(output):
             assert c.get('/api/v1/network/terrain/hillshade').headers['content-type']=='image/png'
             assert c.get('/api/v1/network/terrain/slope').headers['content-type']=='image/png'
             assert m['historical_reference']['displayable_count']==1
+            water_check=[]
+            if m.get('water_reference',{}).get('available'):
+                w=c.get('/api/v1/network/water-reference');assert w.status_code==200 and w.headers['content-type']=='image/png'
+                assert hashlib.sha256(w.content).hexdigest()==m['water_reference']['png_sha256'] and m['water_reference']['risk_rule_use'] is False
+                water_check=['jrc_water_occurrence']
+
             d=m['demo']['drive'];req={'origin':d['origin'],'destination':d['destination'],'algorithm':'both'}
             baseline=c.post('/api/v1/route/plan',json=req).json()['data'];detour=c.post('/api/v1/route/plan',json={**req,'blocked_segment_ids':[d['blocked_segment_id']]}).json()['data']
             assert baseline['metrics']['cost_consistent'] and detour['summary']['network_time_s']>baseline['summary']['network_time_s']
@@ -79,7 +85,7 @@ def smoke(output):
             try:proc.wait(15)
             except subprocess.TimeoutExpired:proc.kill();proc.wait()
     s=log.read_text();assert 'GUARD_NEGATIVE_CONTROL_PASS' in s and 'GUARD_DENIED_NONLOOP 192.0.2.1' in s and s.count('GUARD_DENIED_NONLOOP')==1 and 'Application shutdown complete' in s and proc.returncode in (0,-15),(proc.returncode,s[-1500:])
-    result={'status':'PASS','scope':'Fresh app process with Python socket loopback guard, PROJ network OFF. Actual local HTTP paths and terrain assets, negative guard control; not OS-level network isolation. strace/unshare were unavailable (host operation not permitted).','cold_ready_ms':elapsed,'guard_control_blocked':1,'application_python_nonloop_attempts':0,'route_baseline_time_s':baseline['summary']['network_time_s'],'route_detour_time_s':detour['summary']['network_time_s'],'siting_coverage_pct':siting['coverage_rate_pct'],'database_sha256':hashlib.sha256(Path('data/processed/emergency_data.gpkg').read_bytes()).hexdigest(),'actual_http_checks':['health','index','roads','population','hillshade','slope','historical','baseline','detour','isochrone','siting']}
+    result={'status':'PASS','scope':'Fresh app process with Python socket loopback guard, PROJ network OFF. Actual local HTTP paths and terrain assets, negative guard control; not OS-level network isolation. strace/unshare were unavailable (host operation not permitted).','cold_ready_ms':elapsed,'guard_control_blocked':1,'application_python_nonloop_attempts':0,'route_baseline_time_s':baseline['summary']['network_time_s'],'route_detour_time_s':detour['summary']['network_time_s'],'siting_coverage_pct':siting['coverage_rate_pct'],'database_sha256':hashlib.sha256(Path('data/processed/emergency_data.gpkg').read_bytes()).hexdigest(),'actual_http_checks':['health','index','roads','population','hillshade','slope','historical','baseline','detour','isochrone','siting']+water_check}
     output.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))
 
 if __name__=='__main__':

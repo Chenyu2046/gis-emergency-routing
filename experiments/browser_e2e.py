@@ -1,5 +1,5 @@
 """Private-data end-to-end browser test. Uses real app and real dataset, not mocks."""
-import argparse,json,time,math,os
+import argparse,json,time,math,os,hashlib
 from pathlib import Path
 import httpx
 from playwright.sync_api import sync_playwright,expect
@@ -43,8 +43,20 @@ def main():
             with page.expect_response(lambda r:'/network/terrain/slope?' in r.url) as r:page.get_by_test_id('terrain-select').select_option('slope')
             assert r.value.status==200;expect(page.get_by_test_id('terrain-summary')).to_contain_text('EPSG:3857');expect(page.locator('.map-legend')).to_contain_text('≥30°');page.screenshot(path=str(a.out/'13_slope.png'));checks['terrain_slope_real_png_legend']=True
             # Combine actual slope raster and the independently derived road risk-proxy style.
-            risk=page.get_by_role('button',name='易灾参考');risk.click();expect(risk).to_have_class('selected');page.screenshot(path=str(a.out/'14_slope_risk_overlay.png'));checks['terrain_risk_overlay_visible']=True;risk.click()
+            risk=page.get_by_role('button',name='易灾参考');risk.click();expect(risk).to_have_class('selected');expect(page.get_by_test_id('risk-proxy-legend')).to_be_visible();expect(page.get_by_test_id('risk-proxy-summary')).to_contain_text('不自动封闭道路');page.screenshot(path=str(a.out/'14_slope_risk_overlay.png'));checks['terrain_risk_overlay_visible']=True;risk.click()
             page.get_by_test_id('terrain-select').select_option('none');expect(page.get_by_test_id('terrain-summary')).to_have_count(0);checks['terrain_toggle_restored']=True
+        if meta.get('water_reference',{}).get('available'):
+            toggle=page.get_by_test_id('water-occurrence-toggle');expect(toggle).to_be_visible()
+            with page.expect_response(lambda r:'/network/water-reference?' in r.url) as rr:toggle.click()
+            resp=rr.value;assert resp.status==200 and hashlib.sha256(resp.body()).hexdigest()==meta['water_reference']['png_sha256']
+            expect(page.get_by_test_id('water-occurrence-summary')).to_contain_text('非洪水概率');expect(page.get_by_test_id('water-occurrence-summary')).to_contain_text('不参与路权与阻断')
+            expect(page.get_by_test_id('water-occurrence-legend')).to_be_visible();expect(page.locator('.map-legend')).to_contain_text('≥50%')
+            expect(page.locator('.leaflet-control-attribution')).to_contain_text('Source: EC JRC/Google')
+            assert meta['water_reference']['risk_rule_use'] is False;checks['water_occurrence_actual_png_legend_attribution']=True
+            risk=page.get_by_role('button',name='易灾参考');risk.click();expect(risk).to_have_class('selected');expect(page.get_by_test_id('risk-proxy-legend')).to_be_visible()
+            page.screenshot(path=str(a.out/'16_water_occurrence.png'));checks['water_occurrence_and_risk_reference_combined']=True
+            risk.click();toggle.click();expect(page.get_by_test_id('water-occurrence-summary')).to_have_count(0)
+            expect(page.locator('.leaflet-control-attribution')).not_to_contain_text('Source: EC JRC/Google');checks['water_occurrence_toggle_restored']=True
         if meta.get('historical_reference',{}).get('available'):
             page.get_by_test_id('historical-toggle').click();expect(page.get_by_test_id('historical-summary')).to_contain_text('显示 1 个');expect(page.get_by_test_id('historical-summary')).to_contain_text('较粗 2 条');checks['historical_reference_accuracy_visible']=True
             page.screenshot(path=str(a.out/'11_historical_reference.png'));page.get_by_test_id('historical-toggle').click();expect(page.get_by_test_id('historical-summary')).to_have_count(0)
@@ -199,6 +211,11 @@ def main():
         page.set_viewport_size({'width':412,'height':915});page.wait_for_timeout(300)
         assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth+1')
         expect(page.get_by_test_id('demo')).to_be_visible();page.get_by_test_id('map').scroll_into_view_if_needed();page.get_by_role('button',name='◎ 全域').click();page.screenshot(path=str(a.out/'10_narrow_412.png'));checks['narrow_412_no_horizontal_scroll']=True
+        if meta.get('water_reference',{}).get('available'):
+            page.get_by_test_id('water-occurrence-toggle').click();expect(page.get_by_test_id('water-occurrence-legend')).to_be_visible()
+            assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth+1')
+            assert page.evaluate("()=>{const a=document.querySelector('.floating-tools').getBoundingClientRect(),b=document.querySelector('[data-testid=map]').getBoundingClientRect();return a.left>=b.left-1&&a.right<=b.right+1}")
+            page.get_by_test_id('water-occurrence-toggle').click();checks['water_occurrence_narrow_no_horizontal_overflow']=True
         assert not external,external
         assert not errors,errors
         checks['external_network_requests']=0;checks['browser_page_errors']=0

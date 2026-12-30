@@ -62,7 +62,7 @@ OSM © OpenStreetMap contributors，ODbL: https://www.openstreetmap.org/copyrigh
 - [完整交付范围、大小及发布限制](docs/DELIVERY.md)
 
 ### 原始课程方案五专项复核
-见 [原始需求逐项复核与残余限制](docs/course_acceptance.md)。最新 43/43 Python 自动化测试、7/7 前端单元测试、43 条真实浏览器主链及 3 条专项回归记录已通过；NetworkX 有向/无向拓扑审计及实际悬挂边、相交歧义诊断见 [拓扑审计](experiments/published/course_topology_audit.json)。
+见 [原始需求逐项复核与残余限制](docs/course_acceptance.md)。最新 45/45 Python 自动化测试、7/7 前端单元测试、47 条真实浏览器主链及 3 条专项回归记录已通过；NetworkX 有向/无向拓扑审计及实际悬挂边、相交歧义诊断见 [拓扑审计](experiments/published/course_topology_audit.json)。
 
 补充 [官方数据与相交复核](docs/official_data_review.md)、[PPT设计参考](docs/presentation_design.md)、[敏感性与独立穷举结果](experiments/published/sensitivity.json)。私有完整包可在安装前运行 `python scripts/doctor.py --manifest --no-runtime` 校验全部交付文件。
 
@@ -90,3 +90,6 @@ OSM © OpenStreetMap contributors，ODbL: https://www.openstreetmap.org/copyrigh
 - [源栅格/POI/接驳复核](experiments/published/independent_source_audit.json)：11,096有效人口格、47实际POI逐项，207,981,340次直接点到模式节点距离检查，吸附ID/距离/接驳精确一致。
 - [独立覆盖真值](experiments/published/independent_coverage_oracle.json)：SQLite原字段+SciPy反向CSR，四模拟场景、五阈值共8,211,040候选需求判定及504,154覆盖时间精确一致；独立贪婪不同k与原选址结果一致，不意味着真实容量或全局最优。
 - [真实状态负控与回归](experiments/published/browser_state_regression_p10.json)：先在P9复现3类旧结果，P10修复后同一真实操作正控3/3。参数/场景切换时清除全部失效结果、返回同一OD自动重算、忽略旧中心迟到响应，导出必须匹配当前请求。
+
+### P11 真实历史水体辅助参照
+可选“遥感水体”本地真实图层使用实际JRC GSW v1.5 2024 occurrence官方瓦片，经裁剪与30m UTM分析；源数据和许可详见 [来源](data/water_reference_source.json)，[独立邻近核验](experiments/published/water_reference_audit.json)。21,423道路与真实水像元面/OSM主要水系独立比较，120m共同1,705、仅JRC803、仅OSM2,710。历史水体出现频率不是洪水概率/实际险情，独立参考未更改生产图或路权；原始GeoTIFF与逐段参考仅授权私有包。

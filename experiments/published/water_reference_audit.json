@@ -1,0 +1,93 @@
+{
+  "status": "PASS",
+  "database_sha256_before_after": "117b132866f88d29255f7593661a05b225edae0bec975d92d55641848b6585a7",
+  "source_tile_sha256": "e95ed15fb336586f1bb5b966e95ebdf7873c8aca9a85650cff01b79f69bbfb6e",
+  "source_attribution": "Source: EC JRC/Google",
+  "source_version": "v1.5 2024",
+  "observation_period": "1984–2024",
+  "native_clip_statistics": {
+    "shape": [
+      440,
+      600
+    ],
+    "valid_pixels": 264000,
+    "nodata_or_outside_pixels": 0,
+    "zero_occurrence_pixels": 258252,
+    "positive_occurrence_pixels": 5748,
+    "one_to_nine_percent_pixels": 468,
+    "ten_to_49_percent_pixels": 1855,
+    "at_least_50_percent_pixels": 3425,
+    "valid_value_range": [
+      0,
+      98
+    ]
+  },
+  "utm_grid_statistics": {
+    "shape": [
+      413,
+      483
+    ],
+    "valid_pixels": 194070,
+    "nodata_or_outside_pixels": 5409,
+    "zero_occurrence_pixels": 189826,
+    "positive_occurrence_pixels": 4244,
+    "one_to_nine_percent_pixels": 359,
+    "ten_to_49_percent_pixels": 1340,
+    "at_least_50_percent_pixels": 2545,
+    "valid_value_range": [
+      0,
+      98
+    ]
+  },
+  "water_geometry_from_pixel_areas": {
+    "connected_polygons_positive_occurrence": 150,
+    "connected_polygons_50pct_or_more": 56,
+    "invalid_polygons_repaired": 0,
+    "positive_occurrence_total_grid_area_m2": 3819600.0,
+    "50pct_or_more_total_grid_area_m2": 2290500.0
+  },
+  "physical_road_segments_analyzed": 21423,
+  "osm_major_water_entities": 75,
+  "distance_summary": {
+    "osm_reference": {
+      "intersection_count": 229,
+      "within_50m": 2902,
+      "within_120m": 4415,
+      "median_m": 647.9254232533,
+      "p95_m": 2469.754825864816
+    },
+    "jrc_positive_occurrence_pixel_areas": {
+      "intersection_count": 251,
+      "within_50m": 1168,
+      "within_120m": 2508,
+      "median_m": 671.1056647910766,
+      "p95_m": 2287.28047488207
+    },
+    "jrc_50pct_or_more_pixel_areas": {
+      "intersection_count": 75,
+      "within_50m": 483,
+      "within_120m": 1324,
+      "median_m": 1263.3746179982966,
+      "p95_m": 4173.493055850558
+    }
+  },
+  "threshold_cross_comparison": {
+    "50m": {
+      "both": 772,
+      "osm_only": 2130,
+      "jrc_only": 396,
+      "neither": 18125
+    },
+    "120m": {
+      "both": 1705,
+      "osm_only": 2710,
+      "jrc_only": 803,
+      "neither": 16205
+    }
+  },
+  "jrc_positive_within_120m_and_original_risk_proxy_0_count": 631,
+  "claim_boundary": "Historical satellite-observed surface water frequency and geometric proximity only. Positive pixels can be normal rivers, lakes or reservoirs; road intersection may be a bridge. Differences may reflect era, sensing resolution, missing or linear OSM features. No hazard probability, actual road flooding, passability, hydraulic model or real closure claim. No changes to baseline graph or weights; manual field review only.",
+  "private_reference_gpkg_sha256": "2fbcac3cd654f03285fe4abcbc196137883062b7305ef9dff039e1fc3c8e16f6",
+  "private_gpkg_quick_check": true,
+  "elapsed_s": 3.2528018039993185
+}
