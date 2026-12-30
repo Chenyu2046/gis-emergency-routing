@@ -22,13 +22,13 @@ const topology=await read('experiments/published/course_topology_audit.json');
 const benchmarks=await fallback('experiments/outputs/benchmark_summary.json','experiments/published/benchmark_summary.json');
 const sens=await read('experiments/published/sensitivity.json');
 const scenarios=await read('experiments/published/scenario_results.json');
-const browser=await fallback('experiments/outputs/e2e-p11-final-v2/browser_checks.json','experiments/published/final_browser_checks.json');
-const tests=Number(process.env.PPT_TEST_COUNT||45),source='来源：项目真实实验与源数据清单（课堂模拟）';
-const mapdir='docs/private/presentation/maps',e2e='experiments/outputs/e2e-p11-final-v2';
+const browser=await fallback('experiments/outputs/e2e-p13-final-v2/browser_checks.json','experiments/published/final_browser_checks.json');
+const tests=Number(process.env.PPT_TEST_COUNT||49),source='来源：项目真实实验与源数据清单（课堂模拟）';
+const mapdir='docs/private/presentation/maps',e2e='experiments/outputs/e2e-p13-final-v2';
 const m=(f)=>mapdir+'/'+f;const shot=(f)=>e2e+'/'+f;
 const isoAB=await read('experiments/published/isochrone_geometry_ab.json');
 const httpAB=await read('experiments/published/http_geometry_p9.json');
-const stateProof=await read('experiments/published/browser_state_regression_p11.json');
+const stateProof=await read('experiments/published/browser_state_regression_p13.json');
 const oracle=await read('experiments/published/independent_coverage_oracle.json');
 const waterEvidence=await read('experiments/published/water_reference_audit.json');
 const roadOracle=await read('experiments/published/independent_road_source_audit.json');
@@ -67,7 +67,7 @@ notes(s,['以都江堰真实多源地理数据为输入，通过自主算法和�
 let s=page('真实路网、两个决策场景、四类算法','软件核心与课程功能已复验；实际应急行动仍需专业核验','01  项目概览');
 number(s,65,202,365,fmt(2400),'真实 OD 成对搜索','另有 800 对在独立重建图上复验');number(s,455,202,360,'90.03 s','一次模拟封路时间增量','基线 561.63 s，封路 651.66 s',C.red);number(s,847,202,355,'+2.56 pp','接入受阻后重选址恢复','同一人口分母，k=3、10 分钟');
 line(s,67,419,1213,419,C.faint,1);small(s,65,452,530,125,'救援：最快到达','车行有向路网；模拟道路关闭、速度折减与路线重规划');small(s,655,452,540,125,'疏散：尽量覆盖人口','步行入站可达；按候选设施边际人口增益选择 k 个');
-notes(s,['这三项数字来自实际执行的模型实验；参数不是实际灾损或实测速度。先介绍两个决策任务，再解释算法为何不同。'],['experiments/published/benchmark_summary.json','experiments/published/scenario_results.csv','experiments/published/course_regression_summary.json','experiments/published/runtime_p7.json','experiments/published/http_geometry_p9.json']);}
+notes(s,['这三项数字来自实际执行的模型实验；参数不是实际灾损或实测速度。先介绍两个决策任务，再解释算法为何不同。'],['experiments/published/benchmark_summary.json','experiments/published/scenario_results.csv','experiments/published/course_regression_summary.json','experiments/published/runtime_p7.json','experiments/published/http_geometry_p9.json','experiments/published/search_kernel_ab.json']);}
 // 03 agenda/scope.
 {
 let s=page('课程任务的四个可交付模块','不是单纯用地图画线路：所有核心决策均来自网络分析','01  项目概览');
@@ -167,22 +167,22 @@ notes(s,['变量是所选物理段及其合法有向边的速度折减，取 1�
 {
 let s=page('37 个真实场所候选，贪婪选出 3 个','在 10 分钟步行入站阈值下覆盖模型人口 7.27%','05  结果与实验');
 if(priv)await image(s,shot('08_siting_overview.png'),63,181,781,447,'真实 WebGIS 候选设施、服务区和人口覆盖');else schema(s,63,185,780,435,'覆盖集合原理示意（非真实地图或点位）');
-number(s,869,194,339,'33,800','估计覆盖人口','不重复计数');number(s,869,384,339,'4,031','无法吸附的人口估计','仍在固定 464,947.53 人口分母内',C.orange);addText(s,869,580,339,62,'接驳参考速度 3.5 / 4.5 / 5.5 km/h\n覆盖估计 6.85% / 7.27% / 7.84%',{size:13,color:C.muted});
-notes(s,['人口覆盖是网络可达，不是将缓冲面上的格网直接相交。选址结果图显示被覆盖与未覆盖格网、候选和服务范围。44个场所参考中37个初筛候选，3个医院POI另列；未取得容量与官方避难所名单，实际安全性需核实；6组独立接驳参数敏感性保持分母，其中提高接驳速度只影响两端直线接驳，不改变道路参考速度。'],['experiments/published/sensitivity.json','experiments/published/coverage_curve.json','experiments/published/final_browser_checks.json']);}
+number(s,869,194,339,'33,800','估计覆盖人口','不重复计数');number(s,869,384,339,'4,031','无法吸附的人口估计','仍在固定 464,947.53 人口分母内',C.orange);addText(s,869,580,339,62,'33 真实映射面 / 4 仅点（面积未知）\n29 严格筛选候选仍覆盖 7.27%',{size:13,color:C.muted});
+notes(s,['人口覆盖是网络可达，不是将缓冲面上的格网直接相交。选址结果图显示被覆盖与未覆盖格网、候选和服务范围。44个场所参考中37个初筛候选，3个医院POI另列；未取得容量与官方避难所名单，实际安全性需核实；6组独立接驳参数敏感性保持分母，其中提高接驳速度只影响两端直线接驳，不改变道路参考速度。P14同一全量OSM源核验33真实面4仅点，真实面积中位22685m²不等于可用面积。36组筛选独立SciPy一致，37→29候选k3/10分钟7.2697%保持，k6/15分钟24.4969%→23.2074%，筛选有代价。'],['experiments/published/sensitivity.json','experiments/published/coverage_curve.json','experiments/published/final_browser_checks.json','experiments/published/candidate_site_review.json']);}
 // 18 A* performance chart and table.
 {
 let s=page('A* 平均扩展节点减少 32% 至 72%，成本一致','原始实验 2,400 对，另 800 对独立重建回归；保留不利 P95','05  结果与实验');
 let r=benchmarks.filter(q=>q.scenario==='A_baseline');let labels=['车行 / 时间','车行 / 距离','步行 / 时间','步行 / 距离'];chart(s,'bar',63,182,695,376,labels,[{name:'Dijkstra',values:r.map(z=>Math.round(z.dijkstra_mean_expanded)),fill:C.gray},{name:'A*',values:r.map(z=>Math.round(z.astar_mean_expanded)),fill:C.teal}],{dataLabels:{showValue:false},yAxis:{min:0,textStyle:{fontSize:'11pt',typeface:font},majorGridlines:{style:'solid',fill:C.faint,width:.7}}});
 let vals=[['基线组','D P95','A* P95'],...r.map((e,i)=>[labels[i],fmt(e.dijkstra_ms_p95,1),fmt(e.astar_ms_p95,1)])];table(s,783,181,433,300,vals,[186,123,124]);addText(s,788,495,415,60,'车行时间 P95：70.3 → 81.9 ms，A* 尾延迟反而更高。',{size:14,bold:true,color:C.red});
-noteBar(s,63,588,1154,'六级等时圈 HTTP实体：'+fmt(httpAB.baseline.cases.six_level.identity.wire_body_bytes/1e6,2)+' → '+fmt(httpAB.optimized.cases.six_level.gzip.wire_body_bytes/1e6,2)+'MB gzip；解码反增至 '+fmt(httpAB.optimized.cases.six_level.identity.decoded_json_bytes/1e6,2)+'MB');
-notes(s,['随机种子固定，按距离分层，四组A基线500对各、B封路100对各；运行次序交替，每组暖机。所有2,400对、4,800次搜索一致。另在独立重建图执行800对、一致。车行时间P95恶化必须解释；P50变化见完整实验。独立3对AB/BA/AB同库测试静态层暖缓存大幅改善，完整等时圈语义哈希一致，而路径中位略慢。P8极限几何41.88s/21.15MB已暴露瓶颈；P9对六级HTTP每臂实测P8 34.21s/21.15MB，P9 gzip11.51s/7.89MB（-62.70%），但解码25.78MB（+21.89%）。两算法基线结果不受展示优化影响。720次4客户端同业务混合P8 167.11→P9 176.99秒，围堵P95回退；极限六级41.88→13.29s、峰值930.53→675.59MiB。不是生产性能保证。'],['experiments/published/benchmark_summary.json','experiments/published/course_regression_summary.json','experiments/published/runtime_p7.json','experiments/published/http_geometry_p9.json']);}
+noteBar(s,63,588,1154,'P13 五对独立内核 A/B：路线 P95 配对中位 -5.93%，阈值总时长 -24.12%；7 / 24 分组 P95 反向');
+notes(s,['随机种子固定，按距离分层，四组A基线500对各、B封路100对各；运行次序交替，每组暖机。所有2,400对、4,800次搜索一致。另在独立重建图执行800对、一致。车行时间P95恶化必须解释；P50变化见完整实验。独立3对AB/BA/AB同库测试静态层暖缓存大幅改善，完整等时圈语义哈希一致，而路径中位略慢。P8极限几何41.88s/21.15MB已暴露瓶颈；P9对六级HTTP每臂实测P8 34.21s/21.15MB，P9 gzip11.51s/7.89MB（-62.70%），但解码25.78MB（+21.89%）。两算法基线结果不受展示优化影响。720次4客户端同业务混合P8 167.11→P9 176.99秒，围堵P95回退；极限六级41.88→13.29s、峰值930.53→675.59MiB。P13五对独立AB/BA实际17680路径/960阈值语义SHA逐对精确一致，路线P95配对中位-5.93%，阈值总时长-24.12%，24组中7组P95反向，原P10/P12独立结果复算不变。不是生产性能保证。'],['experiments/published/benchmark_summary.json','experiments/published/course_regression_summary.json','experiments/published/runtime_p7.json','experiments/published/http_geometry_p9.json','experiments/published/search_kernel_ab.json']);}
 // 19 scenario recovery and exact validation, native chart.
 {
 let s=page('受阻后重选址恢复 2.56 个百分点的覆盖','场景 C 是针对设施接入的教学压力测试，不是真实灾情','05  结果与实验');
 chart(s,'bar',63,185,655,366,['A 正常','B 普通封路','C 接入受阻'],[{name:'固定设施',values:scenarios.map(r=>+r.fixed_coverage_pct.toFixed(4)),fill:C.gray},{name:'重选址',values:scenarios.map(r=>+r.reselected_coverage_pct.toFixed(4)),fill:C.teal}],{dataLabels:{showValue:true,position:'outEnd',textStyle:{fontSize:'11pt',typeface:font},numberFormatCode:'0.00"%"'},yAxis:{min:0,textStyle:{fontSize:'11pt',typeface:font},majorGridlines:{style:'solid',fill:C.faint,width:.7},numberFormatCode:'0"%"'}});
 number(s,753,200,455,fmt(sens.exhaustive_checks.reduce((a,b)=>a+b.combinations,0)),'独立穷举组合','37候选，k=1–3，5/10/15分钟');small(s,755,390,440,116,'九组：贪婪与精确最优相同','样本验证，不证明一般全局最优。');addText(s,755,523,444,45,fmt(oracle.actual_boolean_decisions)+' 次独立覆盖判定全部一致',{size:14,bold:true,color:C.deep});
 noteBar(s,63,590,1154,'普通封路 B 覆盖未下降也如实记录；接入受阻 C：7.27% → 4.46% → 7.01%');
-notes(s,['C在B基础上关闭一个已选候选的相邻接入段。固定站址覆盖20717人，重选后32600人，比固定受阻提升2.5558pp。另做5/10/15/20分钟×k1–6共24格敏感性；穷举25,419组合仅含5/10/15分钟k1–3，9组贪婪值等于精确最优。合成反例单测证明贪婪一般非全局最优。独立SQLite/SciPy反图Oracle共8,211,040次候选需求覆盖判定，全同；504,154覆盖时长误差0。阶数k1/3/6/37独立逐轮一致。'],['experiments/published/scenario_results.csv','experiments/published/sensitivity.json','backend/tests/test_differential.py','experiments/published/independent_shortest_path_oracle.json']);}
+notes(s,['C在B基础上关闭一个已选候选的相邻接入段。固定站址覆盖20717人，重选后32600人，比固定受阻提升2.5558pp。另做5/10/15/20分钟×k1–6共24格敏感性；穷举25,419组合仅含5/10/15分钟k1–3，9组贪婪值等于精确最优。合成反例单测证明贪婪一般非全局最优。独立SQLite/SciPy反图Oracle共8,211,040次候选需求覆盖判定，全同；504,154覆盖时长误差0。阶数k1/3/6/37独立逐轮一致。'],['experiments/published/scenario_results.csv','experiments/published/sensitivity.json','backend/tests/test_differential.py','experiments/published/independent_coverage_oracle.json','experiments/published/candidate_site_review.json']);}
 // 20 conclusion and demo.
 {
 let s=deck.slides.add();s.background.fill=C.navy;

@@ -43,3 +43,5 @@ NASA COOLR Reports Points 可选补充历史参考：公开API实际查得3个�
 ## JRC 独立历史水体参考（P11，附加而不替换原五类输入）
 实际获取EC JRC/Google Global Surface Water v1.5 2024 occurrence 瓦片，公开官方入口见 water_reference_source.json、docs/official_data_review.md。原生EPSG:4326 0.00025°（Landsat约30m），路由缓冲裁剪真实600×440，NEAREST投影EPSG:32648 30m并另生成EPSG:3857显示PNG。Source: EC JRC/Google。
 实际裁剪与衍生GeoTIFF、PNG、逐段参考GPKG仅授权私有目录，原生产GPKG与路权保持SHA不变。历史检测水体不是洪水概率、积水深度、实时灾情或实际阻断，邻近差异留待现场核查。可独立运行 `python -m pipeline.collect_water_reference --download`（显式联网、目标新目录），再 `python -m experiments.water_reference_audit`（输出新私有参考GPKG，不覆盖旧文件）。
+
+P14独立候选源轮廓审计：在已验证的完整四川2026-12-01 PBF上运行 python -m experiments.candidate_site_review --pbf /path/to/sichuan-261201.osm.pbf，哈希须与原data/raw/source_manifest.json完全相符。私有目录data/private_input/candidate_review/输出真实映射轮廓UTM48N、坡度代理和场所筛选36组复算，不增添虚构容量，也不改变GPKG/默认选址。

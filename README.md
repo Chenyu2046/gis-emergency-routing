@@ -62,7 +62,7 @@ OSM © OpenStreetMap contributors，ODbL: https://www.openstreetmap.org/copyrigh
 - [完整交付范围、大小及发布限制](docs/DELIVERY.md)
 
 ### 原始课程方案五专项复核
-见 [原始需求逐项复核与残余限制](docs/course_acceptance.md)。最新 45/45 Python 自动化测试、7/7 前端单元测试、47 条真实浏览器主链及 3 条专项回归记录已通过；NetworkX 有向/无向拓扑审计及实际悬挂边、相交歧义诊断见 [拓扑审计](experiments/published/course_topology_audit.json)。
+见 [原始需求逐项复核与残余限制](docs/course_acceptance.md)。最新 49/49 Python 自动化测试、7/7 前端单元测试、47 条真实浏览器主链及 3 条专项回归记录已通过；NetworkX 有向/无向拓扑审计及实际悬挂边、相交歧义诊断见 [拓扑审计](experiments/published/course_topology_audit.json)。
 
 补充 [官方数据与相交复核](docs/official_data_review.md)、[PPT设计参考](docs/presentation_design.md)、[敏感性与独立穷举结果](experiments/published/sensitivity.json)。私有完整包可在安装前运行 `python scripts/doctor.py --manifest --no-runtime` 校验全部交付文件。
 
@@ -97,3 +97,7 @@ OSM © OpenStreetMap contributors，ODbL: https://www.openstreetmap.org/copyrigh
 ### P12 独立来源拓扑与最短路真值
 
 真实原始OSM XML/源GeoJSON及独立GEOS裁剪完整复核69,641合法有向边及预期排除；SciPy独立图核验全部2,400历史OD/4,800个算法成本、884组/1,768次重新搜索、174,934实际路径边及30,780,638弧—目标启发一致性检查。见 [源路网独立核验](experiments/published/independent_road_source_audit.json) 与 [最短路独立真值](experiments/published/independent_shortest_path_oracle.json)。静态模型不代表实地合法与安全。
+
+### P13–P14 内核配对实测与真实场所轮廓复核
+
+五对交替真实A/B保持全部路径和阈值结果精确一致，路线P95配对中位-5.93%、阈值总时长-24.12%，部分分组回退如实保留。重新校验源PBF中44候选/参考，37原候选中33个真实映射面/4仅点；独立36组替代筛选实验全部一致，非正式避难安全判断或容量。参见 [搜索内核A/B](experiments/published/search_kernel_ab.json) 和 [场所轮廓核验](experiments/published/candidate_site_review.json)。

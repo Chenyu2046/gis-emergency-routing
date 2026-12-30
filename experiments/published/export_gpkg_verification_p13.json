@@ -1,0 +1,65 @@
+{
+  "status": "PASS",
+  "database_sha256": "117b132866f88d29255f7593661a05b225edae0bec975d92d55641848b6585a7",
+  "actual_downloaded_geojson_converted": 4,
+  "actual_analysis_json_checked": 2,
+  "all_gpkg_SQLite_and_EPSG32648_layers_verified": true,
+  "actual_layer_counts_and_results": {
+    "baseline-route.geojson": {
+      "layers": {
+        "planned_route": 1
+      },
+      "features": 1,
+      "analysis_crs": "EPSG:32648",
+      "source_sha256": "20d1def417d9abc2d35678e16a844b89a925cd40aa44376b6fc3ec390b350f5e",
+      "target_sha256": "6040a7261f880c34d3b1d9bb30f3de56c01be558a1d5e4cc15c29cc222f8089d",
+      "source_filename": "baseline-route.geojson",
+      "output_filename": "baseline-route.gpkg",
+      "projected_route_length_m": 6582.72257901547
+    },
+    "inbound-isochrone.geojson": {
+      "layers": {
+        "isochrones": 3
+      },
+      "features": 3,
+      "analysis_crs": "EPSG:32648",
+      "source_sha256": "4baea58e6440b423b3675c346c69e70dacd054f769559de7700437f4143b853a",
+      "target_sha256": "6f325fef04d6bae8856af092f89e1fc4498f5dabd2c54c179c2e728256b46335",
+      "source_filename": "inbound-isochrone.geojson",
+      "output_filename": "inbound-isochrone.gpkg",
+      "metric_area_max_abs_diff_km2": 3.6859404417555197e-13
+    },
+    "siting-coverage.geojson": {
+      "layers": {
+        "selected_demand_coverage": 11096,
+        "selected_facilities": 3,
+        "selected_service_areas": 3
+      },
+      "features": 11102,
+      "analysis_crs": "EPSG:32648",
+      "source_sha256": "55e59cbd34766da9ac104ba3223d3009f59ccdfc2d9b6aaf5f38a599173b6ba1",
+      "target_sha256": "3dee8089251a5d34a851ab1ebefda53ad71ffaa7d5659fde07254b5f929ad7bb",
+      "source_filename": "siting-coverage.geojson",
+      "output_filename": "siting-coverage.gpkg",
+      "total_population": 464947.5310048092,
+      "covered_population": 33800.18359374936,
+      "coverage_rate_pct": 7.269676972088221
+    },
+    "high-k-coverage.geojson": {
+      "layers": {
+        "selected_demand_coverage": 11096,
+        "selected_facilities": 37
+      },
+      "features": 11133,
+      "analysis_crs": "EPSG:32648",
+      "source_sha256": "52ad9ba82c034342109b72d97e23dbdef03be5acddcd697c14b4bb30bfeafc42",
+      "target_sha256": "6193a879aa33d62f1eef9c92bafead25c26fbaf5ed3baa4913f8e55fdb2797d1",
+      "source_filename": "high-k-coverage.geojson",
+      "output_filename": "high-k-coverage.gpkg",
+      "total_population": 464947.5310048092,
+      "covered_population": 295142.60951984127,
+      "coverage_rate_pct": 63.478691645485576
+    }
+  },
+  "privacy_scope": "Only aggregate verification here; exact data in private local exported GeoJSON/GeoPackage, not public repository."
+}

@@ -1,0 +1,3516 @@
+{
+  "status": "PASS_SELECTED_AND_FULL_PRODUCTION_REGRESSION",
+  "production_source_baseline_sha256": "606d0af58829f9722cd7d290d6507305912e19af671014ec506cfa09b1482470",
+  "production_source_candidate_sha256": "48d108ecf0ae575932540dc42d547c3da8219df467dfbb0e002e938a9d52ad4c",
+  "private_database_sha256": "117b132866f88d29255f7593661a05b225edae0bec975d92d55641848b6585a7",
+  "method": "Five sequential alternating independent-process pairs, deterministic actual 884 mode/impedance/scenario OD groups per arm (1768 Dijkstra/A* path searches), 96 forward/reverse threshold searches per arm; warmup identical and deterministic shuffled order within pair. Pair 1 exploratory during package recheck excluded from timing synthesis. Exact route digest includes reachability, cost, distance, time, expanded, node/edge ID order and all geometry coordinates. Exact threshold digest includes all settlement/predecessor order and distances. Actual wall-clock route timing includes path reconstruction; threshold timing internal search only.",
+  "paired_trials": 5,
+  "route_searches_formal_total": 17680,
+  "threshold_searches_formal_total": 960,
+  "all_semantics_exact": true,
+  "summary_ms": {
+    "route_timings": {
+      "total_ms": {
+        "median_baseline": 28687.475275979523,
+        "median_candidate": 25216.947041013555,
+        "median_within_pair_pct_change": -6.021530587286284,
+        "candidate_improved_pairs": 4,
+        "pairs": 5
+      },
+      "mean_ms": {
+        "median_baseline": 16.22594755428706,
+        "median_candidate": 14.262979095595902,
+        "median_within_pair_pct_change": -6.021530587286284,
+        "candidate_improved_pairs": 4,
+        "pairs": 5
+      },
+      "p50_ms": {
+        "median_baseline": 6.623980500080506,
+        "median_candidate": 5.9017745006713085,
+        "median_within_pair_pct_change": -13.587664079841588,
+        "candidate_improved_pairs": 5,
+        "pairs": 5
+      },
+      "p95_ms": {
+        "median_baseline": 61.64000600065256,
+        "median_candidate": 53.36081450095655,
+        "median_within_pair_pct_change": -5.929948187838086,
+        "candidate_improved_pairs": 5,
+        "pairs": 5
+      },
+      "max_ms": {
+        "median_baseline": 204.19120000042312,
+        "median_candidate": 171.8791199982661,
+        "median_within_pair_pct_change": 0.8874322095310916,
+        "candidate_improved_pairs": 2,
+        "pairs": 5
+      }
+    },
+    "threshold_timings": {
+      "total_ms": {
+        "median_baseline": 1038.8772529895505,
+        "median_candidate": 788.2858460034186,
+        "median_within_pair_pct_change": -24.121368165970658,
+        "candidate_improved_pairs": 5,
+        "pairs": 5
+      },
+      "mean_ms": {
+        "median_baseline": 10.821638051974483,
+        "median_candidate": 8.211310895868943,
+        "median_within_pair_pct_change": -24.121368165970658,
+        "candidate_improved_pairs": 5,
+        "pairs": 5
+      },
+      "p50_ms": {
+        "median_baseline": 0.44158849959785584,
+        "median_candidate": 0.24787099937384482,
+        "median_within_pair_pct_change": -43.8683299951029,
+        "candidate_improved_pairs": 5,
+        "pairs": 5
+      },
+      "p95_ms": {
+        "median_baseline": 46.742317500502395,
+        "median_candidate": 35.43440599923997,
+        "median_within_pair_pct_change": -23.367346911675035,
+        "candidate_improved_pairs": 4,
+        "pairs": 5
+      },
+      "max_ms": {
+        "median_baseline": 59.05038999844692,
+        "median_candidate": 52.025562999915564,
+        "median_within_pair_pct_change": 0.9794179596654073,
+        "candidate_improved_pairs": 2,
+        "pairs": 5
+      }
+    }
+  },
+  "all_group_paired_medians": {
+    "drive/distance/A_baseline/astar": {
+      "total_ms": {
+        "median_baseline": 676.9044489992666,
+        "median_candidate": 651.3572669919085,
+        "median_within_pair_pct_change": -7.39551257148825,
+        "candidate_improved_pairs": 4,
+        "pairs": 5
+      },
+      "p50_ms": {
+        "median_baseline": 2.646474000357557,
+        "median_candidate": 2.400995999778388,
+        "median_within_pair_pct_change": -17.259830991502767,
+        "candidate_improved_pairs": 4,
+        "pairs": 5
+      },
+      "p95_ms": {
+        "median_baseline": 26.616632799959913,
+        "median_candidate": 22.266228350963498,
+        "median_within_pair_pct_change": 9.211657266283812,
+        "candidate_improved_pairs": 2,
+        "pairs": 5
+      },
+      "max_ms": {
+        "median_baseline": 88.77559200118412,
+        "median_candidate": 61.66738200045074,
+        "median_within_pair_pct_change": -30.535656693082714,
+        "candidate_improved_pairs": 4,
+        "pairs": 5
+      }
+    },
+    "drive/distance/A_baseline/dijkstra": {
+      "total_ms": {
+        "median_baseline": 1877.085181986331,
+        "median_candidate": 1594.0076510014478,
+        "median_within_pair_pct_change": -12.320488769668037,
+        "candidate_improved_pairs": 4,
+        "pairs": 5
+      },
+      "p50_ms": {
+        "median_baseline": 11.907020500075305,
+        "median_candidate": 10.352934000366076,
+        "median_within_pair_pct_change": -22.431311965056068,
+        "candidate_improved_pairs": 4,
+        "pairs": 5
+      },
+      "p95_ms": {
+        "median_baseline": 52.4651280499711,
+        "median_candidate": 52.11746204940937,
+        "median_within_pair_pct_change": -11.0646123570876,
+        "candidate_improved_pairs": 3,
+        "pairs": 5
+      },
+      "max_ms": {
+        "median_baseline": 90.97924799971224,
+        "median_candidate": 93.0334929998935,
+        "median_within_pair_pct_change": 52.14411547728381,
+        "candidate_improved_pairs": 2,
+        "pairs": 5
+      }
+    },
+    "drive/distance/B_closure/astar": {
+      "total_ms": {
+        "median_baseline": 734.2839880111569,
+        "median_candidate": 562.6445630041417,
+        "median_within_pair_pct_change": -19.199231731450983,
+        "candidate_improved_pairs": 4,
+        "pairs": 5
+      },
+      "p50_ms": {
+        "median_baseline": 2.6513205011724494,
+        "median_candidate": 2.4231705010606674,
+        "median_within_pair_pct_change": -9.918400114885994,
+        "candidate_improved_pairs": 5,
+        "pairs": 5
+      },
+      "p95_ms": {
+        "median_baseline": 26.85904574973392,
+        "median_candidate": 18.461750850292436,
+        "median_within_pair_pct_change": -31.26430841097425,
+        "candidate_improved_pairs": 4,
+        "pairs": 5
+      },
+      "max_ms": {
+        "median_baseline": 75.75480300147319,
+        "median_candidate": 67.8713550005341,
+        "median_within_pair_pct_change": -0.4434404516005408,
+        "candidate_improved_pairs": 3,
+        "pairs": 5
+      }
+    },
+    "drive/distance/B_closure/dijkstra": {
+      "total_ms": {
+        "median_baseline": 1873.2323399890447,
+        "median_candidate": 1587.6242310096131,
+        "median_within_pair_pct_change": -7.99724601536721,
+        "candidate_improved_pairs": 5,
+        "pairs": 5
+      },
+      "p50_ms": {
+        "median_baseline": 11.949129499953415,
+        "median_candidate": 9.632181499910075,
+        "median_within_pair_pct_change": -21.602810475187052,
+        "candidate_improved_pairs": 4,
+        "pairs": 5
+      },
+      "p95_ms": {
+        "median_baseline": 60.91679915034546,
+        "median_candidate": 39.65876785050565,
+        "median_within_pair_pct_change": -17.79692775070606,
+        "candidate_improved_pairs": 4,
+        "pairs": 5
+      },
+      "max_ms": {
+        "median_baseline": 82.48277100028645,
+        "median_candidate": 122.92673400042986,
+        "median_within_pair_pct_change": 30.99189728255418,
+        "candidate_improved_pairs": 2,
+        "pairs": 5
+      }
+    },
+    "drive/distance/E_directed_and_damage/astar": {
+      "total_ms": {
+        "median_baseline": 147.4924270005431,
+        "median_candidate": 145.66871000351966,
+        "median_within_pair_pct_change": -1.2364817869711553,
+        "candidate_improved_pairs": 3,
+        "pairs": 5
+      },
+      "p50_ms": {
+        "median_baseline": 4.5702459992753575,
+        "median_candidate": 3.5974599995824974,
+        "median_within_pair_pct_change": -20.72710383447752,
+        "candidate_improved_pairs": 5,
+        "pairs": 5
+      },
+      "p95_ms": {
+        "median_baseline": 21.263266999085317,
+        "median_candidate": 23.71666799990635,
+        "median_within_pair_pct_change": 22.462144744854307,
+        "candidate_improved_pairs": 2,
+        "pairs": 5
+      },
+      "max_ms": {
+        "median_baseline": 27.691506998962723,
+        "median_candidate": 33.98513600041042,
+        "median_within_pair_pct_change": -7.546378745630644,
+        "candidate_improved_pairs": 4,
+        "pairs": 5
+      }
+    },
+    "drive/distance/E_directed_and_damage/dijkstra": {
+      "total_ms": {
+        "median_baseline": 494.5241220011667,
+        "median_candidate": 444.2218869990029,
+        "median_within_pair_pct_change": 9.127217551775434,
+        "candidate_improved_pairs": 2,
+        "pairs": 5
+      },
+      "p50_ms": {
+        "median_baseline": 21.30376199966122,
+        "median_candidate": 19.7095960011211,
+        "median_within_pair_pct_change": -16.937582910790518,
+        "candidate_improved_pairs": 4,
+        "pairs": 5
+      },
+      "p95_ms": {
+        "median_baseline": 48.09969599955366,
+        "median_candidate": 48.66349600160902,
+        "median_within_pair_pct_change": 22.425959004698548,
+        "candidate_improved_pairs": 2,
+        "pairs": 5
+      },
+      "max_ms": {
+        "median_baseline": 60.730533999958425,
+        "median_candidate": 84.34684500025469,
+        "median_within_pair_pct_change": 65.1950706948023,
+        "candidate_improved_pairs": 2,
+        "pairs": 5
+      }
+    },
+    "drive/time/A_baseline/astar": {
+      "total_ms": {
+        "median_baseline": 1834.03450699916,
+        "median_candidate": 1665.6808020034077,
+        "median_within_pair_pct_change": -4.858257453424441,
+        "candidate_improved_pairs": 4,
+        "pairs": 5
+      },
+      "p50_ms": {
+        "median_baseline": 7.6475894993564,
+        "median_candidate": 6.311959499726072,
+        "median_within_pair_pct_change": -17.46471878155503,
+        "candidate_improved_pairs": 3,
+        "pairs": 5
+      },
+      "p95_ms": {
+        "median_baseline": 68.44018745005087,
+        "median_candidate": 66.75510225122707,
+        "median_within_pair_pct_change": -9.198319204849925,
+        "candidate_improved_pairs": 4,
+        "pairs": 5
+      },
+      "max_ms": {
+        "median_baseline": 87.33318200029316,
+        "median_candidate": 113.75340000085998,
+        "median_within_pair_pct_change": 10.830856958325331,
+        "candidate_improved_pairs": 2,
+        "pairs": 5
+      }
+    },
+    "drive/time/A_baseline/dijkstra": {
+      "total_ms": {
+        "median_baseline": 2189.7041329957574,
+        "median_candidate": 1762.8555099963705,
+        "median_within_pair_pct_change": -11.739687916923703,
+        "candidate_improved_pairs": 4,
+        "pairs": 5
+      },
+      "p50_ms": {
+        "median_baseline": 13.521398000193585,
+        "median_candidate": 10.708522000641096,
+        "median_within_pair_pct_change": -21.496810168308798,
+        "candidate_improved_pairs": 5,
+        "pairs": 5
+      },
+      "p95_ms": {
+        "median_baseline": 69.76093200073592,
+        "median_candidate": 49.0213369500452,
+        "median_within_pair_pct_change": -14.67257999513315,
+        "candidate_improved_pairs": 3,
+        "pairs": 5
+      },
+      "max_ms": {
+        "median_baseline": 99.95616600099311,
+        "median_candidate": 66.14767800056143,
+        "median_within_pair_pct_change": -35.249965767032265,
+        "candidate_improved_pairs": 4,
+        "pairs": 5
+      }
+    },
+    "drive/time/B_closure/astar": {
+      "total_ms": {
+        "median_baseline": 1900.5785520093923,
+        "median_candidate": 1771.562426994933,
+        "median_within_pair_pct_change": -10.82864413528306,
+        "candidate_improved_pairs": 3,
+        "pairs": 5
+      },
+      "p50_ms": {
+        "median_baseline": 8.046307000768138,
+        "median_candidate": 6.107498998972005,
+        "median_within_pair_pct_change": -17.859326137933373,
+        "candidate_improved_pairs": 5,
+        "pairs": 5
+      },
+      "p95_ms": {
+        "median_baseline": 73.78946980034016,
+        "median_candidate": 58.09411699956399,
+        "median_within_pair_pct_change": -22.240276824783024,
+        "candidate_improved_pairs": 3,
+        "pairs": 5
+      },
+      "max_ms": {
+        "median_baseline": 106.70861499966122,
+        "median_candidate": 116.75459700018109,
+        "median_within_pair_pct_change": 3.163486847274699,
+        "candidate_improved_pairs": 2,
+        "pairs": 5
+      }
+    },
+    "drive/time/B_closure/dijkstra": {
+      "total_ms": {
+        "median_baseline": 2226.8873449993407,
+        "median_candidate": 1853.5065109972493,
+        "median_within_pair_pct_change": -8.718202273564623,
+        "candidate_improved_pairs": 4,
+        "pairs": 5
+      },
+      "p50_ms": {
+        "median_baseline": 13.01027050067205,
+        "median_candidate": 11.228761499296525,
+        "median_within_pair_pct_change": -9.49642382624274,
+        "candidate_improved_pairs": 4,
+        "pairs": 5
+      },
+      "p95_ms": {
+        "median_baseline": 60.30353885089425,
+        "median_candidate": 54.62143819868288,
+        "median_within_pair_pct_change": -10.782853881997202,
+        "candidate_improved_pairs": 4,
+        "pairs": 5
+      },
+      "max_ms": {
+        "median_baseline": 94.90018599899486,
+        "median_candidate": 70.6505339985597,
+        "median_within_pair_pct_change": -29.812830464719354,
+        "candidate_improved_pairs": 3,
+        "pairs": 5
+      }
+    },
+    "drive/time/E_directed_and_damage/astar": {
+      "total_ms": {
+        "median_baseline": 454.3678399968485,
+        "median_candidate": 403.1043389986735,
+        "median_within_pair_pct_change": -12.977923639730449,
+        "candidate_improved_pairs": 3,
+        "pairs": 5
+      },
+      "p50_ms": {
+        "median_baseline": 11.963075001403922,
+        "median_candidate": 9.83311500021955,
+        "median_within_pair_pct_change": -14.161434247892391,
+        "candidate_improved_pairs": 4,
+        "pairs": 5
+      },
+      "p95_ms": {
+        "median_baseline": 76.94970499869669,
+        "median_candidate": 71.55635100025393,
+        "median_within_pair_pct_change": -7.32171202213917,
+        "candidate_improved_pairs": 4,
+        "pairs": 5
+      },
+      "max_ms": {
+        "median_baseline": 89.71479499996349,
+        "median_candidate": 97.2347320002882,
+        "median_within_pair_pct_change": 8.809034043111218,
+        "candidate_improved_pairs": 1,
+        "pairs": 5
+      }
+    },
+    "drive/time/E_directed_and_damage/dijkstra": {
+      "total_ms": {
+        "median_baseline": 483.72396800004935,
+        "median_candidate": 433.69394699948316,
+        "median_within_pair_pct_change": -4.928403655451053,
+        "candidate_improved_pairs": 3,
+        "pairs": 5
+      },
+      "p50_ms": {
+        "median_baseline": 19.367969000086305,
+        "median_candidate": 12.707963000138989,
+        "median_within_pair_pct_change": -26.65561610641516,
+        "candidate_improved_pairs": 4,
+        "pairs": 5
+      },
+      "p95_ms": {
+        "median_baseline": 57.869993999702274,
+        "median_candidate": 47.945122998498846,
+        "median_within_pair_pct_change": -17.15028863015692,
+        "candidate_improved_pairs": 5,
+        "pairs": 5
+      },
+      "max_ms": {
+        "median_baseline": 59.611130998746376,
+        "median_candidate": 69.80115800070053,
+        "median_within_pair_pct_change": -4.360072748288113,
+        "candidate_improved_pairs": 3,
+        "pairs": 5
+      }
+    },
+    "walk/distance/A_baseline/astar": {
+      "total_ms": {
+        "median_baseline": 754.9709880022419,
+        "median_candidate": 682.4097040007473,
+        "median_within_pair_pct_change": -4.318662688728314,
+        "candidate_improved_pairs": 3,
+        "pairs": 5
+      },
+      "p50_ms": {
+        "median_baseline": 2.7999620006085024,
+        "median_candidate": 2.514416000849451,
+        "median_within_pair_pct_change": -24.46227324436874,
+        "candidate_improved_pairs": 3,
+        "pairs": 5
+      },
+      "p95_ms": {
+        "median_baseline": 25.180018000264663,
+        "median_candidate": 24.62913675080924,
+        "median_within_pair_pct_change": 3.786839606639414,
+        "candidate_improved_pairs": 2,
+        "pairs": 5
+      },
+      "max_ms": {
+        "median_baseline": 91.42552000048454,
+        "median_candidate": 72.14425800157187,
+        "median_within_pair_pct_change": -15.697304331325146,
+        "candidate_improved_pairs": 3,
+        "pairs": 5
+      }
+    },
+    "walk/distance/A_baseline/dijkstra": {
+      "total_ms": {
+        "median_baseline": 2146.5035529981833,
+        "median_candidate": 1879.4326930001262,
+        "median_within_pair_pct_change": -16.854663382192093,
+        "candidate_improved_pairs": 5,
+        "pairs": 5
+      },
+      "p50_ms": {
+        "median_baseline": 15.37284450023435,
+        "median_candidate": 11.779626000134158,
+        "median_within_pair_pct_change": -21.92620119605545,
+        "candidate_improved_pairs": 5,
+        "pairs": 5
+      },
+      "p95_ms": {
+        "median_baseline": 61.23473364941673,
+        "median_candidate": 54.916583099839045,
+        "median_within_pair_pct_change": -19.865963538044173,
+        "candidate_improved_pairs": 5,
+        "pairs": 5
+      },
+      "max_ms": {
+        "median_baseline": 94.17182700053672,
+        "median_candidate": 102.79463799997757,
+        "median_within_pair_pct_change": 29.461697223928308,
+        "candidate_improved_pairs": 1,
+        "pairs": 5
+      }
+    },
+    "walk/distance/B_closure/astar": {
+      "total_ms": {
+        "median_baseline": 753.2175400010601,
+        "median_candidate": 649.1923490011686,
+        "median_within_pair_pct_change": -14.889010335954334,
+        "candidate_improved_pairs": 4,
+        "pairs": 5
+      },
+      "p50_ms": {
+        "median_baseline": 2.68471500112355,
+        "median_candidate": 2.4522200001229066,
+        "median_within_pair_pct_change": -8.659950903665548,
+        "candidate_improved_pairs": 4,
+        "pairs": 5
+      },
+      "p95_ms": {
+        "median_baseline": 23.33058160083965,
+        "median_candidate": 24.49950875061404,
+        "median_within_pair_pct_change": -0.2861879578194948,
+        "candidate_improved_pairs": 3,
+        "pairs": 5
+      },
+      "max_ms": {
+        "median_baseline": 92.60361300039222,
+        "median_candidate": 75.80103500004043,
+        "median_within_pair_pct_change": -18.537232583087835,
+        "candidate_improved_pairs": 4,
+        "pairs": 5
+      }
+    },
+    "walk/distance/B_closure/dijkstra": {
+      "total_ms": {
+        "median_baseline": 2143.543417994806,
+        "median_candidate": 1791.6277249951236,
+        "median_within_pair_pct_change": -9.066391297210863,
+        "candidate_improved_pairs": 3,
+        "pairs": 5
+      },
+      "p50_ms": {
+        "median_baseline": 15.4409474989734,
+        "median_candidate": 12.351343500085932,
+        "median_within_pair_pct_change": -11.311454003335564,
+        "candidate_improved_pairs": 5,
+        "pairs": 5
+      },
+      "p95_ms": {
+        "median_baseline": 66.98009319889024,
+        "median_candidate": 54.632689250775,
+        "median_within_pair_pct_change": 7.114064284394317,
+        "candidate_improved_pairs": 2,
+        "pairs": 5
+      },
+      "max_ms": {
+        "median_baseline": 111.42148599901702,
+        "median_candidate": 92.74179299973184,
+        "median_within_pair_pct_change": -16.764893083053998,
+        "candidate_improved_pairs": 3,
+        "pairs": 5
+      }
+    },
+    "walk/distance/E_directed_and_damage/astar": {
+      "total_ms": {
+        "median_baseline": 129.06850099898293,
+        "median_candidate": 118.60873900150182,
+        "median_within_pair_pct_change": -10.68296124371858,
+        "candidate_improved_pairs": 4,
+        "pairs": 5
+      },
+      "p50_ms": {
+        "median_baseline": 3.6964209994039265,
+        "median_candidate": 3.0227389997889986,
+        "median_within_pair_pct_change": -15.54979095809389,
+        "candidate_improved_pairs": 4,
+        "pairs": 5
+      },
+      "p95_ms": {
+        "median_baseline": 15.672350999011542,
+        "median_candidate": 17.953460999706294,
+        "median_within_pair_pct_change": 16.6983526991729,
+        "candidate_improved_pairs": 2,
+        "pairs": 5
+      },
+      "max_ms": {
+        "median_baseline": 29.38399900085642,
+        "median_candidate": 22.472026001196355,
+        "median_within_pair_pct_change": -23.522914629348477,
+        "candidate_improved_pairs": 5,
+        "pairs": 5
+      }
+    },
+    "walk/distance/E_directed_and_damage/dijkstra": {
+      "total_ms": {
+        "median_baseline": 425.00598799597356,
+        "median_candidate": 426.7982250021305,
+        "median_within_pair_pct_change": -22.17169289044534,
+        "candidate_improved_pairs": 4,
+        "pairs": 5
+      },
+      "p50_ms": {
+        "median_baseline": 16.818459998830804,
+        "median_candidate": 17.130016998635256,
+        "median_within_pair_pct_change": -10.149374177970783,
+        "candidate_improved_pairs": 3,
+        "pairs": 5
+      },
+      "p95_ms": {
+        "median_baseline": 58.65491500117059,
+        "median_candidate": 50.465311000152724,
+        "median_within_pair_pct_change": -20.24552403863501,
+        "candidate_improved_pairs": 4,
+        "pairs": 5
+      },
+      "max_ms": {
+        "median_baseline": 66.97946499843965,
+        "median_candidate": 60.71075900035794,
+        "median_within_pair_pct_change": -15.208126847656677,
+        "candidate_improved_pairs": 5,
+        "pairs": 5
+      }
+    },
+    "walk/time/A_baseline/astar": {
+      "total_ms": {
+        "median_baseline": 983.4791160064924,
+        "median_candidate": 964.5005699949252,
+        "median_within_pair_pct_change": -8.513267263302037,
+        "candidate_improved_pairs": 3,
+        "pairs": 5
+      },
+      "p50_ms": {
+        "median_baseline": 4.010447999462485,
+        "median_candidate": 3.530507498908264,
+        "median_within_pair_pct_change": -10.47610189821453,
+        "candidate_improved_pairs": 3,
+        "pairs": 5
+      },
+      "p95_ms": {
+        "median_baseline": 38.484435800819476,
+        "median_candidate": 39.75000004929825,
+        "median_within_pair_pct_change": -15.094910397326988,
+        "candidate_improved_pairs": 4,
+        "pairs": 5
+      },
+      "max_ms": {
+        "median_baseline": 107.9236569985369,
+        "median_candidate": 130.1889320002374,
+        "median_within_pair_pct_change": 13.263980828127142,
+        "candidate_improved_pairs": 2,
+        "pairs": 5
+      }
+    },
+    "walk/time/A_baseline/dijkstra": {
+      "total_ms": {
+        "median_baseline": 2265.2417059980507,
+        "median_candidate": 1986.1793389991362,
+        "median_within_pair_pct_change": -9.104478702428874,
+        "candidate_improved_pairs": 4,
+        "pairs": 5
+      },
+      "p50_ms": {
+        "median_baseline": 15.926484499686921,
+        "median_candidate": 15.00664949981001,
+        "median_within_pair_pct_change": -13.805630415833658,
+        "candidate_improved_pairs": 5,
+        "pairs": 5
+      },
+      "p95_ms": {
+        "median_baseline": 60.524133100170694,
+        "median_candidate": 51.90095360030681,
+        "median_within_pair_pct_change": -9.827220667892423,
+        "candidate_improved_pairs": 4,
+        "pairs": 5
+      },
+      "max_ms": {
+        "median_baseline": 76.23679599964817,
+        "median_candidate": 100.37851599918213,
+        "median_within_pair_pct_change": 39.75007309009422,
+        "candidate_improved_pairs": 1,
+        "pairs": 5
+      }
+    },
+    "walk/time/B_closure/astar": {
+      "total_ms": {
+        "median_baseline": 1023.0416609974782,
+        "median_candidate": 884.5698709992575,
+        "median_within_pair_pct_change": -16.269957535289535,
+        "candidate_improved_pairs": 4,
+        "pairs": 5
+      },
+      "p50_ms": {
+        "median_baseline": 4.174057499767514,
+        "median_candidate": 2.9993640000611776,
+        "median_within_pair_pct_change": -20.792503491246016,
+        "candidate_improved_pairs": 5,
+        "pairs": 5
+      },
+      "p95_ms": {
+        "median_baseline": 37.39091785037089,
+        "median_candidate": 32.42192129982868,
+        "median_within_pair_pct_change": -14.724967700057112,
+        "candidate_improved_pairs": 3,
+        "pairs": 5
+      },
+      "max_ms": {
+        "median_baseline": 115.61540000002424,
+        "median_candidate": 88.05108299929998,
+        "median_within_pair_pct_change": -13.162234411892527,
+        "candidate_improved_pairs": 3,
+        "pairs": 5
+      }
+    },
+    "walk/time/B_closure/dijkstra": {
+      "total_ms": {
+        "median_baseline": 2425.3891999906045,
+        "median_candidate": 2279.8249350107653,
+        "median_within_pair_pct_change": -15.181084950122258,
+        "candidate_improved_pairs": 5,
+        "pairs": 5
+      },
+      "p50_ms": {
+        "median_baseline": 17.75390700004209,
+        "median_candidate": 15.355227000327432,
+        "median_within_pair_pct_change": -12.898584912986378,
+        "candidate_improved_pairs": 3,
+        "pairs": 5
+      },
+      "p95_ms": {
+        "median_baseline": 73.75474035115985,
+        "median_candidate": 68.82039779957265,
+        "median_within_pair_pct_change": -2.7086665492543904,
+        "candidate_improved_pairs": 4,
+        "pairs": 5
+      },
+      "max_ms": {
+        "median_baseline": 174.60677999952168,
+        "median_candidate": 118.73779199959245,
+        "median_within_pair_pct_change": -10.691068810840388,
+        "candidate_improved_pairs": 4,
+        "pairs": 5
+      }
+    },
+    "walk/time/E_directed_and_damage/astar": {
+      "total_ms": {
+        "median_baseline": 154.12857099545363,
+        "median_candidate": 147.6813739991485,
+        "median_within_pair_pct_change": -2.291449948862301,
+        "candidate_improved_pairs": 3,
+        "pairs": 5
+      },
+      "p50_ms": {
+        "median_baseline": 6.341421001707204,
+        "median_candidate": 3.1893949999357574,
+        "median_within_pair_pct_change": -26.99670585901326,
+        "candidate_improved_pairs": 5,
+        "pairs": 5
+      },
+      "p95_ms": {
+        "median_baseline": 19.93125599983614,
+        "median_candidate": 21.438677998958156,
+        "median_within_pair_pct_change": 5.475157488956617,
+        "candidate_improved_pairs": 2,
+        "pairs": 5
+      },
+      "max_ms": {
+        "median_baseline": 31.188241999188904,
+        "median_candidate": 39.647363000767655,
+        "median_within_pair_pct_change": 6.148469820274527,
+        "candidate_improved_pairs": 2,
+        "pairs": 5
+      }
+    },
+    "walk/time/E_directed_and_damage/dijkstra": {
+      "total_ms": {
+        "median_baseline": 489.8880009986897,
+        "median_candidate": 405.927617000998,
+        "median_within_pair_pct_change": -17.138689624267045,
+        "candidate_improved_pairs": 4,
+        "pairs": 5
+      },
+      "p50_ms": {
+        "median_baseline": 20.921961000567535,
+        "median_candidate": 14.784032000534353,
+        "median_within_pair_pct_change": -19.884413576633484,
+        "candidate_improved_pairs": 4,
+        "pairs": 5
+      },
+      "p95_ms": {
+        "median_baseline": 59.692696000638534,
+        "median_candidate": 44.882571999551146,
+        "median_within_pair_pct_change": -23.590441355638912,
+        "candidate_improved_pairs": 3,
+        "pairs": 5
+      },
+      "max_ms": {
+        "median_baseline": 72.44947599974694,
+        "median_candidate": 57.001594999746885,
+        "median_within_pair_pct_change": -46.24069671254885,
+        "candidate_improved_pairs": 5,
+        "pairs": 5
+      }
+    }
+  },
+  "p95_groups_with_positive_median_regression": [
+    "drive/distance/A_baseline/astar",
+    "drive/distance/E_directed_and_damage/astar",
+    "drive/distance/E_directed_and_damage/dijkstra",
+    "walk/distance/A_baseline/astar",
+    "walk/distance/B_closure/dijkstra",
+    "walk/distance/E_directed_and_damage/astar",
+    "walk/time/E_directed_and_damage/astar"
+  ],
+  "raw_trials": [
+    {
+      "pair": 1,
+      "exploratory_concurrent_package_recheck": true,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "variant": "baseline",
+        "pair": 1,
+        "case_count": 884,
+        "route_searches": 1768,
+        "semantic_sha256": "592d46772b9374b48ff446fbaaf4c33892beef9483335c90fbb7f009137ab504",
+        "threshold_searches": 96,
+        "threshold_semantic_sha256": "523ccaad069c43dbfeb51df0b57e41a91dbd919bca2e9ec851d1604704d85ef6",
+        "route_timings": {
+          "n": 1768,
+          "total_ms": 31621.558304002974,
+          "mean_ms": 17.885496778282224,
+          "p50_ms": 7.079648000399175,
+          "p95_ms": 64.73321775083599,
+          "max_ms": 353.68813299828616
+        },
+        "threshold_timings": {
+          "n": 96,
+          "total_ms": 1344.1372839915857,
+          "mean_ms": 14.001430041579018,
+          "p50_ms": 0.47870599973975914,
+          "p95_ms": 65.03266049912781,
+          "max_ms": 107.14567799914221
+        },
+        "groups": {
+          "drive/distance/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 815.7018889996834,
+            "mean_ms": 8.157018889996834,
+            "p50_ms": 2.246691500658926,
+            "p95_ms": 28.141130950916683,
+            "max_ms": 132.8276399999595
+          },
+          "drive/distance/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 2086.6158040025766,
+            "mean_ms": 20.866158040025766,
+            "p50_ms": 11.88137050030491,
+            "p95_ms": 59.76271294930481,
+            "max_ms": 151.61252399957448
+          },
+          "drive/distance/B_closure/astar": {
+            "n": 100,
+            "total_ms": 991.0567889874073,
+            "mean_ms": 9.910567889874073,
+            "p50_ms": 2.447912999741675,
+            "p95_ms": 28.615909099789842,
+            "max_ms": 221.33295700041344
+          },
+          "drive/distance/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 2014.7210249979253,
+            "mean_ms": 20.147210249979253,
+            "p50_ms": 10.578765999525785,
+            "p95_ms": 57.29475465104768,
+            "max_ms": 179.48626799989142
+          },
+          "drive/distance/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 160.6229759981943,
+            "mean_ms": 7.648713142771157,
+            "p50_ms": 4.218127000058303,
+            "p95_ms": 18.66562299983343,
+            "max_ms": 38.97577099996852
+          },
+          "drive/distance/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 489.2179730013595,
+            "mean_ms": 23.29609395244569,
+            "p50_ms": 25.062896998861106,
+            "p95_ms": 54.15126000116288,
+            "max_ms": 56.584941999972216
+          },
+          "drive/time/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 2094.1296990058618,
+            "mean_ms": 20.941296990058618,
+            "p50_ms": 7.185958500485867,
+            "p95_ms": 69.9218852998456,
+            "max_ms": 353.68813299828616
+          },
+          "drive/time/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 2127.46620100188,
+            "mean_ms": 21.2746620100188,
+            "p50_ms": 14.787942499424389,
+            "p95_ms": 63.00003185097011,
+            "max_ms": 91.57971800050291
+          },
+          "drive/time/B_closure/astar": {
+            "n": 100,
+            "total_ms": 1899.1743640071945,
+            "mean_ms": 18.991743640071945,
+            "p50_ms": 7.874849499785341,
+            "p95_ms": 69.31919349945018,
+            "max_ms": 102.31413599831285
+          },
+          "drive/time/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 2392.0728029916063,
+            "mean_ms": 23.920728029916063,
+            "p50_ms": 13.985857999614382,
+            "p95_ms": 67.83757099865394,
+            "max_ms": 99.25421499974618
+          },
+          "drive/time/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 357.2804530012945,
+            "mean_ms": 17.013354904823547,
+            "p50_ms": 9.266544999263715,
+            "p95_ms": 61.83597000017471,
+            "max_ms": 64.23460799851455
+          },
+          "drive/time/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 554.4624659978581,
+            "mean_ms": 26.402974571326574,
+            "p50_ms": 18.480456999895978,
+            "p95_ms": 72.79949199983093,
+            "max_ms": 82.67503099887108
+          },
+          "walk/distance/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 876.2898010063509,
+            "mean_ms": 8.762898010063509,
+            "p50_ms": 3.0486724999718717,
+            "p95_ms": 38.03154160104896,
+            "max_ms": 113.52983799952199
+          },
+          "walk/distance/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 2664.4841370052745,
+            "mean_ms": 26.644841370052745,
+            "p50_ms": 15.583258000333444,
+            "p95_ms": 84.97320249935001,
+            "max_ms": 196.0758410004928
+          },
+          "walk/distance/B_closure/astar": {
+            "n": 100,
+            "total_ms": 842.5714679997327,
+            "mean_ms": 8.425714679997327,
+            "p50_ms": 3.200969999852532,
+            "p95_ms": 33.059582051191676,
+            "max_ms": 93.06600899981277
+          },
+          "walk/distance/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 2771.231523993265,
+            "mean_ms": 27.71231523993265,
+            "p50_ms": 17.58475700080453,
+            "p95_ms": 79.25764839901603,
+            "max_ms": 184.6770070005732
+          },
+          "walk/distance/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 145.46273800260678,
+            "mean_ms": 6.926797047743181,
+            "p50_ms": 3.3406160000595264,
+            "p95_ms": 26.80571900054929,
+            "max_ms": 41.44528899996658
+          },
+          "walk/distance/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 420.01215600066644,
+            "mean_ms": 20.00057885717459,
+            "p50_ms": 13.610496000183048,
+            "p95_ms": 48.67572399962228,
+            "max_ms": 54.597172000285354
+          },
+          "walk/time/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 1009.8853749950649,
+            "mean_ms": 10.09885374995065,
+            "p50_ms": 4.051425500620098,
+            "p95_ms": 40.85149490028925,
+            "max_ms": 116.50639900108217
+          },
+          "walk/time/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 2641.232721003689,
+            "mean_ms": 26.412327210036892,
+            "p50_ms": 20.531732499875943,
+            "p95_ms": 64.44397095010571,
+            "max_ms": 185.69574899993313
+          },
+          "walk/time/B_closure/astar": {
+            "n": 100,
+            "total_ms": 1120.327211006952,
+            "mean_ms": 11.20327211006952,
+            "p50_ms": 3.961841001000721,
+            "p95_ms": 45.36647694967541,
+            "max_ms": 103.36960700078635
+          },
+          "walk/time/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 2468.8559970054484,
+            "mean_ms": 24.688559970054484,
+            "p50_ms": 21.644497001034324,
+            "p95_ms": 69.45650514926454,
+            "max_ms": 94.66316499856475
+          },
+          "walk/time/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 148.84794899808185,
+            "mean_ms": 7.0879975713372305,
+            "p50_ms": 4.068070000357693,
+            "p95_ms": 19.188043999747606,
+            "max_ms": 33.201743999597966
+          },
+          "walk/time/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 529.8347849929996,
+            "mean_ms": 25.230227856809506,
+            "p50_ms": 24.896954999348964,
+            "p95_ms": 57.388098999581416,
+            "max_ms": 104.73749699849577
+          }
+        }
+      },
+      "candidate": {
+        "variant": "candidate",
+        "pair": 1,
+        "case_count": 884,
+        "route_searches": 1768,
+        "semantic_sha256": "592d46772b9374b48ff446fbaaf4c33892beef9483335c90fbb7f009137ab504",
+        "threshold_searches": 96,
+        "threshold_semantic_sha256": "523ccaad069c43dbfeb51df0b57e41a91dbd919bca2e9ec851d1604704d85ef6",
+        "route_timings": {
+          "n": 1768,
+          "total_ms": 25112.54363003536,
+          "mean_ms": 14.203927392553938,
+          "p50_ms": 5.821945999741729,
+          "p95_ms": 52.754615699996066,
+          "max_ms": 251.44721499964362
+        },
+        "threshold_timings": {
+          "n": 96,
+          "total_ms": 978.1009570033348,
+          "mean_ms": 10.188551635451404,
+          "p50_ms": 0.41560550107533345,
+          "p95_ms": 48.58473324929946,
+          "max_ms": 55.23992700000235
+        },
+        "groups": {
+          "drive/distance/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 565.363547000743,
+            "mean_ms": 5.65363547000743,
+            "p50_ms": 2.075753000099212,
+            "p95_ms": 21.118661898890412,
+            "max_ms": 52.7675299999828
+          },
+          "drive/distance/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 1578.2131200085132,
+            "mean_ms": 15.782131200085132,
+            "p50_ms": 9.9034839995511,
+            "p95_ms": 46.10927164967505,
+            "max_ms": 122.4629560001631
+          },
+          "drive/distance/B_closure/astar": {
+            "n": 100,
+            "total_ms": 621.099249994586,
+            "mean_ms": 6.21099249994586,
+            "p50_ms": 2.2191480002220487,
+            "p95_ms": 26.261675600198934,
+            "max_ms": 67.00355000066338
+          },
+          "drive/distance/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 1877.574244992502,
+            "mean_ms": 18.77574244992502,
+            "p50_ms": 9.756376499353792,
+            "p95_ms": 54.3032825505179,
+            "max_ms": 251.44721499964362
+          },
+          "drive/distance/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 126.34804599474592,
+            "mean_ms": 6.016573618797425,
+            "p50_ms": 4.883723000602913,
+            "p95_ms": 17.247538999072276,
+            "max_ms": 28.08963800089259
+          },
+          "drive/distance/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 429.6529150014976,
+            "mean_ms": 20.459662619118934,
+            "p50_ms": 21.405374000096344,
+            "p95_ms": 47.69346300054167,
+            "max_ms": 51.00386800040724
+          },
+          "drive/time/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 1604.7739990008267,
+            "mean_ms": 16.047739990008267,
+            "p50_ms": 6.324963500446756,
+            "p95_ms": 60.578228799386125,
+            "max_ms": 77.96422000137682
+          },
+          "drive/time/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 1818.8787210019655,
+            "mean_ms": 18.188787210019655,
+            "p50_ms": 12.861426999734249,
+            "p95_ms": 50.146971798858424,
+            "max_ms": 72.01287400130241
+          },
+          "drive/time/B_closure/astar": {
+            "n": 100,
+            "total_ms": 1542.5200819954625,
+            "mean_ms": 15.425200819954625,
+            "p50_ms": 6.802143499953672,
+            "p95_ms": 64.62318115081871,
+            "max_ms": 84.72469299886143
+          },
+          "drive/time/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 1788.9484340048512,
+            "mean_ms": 17.88948434004851,
+            "p50_ms": 11.006530000486237,
+            "p95_ms": 54.25951300076121,
+            "max_ms": 66.03091600118205
+          },
+          "drive/time/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 360.3279919934721,
+            "mean_ms": 17.158475809212955,
+            "p50_ms": 8.809049999399576,
+            "p95_ms": 59.80442899999616,
+            "max_ms": 60.88395699953253
+          },
+          "drive/time/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 573.2524069990177,
+            "mean_ms": 27.29773366661989,
+            "p50_ms": 20.044124999913038,
+            "p95_ms": 68.15746100073738,
+            "max_ms": 126.07151800148131
+          },
+          "walk/distance/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 618.57247901753,
+            "mean_ms": 6.1857247901753,
+            "p50_ms": 2.4420899999313406,
+            "p95_ms": 22.006955849974457,
+            "max_ms": 73.52016299955721
+          },
+          "walk/distance/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 1925.586198003657,
+            "mean_ms": 19.25586198003657,
+            "p50_ms": 14.134836498669756,
+            "p95_ms": 58.6248805501782,
+            "max_ms": 71.09901100011484
+          },
+          "walk/distance/B_closure/astar": {
+            "n": 100,
+            "total_ms": 710.1241100117477,
+            "mean_ms": 7.101241100117477,
+            "p50_ms": 2.2234554999158718,
+            "p95_ms": 24.29618359965388,
+            "max_ms": 137.86249199984013
+          },
+          "walk/distance/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 1876.223013996423,
+            "mean_ms": 18.76223013996423,
+            "p50_ms": 13.888041999962297,
+            "p95_ms": 54.21101424944936,
+            "max_ms": 72.39119800033222
+          },
+          "walk/distance/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 122.8370890057704,
+            "mean_ms": 5.849385190750971,
+            "p50_ms": 3.180742000040482,
+            "p95_ms": 17.5721750001685,
+            "max_ms": 27.05538700138277
+          },
+          "walk/distance/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 390.42501200310653,
+            "mean_ms": 18.59166723824317,
+            "p50_ms": 16.24269599960826,
+            "p95_ms": 40.45236999991175,
+            "max_ms": 47.54794400105311
+          },
+          "walk/time/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 860.5377590101853,
+            "mean_ms": 8.605377590101853,
+            "p50_ms": 3.6457384994719177,
+            "p95_ms": 29.110119950837525,
+            "max_ms": 74.04112799849827
+          },
+          "walk/time/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 2051.356622005187,
+            "mean_ms": 20.51356622005187,
+            "p50_ms": 15.186039499894832,
+            "p95_ms": 57.29977539895117,
+            "max_ms": 100.640429998748
+          },
+          "walk/time/B_closure/astar": {
+            "n": 100,
+            "total_ms": 877.1440329910547,
+            "mean_ms": 8.771440329910547,
+            "p50_ms": 3.9087369996195775,
+            "p95_ms": 38.30035464898173,
+            "max_ms": 70.89090000044962
+          },
+          "walk/time/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 2214.7362240066286,
+            "mean_ms": 22.147362240066286,
+            "p50_ms": 16.891597500944044,
+            "p95_ms": 65.17466674986281,
+            "max_ms": 112.45736700038833
+          },
+          "walk/time/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 165.272100999573,
+            "mean_ms": 7.870100047598715,
+            "p50_ms": 5.177156999707222,
+            "p95_ms": 34.49827999975241,
+            "max_ms": 35.16691400000127
+          },
+          "walk/time/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 412.77623099631455,
+            "mean_ms": 19.656010999824503,
+            "p50_ms": 17.422319999241154,
+            "p95_ms": 45.87680299846397,
+            "max_ms": 58.60190500061435
+          }
+        }
+      },
+      "exact_route_and_threshold_semantic_match": true
+    },
+    {
+      "pair": 2,
+      "exploratory_concurrent_package_recheck": false,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "baseline": {
+        "variant": "baseline",
+        "pair": 2,
+        "case_count": 884,
+        "route_searches": 1768,
+        "semantic_sha256": "9ac5fbd4112aac619c1f22d5942ebdcf9f2c63f58710a0a4cd4277c53e5f3294",
+        "threshold_searches": 96,
+        "threshold_semantic_sha256": "523ccaad069c43dbfeb51df0b57e41a91dbd919bca2e9ec851d1604704d85ef6",
+        "route_timings": {
+          "n": 1768,
+          "total_ms": 30990.9207279361,
+          "mean_ms": 17.528801316705938,
+          "p50_ms": 7.367951499873016,
+          "p95_ms": 64.37487149933072,
+          "max_ms": 211.70473399979528
+        },
+        "threshold_timings": {
+          "n": 96,
+          "total_ms": 1090.2175620067283,
+          "mean_ms": 11.356432937570085,
+          "p50_ms": 0.5764155002907501,
+          "p95_ms": 46.742317500502395,
+          "max_ms": 79.54925999911211
+        },
+        "groups": {
+          "drive/distance/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 778.8745369998651,
+            "mean_ms": 7.788745369998651,
+            "p50_ms": 2.943661499557493,
+            "p95_ms": 29.891773799863586,
+            "max_ms": 106.3568249992386
+          },
+          "drive/distance/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 2000.6864629940537,
+            "mean_ms": 20.006864629940537,
+            "p50_ms": 14.422481000110565,
+            "p95_ms": 58.49752069934766,
+            "max_ms": 90.97924799971224
+          },
+          "drive/distance/B_closure/astar": {
+            "n": 100,
+            "total_ms": 752.2601520031458,
+            "mean_ms": 7.522601520031458,
+            "p50_ms": 2.6513205011724494,
+            "p95_ms": 34.77540535122897,
+            "max_ms": 79.69074500033457
+          },
+          "drive/distance/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 2050.9490569911577,
+            "mean_ms": 20.509490569911577,
+            "p50_ms": 12.588081499416148,
+            "p95_ms": 64.28428775125212,
+            "max_ms": 98.00022800118313
+          },
+          "drive/distance/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 147.4924270005431,
+            "mean_ms": 7.023448904787767,
+            "p50_ms": 4.5702459992753575,
+            "p95_ms": 19.36652999938815,
+            "max_ms": 27.691506998962723
+          },
+          "drive/distance/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 565.4294199957803,
+            "mean_ms": 26.92521047598954,
+            "p50_ms": 27.775373999247677,
+            "p95_ms": 55.640841001149965,
+            "max_ms": 64.48085499869194
+          },
+          "drive/time/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 1859.2948370023805,
+            "mean_ms": 18.592948370023805,
+            "p50_ms": 6.443442001000221,
+            "p95_ms": 73.51747419943422,
+            "max_ms": 87.33318200029316
+          },
+          "drive/time/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 2401.3774300019577,
+            "mean_ms": 24.013774300019577,
+            "p50_ms": 15.376125000329921,
+            "p95_ms": 75.67730385089817,
+            "max_ms": 116.11641899980896
+          },
+          "drive/time/B_closure/astar": {
+            "n": 100,
+            "total_ms": 1986.6945049961942,
+            "mean_ms": 19.86694504996194,
+            "p50_ms": 8.829810500174062,
+            "p95_ms": 79.63667099975281,
+            "max_ms": 106.70861499966122
+          },
+          "drive/time/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 2226.8873449993407,
+            "mean_ms": 22.268873449993407,
+            "p50_ms": 14.764018500500242,
+            "p95_ms": 60.30353885089425,
+            "max_ms": 91.6941509985918
+          },
+          "drive/time/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 454.3678399968485,
+            "mean_ms": 21.636563809373737,
+            "p50_ms": 12.924177999593667,
+            "p95_ms": 83.98789700004272,
+            "max_ms": 89.71479499996349
+          },
+          "drive/time/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 483.72396800004935,
+            "mean_ms": 23.034474666669016,
+            "p50_ms": 19.59130700015521,
+            "p95_ms": 57.869993999702274,
+            "max_ms": 59.611130998746376
+          },
+          "walk/distance/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 754.9709880022419,
+            "mean_ms": 7.549709880022419,
+            "p50_ms": 3.3286889993178193,
+            "p95_ms": 23.380096799974126,
+            "max_ms": 91.42552000048454
+          },
+          "walk/distance/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 2416.1765619955986,
+            "mean_ms": 24.161765619955986,
+            "p50_ms": 17.328867499600165,
+            "p95_ms": 74.4595987993307,
+            "max_ms": 94.17182700053672
+          },
+          "walk/distance/B_closure/astar": {
+            "n": 100,
+            "total_ms": 752.3916729842313,
+            "mean_ms": 7.523916729842313,
+            "p50_ms": 3.220495999812556,
+            "p95_ms": 26.3400395499957,
+            "max_ms": 77.5867059983284
+          },
+          "walk/distance/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 2392.9790340080217,
+            "mean_ms": 23.929790340080217,
+            "p50_ms": 16.166864998922392,
+            "p95_ms": 70.13691745032702,
+            "max_ms": 133.7432649997936
+          },
+          "walk/distance/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 137.96522799748345,
+            "mean_ms": 6.569772761784926,
+            "p50_ms": 3.5793150000245078,
+            "p95_ms": 20.953852999809897,
+            "max_ms": 40.9830319986213
+          },
+          "walk/distance/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 551.3028959976509,
+            "mean_ms": 26.252518857030996,
+            "p50_ms": 20.264746999600902,
+            "p95_ms": 76.50932899923646,
+            "max_ms": 96.77914699932444
+          },
+          "walk/time/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 1126.9648660017992,
+            "mean_ms": 11.269648660017992,
+            "p50_ms": 4.434551000485953,
+            "p95_ms": 44.22699120023018,
+            "max_ms": 107.9236569985369
+          },
+          "walk/time/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 2381.8122419816063,
+            "mean_ms": 23.818122419816063,
+            "p50_ms": 18.023041499873216,
+            "p95_ms": 60.524133100170694,
+            "max_ms": 79.1777890008234
+          },
+          "walk/time/B_closure/astar": {
+            "n": 100,
+            "total_ms": 1158.0183649930404,
+            "mean_ms": 11.580183649930404,
+            "p50_ms": 4.174057499767514,
+            "p95_ms": 57.8198703511589,
+            "max_ms": 140.3264250002394
+          },
+          "walk/time/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 2921.9126329935534,
+            "mean_ms": 29.219126329935534,
+            "p50_ms": 17.75390700004209,
+            "p95_ms": 78.33226115135403,
+            "max_ms": 211.70473399979528
+          },
+          "walk/time/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 198.5002590008662,
+            "mean_ms": 9.452393285755534,
+            "p50_ms": 7.109510999725899,
+            "p95_ms": 19.517881999490783,
+            "max_ms": 53.30582500027958
+          },
+          "walk/time/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 489.8880009986897,
+            "mean_ms": 23.32800004755665,
+            "p50_ms": 18.453378001140663,
+            "p95_ms": 67.55225400047493,
+            "max_ms": 72.44947599974694
+          }
+        }
+      },
+      "candidate": {
+        "variant": "candidate",
+        "pair": 2,
+        "case_count": 884,
+        "route_searches": 1768,
+        "semantic_sha256": "9ac5fbd4112aac619c1f22d5942ebdcf9f2c63f58710a0a4cd4277c53e5f3294",
+        "threshold_searches": 96,
+        "threshold_semantic_sha256": "523ccaad069c43dbfeb51df0b57e41a91dbd919bca2e9ec851d1604704d85ef6",
+        "route_timings": {
+          "n": 1768,
+          "total_ms": 29124.792957021782,
+          "mean_ms": 16.47329918383585,
+          "p50_ms": 6.36681900050462,
+          "p95_ms": 62.2415342513703,
+          "max_ms": 213.5834699984116
+        },
+        "threshold_timings": {
+          "n": 96,
+          "total_ms": 820.1832389913761,
+          "mean_ms": 8.543575406160167,
+          "p50_ms": 0.228666998737026,
+          "p95_ms": 35.666400250192964,
+          "max_ms": 52.025562999915564
+        },
+        "groups": {
+          "drive/distance/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 729.7191880043101,
+            "mean_ms": 7.297191880043101,
+            "p50_ms": 2.4355904997719335,
+            "p95_ms": 34.93875949989157,
+            "max_ms": 99.40249200008111
+          },
+          "drive/distance/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 1754.1921120046027,
+            "mean_ms": 17.541921120046027,
+            "p50_ms": 10.594173999379564,
+            "p95_ms": 59.16657230027337,
+            "max_ms": 142.74284000020998
+          },
+          "drive/distance/B_closure/astar": {
+            "n": 100,
+            "total_ms": 764.719414013598,
+            "mean_ms": 7.64719414013598,
+            "p50_ms": 2.446018500450009,
+            "p95_ms": 35.00259689972153,
+            "max_ms": 79.33736400082125
+          },
+          "drive/distance/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 2036.0978840017196,
+            "mean_ms": 20.360978840017196,
+            "p50_ms": 9.632181499910075,
+            "p95_ms": 87.66235259990933,
+            "max_ms": 128.3723579999787
+          },
+          "drive/distance/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 145.66871000351966,
+            "mean_ms": 6.936605238262841,
+            "p50_ms": 4.0392740011157,
+            "p95_ms": 23.71666799990635,
+            "max_ms": 25.601801000448177
+          },
+          "drive/distance/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 637.8844249957183,
+            "mean_ms": 30.37544880931992,
+            "p50_ms": 23.07089699934295,
+            "p95_ms": 80.76592399993388,
+            "max_ms": 106.51919399970211
+          },
+          "drive/time/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 1768.9655070025765,
+            "mean_ms": 17.689655070025765,
+            "p50_ms": 7.429623499774607,
+            "p95_ms": 66.75510225122707,
+            "max_ms": 148.1929500005208
+          },
+          "drive/time/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 2119.463214012285,
+            "mean_ms": 21.19463214012285,
+            "p50_ms": 10.947939999823575,
+            "p95_ms": 78.35024579972014,
+            "max_ms": 126.09804899875598
+          },
+          "drive/time/B_closure/astar": {
+            "n": 100,
+            "total_ms": 1771.562426994933,
+            "mean_ms": 17.71562426994933,
+            "p50_ms": 6.107498998972005,
+            "p95_ms": 58.09411699956399,
+            "max_ms": 110.0843280000845
+          },
+          "drive/time/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 2185.32676799623,
+            "mean_ms": 21.8532676799623,
+            "p50_ms": 14.655109000159428,
+            "p95_ms": 77.8532246504255,
+            "max_ms": 110.52466699948127
+          },
+          "drive/time/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 533.7374730006559,
+            "mean_ms": 25.416070142888376,
+            "p50_ms": 12.266710999028874,
+            "p95_ms": 71.55635100025393,
+            "max_ms": 110.44722299993737
+          },
+          "drive/time/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 560.1624949958932,
+            "mean_ms": 26.674404523613962,
+            "p50_ms": 12.69550600045477,
+            "p95_ms": 47.945122998498846,
+            "max_ms": 213.5834699984116
+          },
+          "walk/distance/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 855.2346099950228,
+            "mean_ms": 8.552346099950228,
+            "p50_ms": 2.514416000849451,
+            "p95_ms": 36.666853749193244,
+            "max_ms": 114.71720800000185
+          },
+          "walk/distance/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 1989.843897996252,
+            "mean_ms": 19.89843897996252,
+            "p50_ms": 11.779626000134158,
+            "p95_ms": 59.667482051281695,
+            "max_ms": 102.79463799997757
+          },
+          "walk/distance/B_closure/astar": {
+            "n": 100,
+            "total_ms": 756.97205099641,
+            "mean_ms": 7.5697205099641,
+            "p50_ms": 3.2364784992751083,
+            "p95_ms": 35.004036649661415,
+            "max_ms": 75.80103500004043
+          },
+          "walk/distance/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 2397.662927996862,
+            "mean_ms": 23.97662927996862,
+            "p50_ms": 14.33815750078793,
+            "p95_ms": 89.13156170046932,
+            "max_ms": 173.41271199984476
+          },
+          "walk/distance/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 130.3689439992013,
+            "mean_ms": 6.208044952342918,
+            "p50_ms": 3.0227389997889986,
+            "p95_ms": 17.953460999706294,
+            "max_ms": 29.899310999098816
+          },
+          "walk/distance/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 429.0697110009205,
+            "mean_ms": 20.431891000043834,
+            "p50_ms": 18.208002000392298,
+            "p95_ms": 50.465311000152724,
+            "max_ms": 79.53882399851864
+          },
+          "walk/time/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 1031.0233349955524,
+            "mean_ms": 10.310233349955524,
+            "p50_ms": 3.530507498908264,
+            "p95_ms": 39.827575550680166,
+            "max_ms": 136.72835100078373
+          },
+          "walk/time/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 2467.556224009968,
+            "mean_ms": 24.67556224009968,
+            "p50_ms": 15.534847000708396,
+            "p95_ms": 79.38169500093863,
+            "max_ms": 110.65101799977128
+          },
+          "walk/time/B_closure/astar": {
+            "n": 100,
+            "total_ms": 951.61676999669,
+            "mean_ms": 9.5161676999669,
+            "p50_ms": 4.048062499350635,
+            "p95_ms": 34.62935699917579,
+            "max_ms": 121.85633199987933
+          },
+          "walk/time/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 2478.334594010448,
+            "mean_ms": 24.783345940104482,
+            "p50_ms": 18.135564000658633,
+            "p95_ms": 77.84168909993235,
+            "max_ms": 146.29686100124673
+          },
+          "walk/time/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 223.68265799741494,
+            "mean_ms": 10.651555142734045,
+            "p50_ms": 3.1893949999357574,
+            "p95_ms": 25.825267999607604,
+            "max_ms": 85.5652040008863
+          },
+          "walk/time/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 405.927617000998,
+            "mean_ms": 19.32988652385705,
+            "p50_ms": 14.784032000534353,
+            "p95_ms": 44.882571999551146,
+            "max_ms": 57.001594999746885
+          }
+        }
+      },
+      "exact_route_and_threshold_semantic_match": true
+    },
+    {
+      "pair": 3,
+      "exploratory_concurrent_package_recheck": false,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "variant": "baseline",
+        "pair": 3,
+        "case_count": 884,
+        "route_searches": 1768,
+        "semantic_sha256": "ded01e989e89e4b8d3a88c0930351826942e393d379d5169cc419c35a44b57c5",
+        "threshold_searches": 96,
+        "threshold_semantic_sha256": "523ccaad069c43dbfeb51df0b57e41a91dbd919bca2e9ec851d1604704d85ef6",
+        "route_timings": {
+          "n": 1768,
+          "total_ms": 33842.831946984006,
+          "mean_ms": 19.141873273180998,
+          "p50_ms": 8.016084500013676,
+          "p95_ms": 74.74428374953276,
+          "max_ms": 204.19120000042312
+        },
+        "threshold_timings": {
+          "n": 96,
+          "total_ms": 1106.0507650017826,
+          "mean_ms": 11.521362135435234,
+          "p50_ms": 0.3947535005863756,
+          "p95_ms": 47.13414974958141,
+          "max_ms": 87.93838299970957
+        },
+        "groups": {
+          "drive/distance/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 795.1655200013192,
+            "mean_ms": 7.951655200013192,
+            "p50_ms": 3.2549184988965862,
+            "p95_ms": 31.29720980014098,
+            "max_ms": 88.77559200118412
+          },
+          "drive/distance/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 2104.1226779962017,
+            "mean_ms": 21.041226779962017,
+            "p50_ms": 11.907020500075305,
+            "p95_ms": 71.69413029978384,
+            "max_ms": 128.3610780010349
+          },
+          "drive/distance/B_closure/astar": {
+            "n": 100,
+            "total_ms": 734.2839880111569,
+            "mean_ms": 7.342839880111569,
+            "p50_ms": 3.2262595004795003,
+            "p95_ms": 24.97772820070167,
+            "max_ms": 75.75480300147319
+          },
+          "drive/distance/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 2216.7179039879557,
+            "mean_ms": 22.167179039879557,
+            "p50_ms": 12.415496498761058,
+            "p95_ms": 70.1493767008287,
+            "max_ms": 107.99307799970848
+          },
+          "drive/distance/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 192.11053099206765,
+            "mean_ms": 9.148120523431793,
+            "p50_ms": 5.640899998979876,
+            "p95_ms": 21.263266999085317,
+            "max_ms": 36.8986829998903
+          },
+          "drive/distance/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 457.52268099931825,
+            "mean_ms": 21.78679433330087,
+            "p50_ms": 19.778195000981214,
+            "p95_ms": 46.187612000721856,
+            "max_ms": 60.730533999958425
+          },
+          "drive/time/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 2187.941399995907,
+            "mean_ms": 21.87941399995907,
+            "p50_ms": 9.085174499887216,
+            "p95_ms": 95.10325569881387,
+            "max_ms": 168.5475319991383
+          },
+          "drive/time/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 2570.719164006732,
+            "mean_ms": 25.70719164006732,
+            "p50_ms": 15.215980000903073,
+            "p95_ms": 76.81301420079758,
+            "max_ms": 161.56410299845447
+          },
+          "drive/time/B_closure/astar": {
+            "n": 100,
+            "total_ms": 2178.34772698734,
+            "mean_ms": 21.7834772698734,
+            "p50_ms": 9.649802998865198,
+            "p95_ms": 78.9880838005956,
+            "max_ms": 143.12002699989534
+          },
+          "drive/time/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 2499.3694510030764,
+            "mean_ms": 24.993694510030764,
+            "p50_ms": 14.341101000354683,
+            "p95_ms": 72.38058944849398,
+            "max_ms": 130.55293499928666
+          },
+          "drive/time/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 500.6511910032714,
+            "mean_ms": 23.840532904917684,
+            "p50_ms": 11.963075001403922,
+            "p95_ms": 76.94970499869669,
+            "max_ms": 109.81331800030603
+          },
+          "drive/time/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 606.9176130040432,
+            "mean_ms": 28.900838714478247,
+            "p50_ms": 24.5948160008993,
+            "p95_ms": 87.56406500106095,
+            "max_ms": 98.23104899987811
+          },
+          "walk/distance/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 832.9452280031546,
+            "mean_ms": 8.329452280031546,
+            "p50_ms": 3.0565825009034597,
+            "p95_ms": 30.875377599932083,
+            "max_ms": 73.57810299981793
+          },
+          "walk/distance/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 2711.3264320050803,
+            "mean_ms": 27.113264320050803,
+            "p50_ms": 17.969896500289906,
+            "p95_ms": 86.28465744968706,
+            "max_ms": 125.46403799933614
+          },
+          "walk/distance/B_closure/astar": {
+            "n": 100,
+            "total_ms": 909.0614399938204,
+            "mean_ms": 9.090614399938204,
+            "p50_ms": 3.712208999786526,
+            "p95_ms": 36.582853099844215,
+            "max_ms": 92.60361300039222
+          },
+          "walk/distance/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 2542.0131960036088,
+            "mean_ms": 25.420131960036088,
+            "p50_ms": 18.43163800003822,
+            "p95_ms": 70.41583609943699,
+            "max_ms": 148.97302799909085
+          },
+          "walk/distance/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 137.87853999383515,
+            "mean_ms": 6.565644761611198,
+            "p50_ms": 3.6750700000993675,
+            "p95_ms": 15.672350999011542,
+            "max_ms": 39.427302001058706
+          },
+          "walk/distance/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 542.7913430030458,
+            "mean_ms": 25.847206809668847,
+            "p50_ms": 22.97091100081161,
+            "p95_ms": 76.48611600052391,
+            "max_ms": 83.78733099925739
+          },
+          "walk/time/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 1216.9726899937814,
+            "mean_ms": 12.169726899937814,
+            "p50_ms": 4.21615049981483,
+            "p95_ms": 58.90628074839694,
+            "max_ms": 134.2996889998176
+          },
+          "walk/time/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 2819.2941999914183,
+            "mean_ms": 28.192941999914183,
+            "p50_ms": 21.942666000541067,
+            "p95_ms": 89.13334200015014,
+            "max_ms": 127.49927199911326
+          },
+          "walk/time/B_closure/astar": {
+            "n": 100,
+            "total_ms": 1327.961185008462,
+            "mean_ms": 13.27961185008462,
+            "p50_ms": 5.2771880000364035,
+            "p95_ms": 55.76843799890411,
+            "max_ms": 179.39099300019734
+          },
+          "walk/time/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 2976.2618799941265,
+            "mean_ms": 29.762618799941265,
+            "p50_ms": 20.865331500317552,
+            "p95_ms": 85.50888074923931,
+            "max_ms": 174.60677999952168
+          },
+          "walk/time/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 175.5198150058277,
+            "mean_ms": 8.358086428848939,
+            "p50_ms": 6.841608999820892,
+            "p95_ms": 20.325808000052348,
+            "max_ms": 53.83723700106202
+          },
+          "walk/time/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 606.9361499994557,
+            "mean_ms": 28.901721428545507,
+            "p50_ms": 20.921961000567535,
+            "p95_ms": 64.43937199946959,
+            "max_ms": 204.19120000042312
+          }
+        }
+      },
+      "candidate": {
+        "variant": "candidate",
+        "pair": 3,
+        "case_count": 884,
+        "route_searches": 1768,
+        "semantic_sha256": "ded01e989e89e4b8d3a88c0930351826942e393d379d5169cc419c35a44b57c5",
+        "threshold_searches": 96,
+        "threshold_semantic_sha256": "523ccaad069c43dbfeb51df0b57e41a91dbd919bca2e9ec851d1604704d85ef6",
+        "route_timings": {
+          "n": 1768,
+          "total_ms": 34388.759912964815,
+          "mean_ms": 19.45065605936924,
+          "p50_ms": 7.416811500661424,
+          "p95_ms": 70.31198644981478,
+          "max_ms": 686.9004959989979
+        },
+        "threshold_timings": {
+          "n": 96,
+          "total_ms": 1096.2707700091414,
+          "mean_ms": 11.419487187595223,
+          "p50_ms": 0.3221734996259329,
+          "p95_ms": 56.74962049897658,
+          "max_ms": 94.73380999952496
+        },
+        "groups": {
+          "drive/distance/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 736.3589540054818,
+            "mean_ms": 7.363589540054818,
+            "p50_ms": 2.847172499059525,
+            "p95_ms": 34.18020150083976,
+            "max_ms": 61.66738200045074
+          },
+          "drive/distance/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 2718.1583420060633,
+            "mean_ms": 27.181583420060633,
+            "p50_ms": 13.077994500235945,
+            "p95_ms": 63.76145269932747,
+            "max_ms": 592.1979439990537
+          },
+          "drive/distance/B_closure/astar": {
+            "n": 100,
+            "total_ms": 640.460892002011,
+            "mean_ms": 6.4046089200201095,
+            "p50_ms": 2.4231705010606674,
+            "p95_ms": 22.30454850023305,
+            "max_ms": 78.37281800129858
+          },
+          "drive/distance/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 2132.1932209903025,
+            "mean_ms": 21.321932209903025,
+            "p50_ms": 15.047675999085186,
+            "p95_ms": 60.77189995112348,
+            "max_ms": 171.17945199970563
+          },
+          "drive/distance/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 197.63320900165127,
+            "mean_ms": 9.411105190554823,
+            "p50_ms": 4.758047998620896,
+            "p95_ms": 32.58055200058152,
+            "max_ms": 36.36636600094789
+          },
+          "drive/distance/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 578.8335430024745,
+            "mean_ms": 27.56350204773688,
+            "p50_ms": 22.430171999076265,
+            "p95_ms": 60.806736999438726,
+            "max_ms": 109.01904400088824
+          },
+          "drive/time/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 2180.2183399940986,
+            "mean_ms": 21.802183399940986,
+            "p50_ms": 9.202806999383029,
+            "p95_ms": 93.4584684002402,
+            "max_ms": 130.40768900100375
+          },
+          "drive/time/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 2606.818705000478,
+            "mean_ms": 26.06818705000478,
+            "p50_ms": 14.193829500072752,
+            "p95_ms": 76.97171984909797,
+            "max_ms": 104.61281199968653
+          },
+          "drive/time/B_closure/astar": {
+            "n": 100,
+            "total_ms": 2356.23368999768,
+            "mean_ms": 23.5623368999768,
+            "p50_ms": 9.29122249908687,
+            "p95_ms": 84.94285589958963,
+            "max_ms": 171.7590400003246
+          },
+          "drive/time/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 2917.667553987485,
+            "mean_ms": 29.17667553987485,
+            "p50_ms": 16.852985499099304,
+            "p95_ms": 64.57589624933459,
+            "max_ms": 686.9004959989979
+          },
+          "drive/time/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 434.8315749975882,
+            "mean_ms": 20.70626547607563,
+            "p50_ms": 10.268932001054054,
+            "p95_ms": 90.32285200009937,
+            "max_ms": 91.36863100138726
+          },
+          "drive/time/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 623.9292309965094,
+            "mean_ms": 29.710915761738544,
+            "p50_ms": 29.927064999355935,
+            "p95_ms": 63.57622199902835,
+            "max_ms": 69.80115800070053
+          },
+          "walk/distance/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 902.4612639950647,
+            "mean_ms": 9.024612639950647,
+            "p50_ms": 4.103110500182083,
+            "p95_ms": 32.37174914884231,
+            "max_ms": 87.24692199939454
+          },
+          "walk/distance/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 2631.5048649994424,
+            "mean_ms": 26.315048649994424,
+            "p50_ms": 15.212999998766463,
+            "p95_ms": 78.40162705060719,
+            "max_ms": 162.42787299961492
+          },
+          "walk/distance/B_closure/astar": {
+            "n": 100,
+            "total_ms": 873.7186559901602,
+            "mean_ms": 8.737186559901602,
+            "p50_ms": 2.9663695004273904,
+            "p95_ms": 30.0602721506948,
+            "max_ms": 96.18604400020558
+          },
+          "walk/distance/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 2600.984722001158,
+            "mean_ms": 26.00984722001158,
+            "p50_ms": 16.85492099932162,
+            "p95_ms": 78.12779280111499,
+            "max_ms": 110.46870700010913
+          },
+          "walk/distance/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 123.14902900288871,
+            "mean_ms": 5.864239476328033,
+            "p50_ms": 2.3721940015093423,
+            "p95_ms": 23.50308600034623,
+            "max_ms": 25.96092800013139
+          },
+          "walk/distance/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 472.03718200216827,
+            "mean_ms": 22.4779610477223,
+            "p50_ms": 18.481840001186356,
+            "p95_ms": 61.00110099941958,
+            "max_ms": 65.53518699911365
+          },
+          "walk/time/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 1220.4911490061932,
+            "mean_ms": 12.204911490061932,
+            "p50_ms": 4.358983000201988,
+            "p95_ms": 50.014430451028545,
+            "max_ms": 152.11317400098778
+          },
+          "walk/time/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 2562.612159994387,
+            "mean_ms": 25.626121599943872,
+            "p50_ms": 21.3480830007029,
+            "p95_ms": 71.33423120076257,
+            "max_ms": 183.94985200029623
+          },
+          "walk/time/B_closure/astar": {
+            "n": 100,
+            "total_ms": 1403.1544729914458,
+            "mean_ms": 14.031544729914458,
+            "p50_ms": 4.179928500889218,
+            "p95_ms": 61.01728640005602,
+            "max_ms": 182.06837300022016
+          },
+          "walk/time/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 2687.6647229946684,
+            "mean_ms": 26.876647229946684,
+            "p50_ms": 18.173998999372998,
+            "p95_ms": 83.19273029974283,
+            "max_ms": 155.93944900138013
+          },
+          "walk/time/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 175.77308300133154,
+            "mean_ms": 8.370146809587217,
+            "p50_ms": 5.598211999313207,
+            "p95_ms": 21.438677998958156,
+            "max_ms": 39.647363000767655
+          },
+          "walk/time/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 611.8713510040834,
+            "mean_ms": 29.136731000194448,
+            "p50_ms": 22.963979999985895,
+            "p95_ms": 71.56691800082626,
+            "max_ms": 107.03176300012274
+          }
+        }
+      },
+      "exact_route_and_threshold_semantic_match": true
+    },
+    {
+      "pair": 4,
+      "exploratory_concurrent_package_recheck": false,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "baseline": {
+        "variant": "baseline",
+        "pair": 4,
+        "case_count": 884,
+        "route_searches": 1768,
+        "semantic_sha256": "b01ec279422075ce5597308f08da638703558865764ae89fd38395a5abcfdebe",
+        "threshold_searches": 96,
+        "threshold_semantic_sha256": "523ccaad069c43dbfeb51df0b57e41a91dbd919bca2e9ec851d1604704d85ef6",
+        "route_timings": {
+          "n": 1768,
+          "total_ms": 24095.02898998835,
+          "mean_ms": 13.628410062210605,
+          "p50_ms": 5.689085999620147,
+          "p95_ms": 49.68587610001123,
+          "max_ms": 110.15404200043122
+        },
+        "threshold_timings": {
+          "n": 96,
+          "total_ms": 864.2864009980258,
+          "mean_ms": 9.002983343729435,
+          "p50_ms": 0.45771849909215234,
+          "p95_ms": 40.319792999980564,
+          "max_ms": 44.704305999403005
+        },
+        "groups": {
+          "drive/distance/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 594.2864189928514,
+            "mean_ms": 5.942864189928514,
+            "p50_ms": 2.1915770003033685,
+            "p95_ms": 19.372088201180294,
+            "max_ms": 92.70386200114444
+          },
+          "drive/distance/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 1545.0732569988759,
+            "mean_ms": 15.450732569988759,
+            "p50_ms": 10.579243000393035,
+            "p95_ms": 43.78092590004597,
+            "max_ms": 61.14826900011394
+          },
+          "drive/distance/B_closure/astar": {
+            "n": 100,
+            "total_ms": 578.4544619964436,
+            "mean_ms": 5.784544619964436,
+            "p50_ms": 2.2860945000502397,
+            "p95_ms": 23.641904949363365,
+            "max_ms": 60.20019400057208
+          },
+          "drive/distance/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 1628.594242998588,
+            "mean_ms": 16.28594242998588,
+            "p50_ms": 11.88010350051627,
+            "p95_ms": 46.83291499950428,
+            "max_ms": 65.30754500090552
+          },
+          "drive/distance/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 128.88766400283203,
+            "mean_ms": 6.1375078096586675,
+            "p50_ms": 3.3439649996580556,
+            "p95_ms": 22.9881489995023,
+            "max_ms": 25.47774000049685
+          },
+          "drive/distance/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 494.5241220011667,
+            "mean_ms": 23.54876771434127,
+            "p50_ms": 21.30376199966122,
+            "p95_ms": 51.26977500003704,
+            "max_ms": 110.15404200043122
+          },
+          "drive/time/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 1510.6732540025405,
+            "mean_ms": 15.106732540025405,
+            "p50_ms": 6.733117000294442,
+            "p95_ms": 62.62145245091233,
+            "max_ms": 78.5764010015555
+          },
+          "drive/time/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 1805.1872679934604,
+            "mean_ms": 18.051872679934604,
+            "p50_ms": 11.160239499986346,
+            "p95_ms": 50.299270748928386,
+            "max_ms": 76.91713299936964
+          },
+          "drive/time/B_closure/astar": {
+            "n": 100,
+            "total_ms": 1566.7159050008195,
+            "mean_ms": 15.667159050008195,
+            "p50_ms": 7.076411999150878,
+            "p95_ms": 57.811832901006696,
+            "max_ms": 77.03263300027174
+          },
+          "drive/time/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 1822.044022001137,
+            "mean_ms": 18.22044022001137,
+            "p50_ms": 11.698753500240855,
+            "p95_ms": 49.98611849960071,
+            "max_ms": 73.33834500059311
+          },
+          "drive/time/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 319.3585749959311,
+            "mean_ms": 15.207551190282434,
+            "p50_ms": 8.812201998807723,
+            "p95_ms": 51.249010999526945,
+            "max_ms": 64.54991400096333
+          },
+          "drive/time/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 429.5819719955034,
+            "mean_ms": 20.456284380738257,
+            "p50_ms": 17.15388599950529,
+            "p95_ms": 52.58331899858604,
+            "max_ms": 53.83472100038489
+          },
+          "walk/distance/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 678.1249520081474,
+            "mean_ms": 6.781249520081474,
+            "p50_ms": 2.7329955000823247,
+            "p95_ms": 25.990067199290927,
+            "max_ms": 75.5603939996945
+          },
+          "walk/distance/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 1726.2063110010786,
+            "mean_ms": 17.262063110010786,
+            "p50_ms": 12.58619300006103,
+            "p95_ms": 47.58232655030952,
+            "max_ms": 65.06821099901572
+          },
+          "walk/distance/B_closure/astar": {
+            "n": 100,
+            "total_ms": 621.3291769927309,
+            "mean_ms": 6.213291769927309,
+            "p50_ms": 2.572098500422726,
+            "p95_ms": 19.780217150764653,
+            "max_ms": 71.62219800011371
+          },
+          "walk/distance/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 1929.266199000267,
+            "mean_ms": 19.29266199000267,
+            "p50_ms": 15.377592500954052,
+            "p95_ms": 57.17293704929034,
+            "max_ms": 94.45373800008383
+          },
+          "walk/distance/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 105.01221399863425,
+            "mean_ms": 5.000581618982584,
+            "p50_ms": 3.6964209994039265,
+            "p95_ms": 14.839876999758417,
+            "max_ms": 27.07495399954496
+          },
+          "walk/distance/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 403.7773640011437,
+            "mean_ms": 19.227493523863988,
+            "p50_ms": 16.568184000789188,
+            "p95_ms": 44.232005000594654,
+            "max_ms": 52.33341100029065
+          },
+          "walk/time/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 866.3174289958988,
+            "mean_ms": 8.663174289958988,
+            "p50_ms": 3.4261359987795004,
+            "p95_ms": 31.71264374923334,
+            "max_ms": 73.89252199936891
+          },
+          "walk/time/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 1974.7784880091785,
+            "mean_ms": 19.747784880091785,
+            "p50_ms": 14.699668500725238,
+            "p95_ms": 51.53343780029899,
+            "max_ms": 68.47086400011904
+          },
+          "walk/time/B_closure/astar": {
+            "n": 100,
+            "total_ms": 803.5980040058348,
+            "mean_ms": 8.035980040058348,
+            "p50_ms": 3.71243050085468,
+            "p95_ms": 29.880684699946862,
+            "max_ms": 74.6568849990581
+          },
+          "walk/time/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 1989.248604997556,
+            "mean_ms": 19.89248604997556,
+            "p50_ms": 15.382069000224874,
+            "p95_ms": 51.85122170105387,
+            "max_ms": 75.75758600069094
+          },
+          "walk/time/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 131.68539799880818,
+            "mean_ms": 6.270733238038485,
+            "p50_ms": 3.5410950004006736,
+            "p95_ms": 15.922040000077686,
+            "max_ms": 31.188241999188904
+          },
+          "walk/time/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 442.30368599892245,
+            "mean_ms": 21.062080285662972,
+            "p50_ms": 18.267852999997558,
+            "p95_ms": 59.692696000638534,
+            "max_ms": 67.61924500096939
+          }
+        }
+      },
+      "candidate": {
+        "variant": "candidate",
+        "pair": 4,
+        "case_count": 884,
+        "route_searches": 1768,
+        "semantic_sha256": "b01ec279422075ce5597308f08da638703558865764ae89fd38395a5abcfdebe",
+        "threshold_searches": 96,
+        "threshold_semantic_sha256": "523ccaad069c43dbfeb51df0b57e41a91dbd919bca2e9ec851d1604704d85ef6",
+        "route_timings": {
+          "n": 1768,
+          "total_ms": 18508.247979982116,
+          "mean_ms": 10.468466052026084,
+          "p50_ms": 4.555694500595564,
+          "p95_ms": 37.933627200709424,
+          "max_ms": 93.0334929998935
+        },
+        "threshold_timings": {
+          "n": 96,
+          "total_ms": 645.5941629992594,
+          "mean_ms": 6.724939197908952,
+          "p50_ms": 0.22784500106354244,
+          "p95_ms": 31.09304175040961,
+          "max_ms": 45.14214800110494
+        },
+        "groups": {
+          "drive/distance/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 454.6300980109663,
+            "mean_ms": 4.546300980109663,
+            "p50_ms": 1.7057325003406731,
+            "p95_ms": 18.2247867503065,
+            "max_ms": 40.74862199922791
+          },
+          "drive/distance/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 1236.4651989973936,
+            "mean_ms": 12.364651989973936,
+            "p50_ms": 8.206179999433516,
+            "p95_ms": 36.873869549708616,
+            "max_ms": 93.0334929998935
+          },
+          "drive/distance/B_closure/astar": {
+            "n": 100,
+            "total_ms": 440.94133699763916,
+            "mean_ms": 4.4094133699763916,
+            "p50_ms": 2.0593505005308543,
+            "p95_ms": 13.679655249688949,
+            "max_ms": 57.27612299961038
+          },
+          "drive/distance/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 1195.2721889992972,
+            "mean_ms": 11.952721889992972,
+            "p50_ms": 8.171361499989871,
+            "p95_ms": 32.73684370024057,
+            "max_ms": 63.02752800002054
+          },
+          "drive/distance/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 98.06176999882155,
+            "mean_ms": 4.669608095181978,
+            "p50_ms": 2.595318999738083,
+            "p95_ms": 16.249184000116657,
+            "max_ms": 16.662945999996737
+          },
+          "drive/distance/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 318.7154249972082,
+            "mean_ms": 15.176924999867056,
+            "p50_ms": 14.420634999623871,
+            "p95_ms": 27.128400999572477,
+            "max_ms": 30.564877999495366
+          },
+          "drive/time/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 1201.192184993488,
+            "mean_ms": 12.011921849934879,
+            "p50_ms": 5.007101500268618,
+            "p95_ms": 42.72306715047307,
+            "max_ms": 76.00873600131308
+          },
+          "drive/time/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 1363.9545319947501,
+            "mean_ms": 13.639545319947501,
+            "p50_ms": 8.761144000345666,
+            "p95_ms": 40.95229364920669,
+            "max_ms": 48.35822699897108
+          },
+          "drive/time/B_closure/astar": {
+            "n": 100,
+            "total_ms": 1170.2512060073786,
+            "mean_ms": 11.702512060073786,
+            "p50_ms": 5.812612501358672,
+            "p95_ms": 42.65665125039959,
+            "max_ms": 49.79792799895222
+          },
+          "drive/time/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 1404.5421759856254,
+            "mean_ms": 14.045421759856254,
+            "p50_ms": 8.467418999316578,
+            "p95_ms": 39.691630950164836,
+            "max_ms": 48.51118099941232
+          },
+          "drive/time/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 277.9124629960279,
+            "mean_ms": 13.233926809334662,
+            "p50_ms": 6.143374999737716,
+            "p95_ms": 47.49670599994715,
+            "max_ms": 65.27626299975964
+          },
+          "drive/time/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 334.25790200453775,
+            "mean_ms": 15.917042952597036,
+            "p50_ms": 12.581412000145065,
+            "p95_ms": 45.636789000127465,
+            "max_ms": 51.48748800093017
+          },
+          "walk/distance/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 516.2002959932579,
+            "mean_ms": 5.162002959932579,
+            "p50_ms": 1.9035280001844512,
+            "p95_ms": 16.509877798762318,
+            "max_ms": 63.699448999614106
+          },
+          "walk/distance/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 1435.2600479996909,
+            "mean_ms": 14.352600479996909,
+            "p50_ms": 9.8265189999438,
+            "p95_ms": 36.644896599955246,
+            "max_ms": 50.545054000394884
+          },
+          "walk/distance/B_closure/astar": {
+            "n": 100,
+            "total_ms": 510.6138019982609,
+            "mean_ms": 5.106138019982609,
+            "p50_ms": 2.0320345001891837,
+            "p95_ms": 19.723608551248617,
+            "max_ms": 53.36912799975835
+          },
+          "walk/distance/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 1394.5825480113854,
+            "mean_ms": 13.945825480113854,
+            "p50_ms": 9.20989350106538,
+            "p95_ms": 40.61315214876231,
+            "max_ms": 49.89865500101587
+          },
+          "walk/distance/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 90.28137199857156,
+            "mean_ms": 4.299112952312932,
+            "p50_ms": 2.0651989998441422,
+            "p95_ms": 17.317892001301516,
+            "max_ms": 21.68960199924186
+          },
+          "walk/distance/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 302.67685299986624,
+            "mean_ms": 14.413183476184107,
+            "p50_ms": 17.130016998635256,
+            "p95_ms": 39.19816699999501,
+            "max_ms": 45.2944850003405
+          },
+          "walk/time/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 663.413947000663,
+            "mean_ms": 6.63413947000663,
+            "p50_ms": 3.0672105003759498,
+            "p95_ms": 23.770839550343226,
+            "max_ms": 68.68137600031332
+          },
+          "walk/time/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 1562.778329001958,
+            "mean_ms": 15.627783290019579,
+            "p50_ms": 11.433983500864997,
+            "p95_ms": 46.46913314991252,
+            "max_ms": 73.35027100089064
+          },
+          "walk/time/B_closure/astar": {
+            "n": 100,
+            "total_ms": 672.8529499996512,
+            "mean_ms": 6.728529499996512,
+            "p50_ms": 2.741007999247813,
+            "p95_ms": 32.42192129982868,
+            "max_ms": 60.63079200066568
+          },
+          "walk/time/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 1468.3016069939185,
+            "mean_ms": 14.683016069939185,
+            "p50_ms": 11.198902500836994,
+            "p95_ms": 37.42236674961532,
+            "max_ms": 72.09871499981091
+          },
+          "walk/time/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 94.63440099898435,
+            "mean_ms": 4.506400047570684,
+            "p50_ms": 2.5851159989542793,
+            "p95_ms": 11.521665999680408,
+            "max_ms": 20.101054000406293
+          },
+          "walk/time/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 300.45534500277427,
+            "mean_ms": 14.307397381084488,
+            "p50_ms": 13.082871999358758,
+            "p95_ms": 35.52667499934614,
+            "max_ms": 36.35163500075578
+          }
+        }
+      },
+      "exact_route_and_threshold_semantic_match": true
+    },
+    {
+      "pair": 5,
+      "exploratory_concurrent_package_recheck": false,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "variant": "baseline",
+        "pair": 5,
+        "case_count": 884,
+        "route_searches": 1768,
+        "semantic_sha256": "ca0faf3b3a4032a64111dba324c6200f5003ffad57daa3d4b0976fb110cfb151",
+        "threshold_searches": 96,
+        "threshold_semantic_sha256": "523ccaad069c43dbfeb51df0b57e41a91dbd919bca2e9ec851d1604704d85ef6",
+        "route_timings": {
+          "n": 1768,
+          "total_ms": 26489.204290028283,
+          "mean_ms": 14.982581612006948,
+          "p50_ms": 6.446753501222702,
+          "p95_ms": 56.068946050618244,
+          "max_ms": 221.96319400063658
+        },
+        "threshold_timings": {
+          "n": 96,
+          "total_ms": 1038.8772529895505,
+          "mean_ms": 10.821638051974483,
+          "p50_ms": 0.44158849959785584,
+          "p95_ms": 48.83121074954033,
+          "max_ms": 57.49819999982719
+        },
+        "groups": {
+          "drive/distance/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 591.4886910049972,
+            "mean_ms": 5.914886910049972,
+            "p50_ms": 2.089843499561539,
+            "p95_ms": 18.329636051294056,
+            "max_ms": 62.16399100048875
+          },
+          "drive/distance/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 1739.0402040146,
+            "mean_ms": 17.390402040146,
+            "p50_ms": 10.627529500197852,
+            "p95_ms": 47.67776295057044,
+            "max_ms": 124.86027100021602
+          },
+          "drive/distance/B_closure/astar": {
+            "n": 100,
+            "total_ms": 696.335659995384,
+            "mean_ms": 6.9633565999538405,
+            "p50_ms": 2.8148339997642324,
+            "p95_ms": 26.85904574973392,
+            "max_ms": 65.63687000016216
+          },
+          "drive/distance/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 1725.6268559904129,
+            "mean_ms": 17.25626855990413,
+            "p50_ms": 11.949129499953415,
+            "p95_ms": 48.24487305077127,
+            "max_ms": 70.9029030003876
+          },
+          "drive/distance/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 326.3355339968257,
+            "mean_ms": 15.539787333182176,
+            "p50_ms": 4.22297299883212,
+            "p95_ms": 74.28892099960649,
+            "max_ms": 153.00152499912656
+          },
+          "drive/distance/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 407.0679129963537,
+            "mean_ms": 19.3841863331597,
+            "p50_ms": 21.250411000437452,
+            "p95_ms": 39.7493279997434,
+            "max_ms": 42.081648998646415
+          },
+          "drive/time/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 1661.1790109982394,
+            "mean_ms": 16.611790109982394,
+            "p50_ms": 7.6475894993564,
+            "p95_ms": 63.81903360006618,
+            "max_ms": 86.77357499982463
+          },
+          "drive/time/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 1884.6863380022114,
+            "mean_ms": 18.846863380022114,
+            "p50_ms": 13.521398000193585,
+            "p95_ms": 57.450860400149395,
+            "max_ms": 75.58092699946428
+          },
+          "drive/time/B_closure/astar": {
+            "n": 100,
+            "total_ms": 1691.5714360056882,
+            "mean_ms": 16.91571436005688,
+            "p50_ms": 7.314988500183972,
+            "p95_ms": 66.95844455070981,
+            "max_ms": 143.4266080013913
+          },
+          "drive/time/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 2030.532435997884,
+            "mean_ms": 20.30532435997884,
+            "p50_ms": 12.40698099900328,
+            "p95_ms": 56.75858719923781,
+            "max_ms": 100.66018399993482
+          },
+          "drive/time/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 382.39784900360974,
+            "mean_ms": 18.209421381124272,
+            "p50_ms": 7.499061999624246,
+            "p95_ms": 75.5819669993798,
+            "max_ms": 78.70686699970975
+          },
+          "drive/time/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 456.1761490022036,
+            "mean_ms": 21.722673762009695,
+            "p50_ms": 19.367969000086305,
+            "p95_ms": 59.19860700123536,
+            "max_ms": 59.23815700043633
+          },
+          "walk/distance/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 713.2108759942639,
+            "mean_ms": 7.132108759942639,
+            "p50_ms": 2.7937430004385533,
+            "p95_ms": 23.730500749570638,
+            "max_ms": 92.05065999958606
+          },
+          "walk/distance/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 1955.1110319971485,
+            "mean_ms": 19.551110319971485,
+            "p50_ms": 13.68817399998079,
+            "p95_ms": 56.93736069961233,
+            "max_ms": 67.82138600101462
+          },
+          "walk/distance/B_closure/astar": {
+            "n": 100,
+            "total_ms": 762.7597229966341,
+            "mean_ms": 7.627597229966341,
+            "p50_ms": 2.68471500112355,
+            "p95_ms": 20.14611150061681,
+            "max_ms": 103.23538099873986
+          },
+          "walk/distance/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 1970.2591270197445,
+            "mean_ms": 19.702591270197445,
+            "p50_ms": 13.369946500461083,
+            "p95_ms": 51.00421650113276,
+            "max_ms": 78.60352600073384
+          },
+          "walk/distance/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 116.61746600475453,
+            "mean_ms": 5.553212666893073,
+            "p50_ms": 3.7157189999561524,
+            "p95_ms": 13.860623999789823,
+            "max_ms": 29.38399900085642
+          },
+          "walk/distance/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 425.00598799597356,
+            "mean_ms": 20.238380380760645,
+            "p50_ms": 15.443102000062936,
+            "p95_ms": 46.43533299895353,
+            "max_ms": 66.97946499843965
+          },
+          "walk/time/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 912.5890739978786,
+            "mean_ms": 9.125890739978786,
+            "p50_ms": 3.5908149993701954,
+            "p95_ms": 38.484435800819476,
+            "max_ms": 86.68426400072349
+          },
+          "walk/time/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 2102.441267004906,
+            "mean_ms": 21.02441267004906,
+            "p50_ms": 15.926484499686921,
+            "p95_ms": 54.51402564985983,
+            "max_ms": 64.50947399935103
+          },
+          "walk/time/B_closure/astar": {
+            "n": 100,
+            "total_ms": 922.2794490069646,
+            "mean_ms": 9.222794490069646,
+            "p50_ms": 3.5432035010671825,
+            "p95_ms": 34.95448209860115,
+            "max_ms": 81.22778700089839
+          },
+          "walk/time/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 2425.3891999906045,
+            "mean_ms": 24.253891999906045,
+            "p50_ms": 15.147812499890279,
+            "p95_ms": 63.65200540103613,
+            "max_ms": 221.96319400063658
+          },
+          "walk/time/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 151.14478100622364,
+            "mean_ms": 7.197370524105888,
+            "p50_ms": 6.341421001707204,
+            "p95_ms": 23.497416001191596,
+            "max_ms": 24.035169999478967
+          },
+          "walk/time/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 439.95823000477685,
+            "mean_ms": 20.950391904989374,
+            "p50_ms": 24.017824000111432,
+            "p95_ms": 46.84636599995429,
+            "max_ms": 67.83337100023346
+          }
+        }
+      },
+      "candidate": {
+        "variant": "candidate",
+        "pair": 5,
+        "case_count": 884,
+        "route_searches": 1768,
+        "semantic_sha256": "ca0faf3b3a4032a64111dba324c6200f5003ffad57daa3d4b0976fb110cfb151",
+        "threshold_searches": 96,
+        "threshold_semantic_sha256": "523ccaad069c43dbfeb51df0b57e41a91dbd919bca2e9ec851d1604704d85ef6",
+        "route_timings": {
+          "n": 1768,
+          "total_ms": 25216.947041013555,
+          "mean_ms": 14.262979095595902,
+          "p50_ms": 5.9017745006713085,
+          "p95_ms": 53.36081450095655,
+          "max_ms": 130.1889320002374
+        },
+        "threshold_timings": {
+          "n": 96,
+          "total_ms": 788.2858460034186,
+          "mean_ms": 8.211310895868943,
+          "p50_ms": 0.24787099937384482,
+          "p95_ms": 34.986079500413325,
+          "max_ms": 61.65402400074527
+        },
+        "groups": {
+          "drive/distance/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 651.3572669919085,
+            "mean_ms": 6.5135726699190855,
+            "p50_ms": 2.400995999778388,
+            "p95_ms": 22.266228350963498,
+            "max_ms": 115.31826600003114
+          },
+          "drive/distance/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 1594.0076510014478,
+            "mean_ms": 15.940076510014478,
+            "p50_ms": 10.352934000366076,
+            "p95_ms": 52.11746204940937,
+            "max_ms": 67.23334700109262
+          },
+          "drive/distance/B_closure/astar": {
+            "n": 100,
+            "total_ms": 562.6445630041417,
+            "mean_ms": 5.626445630041417,
+            "p50_ms": 2.7576214997679926,
+            "p95_ms": 18.461750850292436,
+            "max_ms": 67.8584340002999
+          },
+          "drive/distance/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 1587.6242310096131,
+            "mean_ms": 15.876242310096131,
+            "p50_ms": 10.20926699948177,
+            "p95_ms": 39.65876785050565,
+            "max_ms": 122.92673400042986
+          },
+          "drive/distance/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 183.58468700353114,
+            "mean_ms": 8.742127952549103,
+            "p50_ms": 3.347673000462237,
+            "p95_ms": 14.431229999900097,
+            "max_ms": 94.22387099948537
+          },
+          "drive/distance/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 444.2218869990029,
+            "mean_ms": 21.153423190428708,
+            "p50_ms": 19.7095960011211,
+            "p95_ms": 48.66349600160902,
+            "max_ms": 84.34684500025469
+          },
+          "drive/time/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 1665.6808020034077,
+            "mean_ms": 16.656808020034077,
+            "p50_ms": 6.311959499726072,
+            "p95_ms": 66.85297455014734,
+            "max_ms": 113.75340000085998
+          },
+          "drive/time/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 1762.8555099963705,
+            "mean_ms": 17.628555099963705,
+            "p50_ms": 10.708522000641096,
+            "p95_ms": 49.0213369500452,
+            "max_ms": 66.14767800056143
+          },
+          "drive/time/B_closure/astar": {
+            "n": 100,
+            "total_ms": 1826.9503270130372,
+            "mean_ms": 18.26950327013037,
+            "p50_ms": 6.986214999415097,
+            "p95_ms": 76.76858215099854,
+            "max_ms": 116.75459700018109
+          },
+          "drive/time/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 1853.5065109972493,
+            "mean_ms": 18.535065109972493,
+            "p50_ms": 11.228761499296525,
+            "p95_ms": 54.62143819868288,
+            "max_ms": 70.6505339985597
+          },
+          "drive/time/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 403.1043389986735,
+            "mean_ms": 19.195444714222546,
+            "p50_ms": 9.83311500021955,
+            "p95_ms": 71.65736900060438,
+            "max_ms": 97.2347320002882
+          },
+          "drive/time/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 433.69394699948316,
+            "mean_ms": 20.6520927142611,
+            "p50_ms": 14.226785000573727,
+            "p95_ms": 55.461071999161504,
+            "max_ms": 70.69991400021536
+          },
+          "walk/distance/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 682.4097040007473,
+            "mean_ms": 6.824097040007473,
+            "p50_ms": 2.9590679996545077,
+            "p95_ms": 24.62913675080924,
+            "max_ms": 72.14425800157187
+          },
+          "walk/distance/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 1879.4326930001262,
+            "mean_ms": 18.79432693000126,
+            "p50_ms": 12.364819499453006,
+            "p95_ms": 54.916583099839045,
+            "max_ms": 93.263554999794
+          },
+          "walk/distance/B_closure/astar": {
+            "n": 100,
+            "total_ms": 649.1923490011686,
+            "mean_ms": 6.491923490011686,
+            "p50_ms": 2.4522200001229066,
+            "p95_ms": 24.49950875061404,
+            "max_ms": 70.31622000067728
+          },
+          "walk/distance/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 1791.6277249951236,
+            "mean_ms": 17.916277249951236,
+            "p50_ms": 12.351343500085932,
+            "p95_ms": 54.632689250775,
+            "max_ms": 85.75846399980946
+          },
+          "walk/distance/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 118.60873900150182,
+            "mean_ms": 5.648035190547706,
+            "p50_ms": 3.7907340010860935,
+            "p95_ms": 19.8535660001653,
+            "max_ms": 22.472026001196355
+          },
+          "walk/distance/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 426.7982250021305,
+            "mean_ms": 20.32372500010145,
+            "p50_ms": 15.91137300056289,
+            "p95_ms": 53.9917370006151,
+            "max_ms": 56.79314299959515
+          },
+          "walk/time/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 964.5005699949252,
+            "mean_ms": 9.645005699949252,
+            "p50_ms": 4.095244999916758,
+            "p95_ms": 39.75000004929825,
+            "max_ms": 130.1889320002374
+          },
+          "walk/time/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 1986.1793389991362,
+            "mean_ms": 19.861793389991362,
+            "p50_ms": 15.00664949981001,
+            "p95_ms": 51.90095360030681,
+            "max_ms": 100.37851599918213
+          },
+          "walk/time/B_closure/astar": {
+            "n": 100,
+            "total_ms": 884.5698709992575,
+            "mean_ms": 8.845698709992575,
+            "p50_ms": 2.9993640000611776,
+            "p95_ms": 29.807445899859882,
+            "max_ms": 88.05108299929998
+          },
+          "walk/time/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 2279.8249350107653,
+            "mean_ms": 22.798249350107653,
+            "p50_ms": 15.355227000327432,
+            "p95_ms": 68.82039779957265,
+            "max_ms": 118.73779199959245
+          },
+          "walk/time/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 147.6813739991485,
+            "mean_ms": 7.032446380911833,
+            "p50_ms": 3.1499720007559517,
+            "p95_ms": 14.373281999723986,
+            "max_ms": 48.501846000363
+          },
+          "walk/time/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 436.88979499165725,
+            "mean_ms": 20.80427595198368,
+            "p50_ms": 21.642411000357242,
+            "p95_ms": 59.294388000125764,
+            "max_ms": 66.47449699994468
+          }
+        }
+      },
+      "exact_route_and_threshold_semantic_match": true
+    },
+    {
+      "pair": 6,
+      "exploratory_concurrent_package_recheck": false,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "baseline": {
+        "variant": "baseline",
+        "pair": 6,
+        "case_count": 884,
+        "route_searches": 1768,
+        "semantic_sha256": "2b7ac0ce7fbb329b088959bb82b075850848b968107e08f2742f158ddc07556f",
+        "threshold_searches": 96,
+        "threshold_semantic_sha256": "523ccaad069c43dbfeb51df0b57e41a91dbd919bca2e9ec851d1604704d85ef6",
+        "route_timings": {
+          "n": 1768,
+          "total_ms": 28687.475275979523,
+          "mean_ms": 16.22594755428706,
+          "p50_ms": 6.623980500080506,
+          "p95_ms": 61.64000600065256,
+          "max_ms": 130.17623799896683
+        },
+        "threshold_timings": {
+          "n": 96,
+          "total_ms": 988.3121559978463,
+          "mean_ms": 10.294918291644231,
+          "p50_ms": 0.28155650034022983,
+          "p95_ms": 46.23930474963345,
+          "max_ms": 59.05038999844692
+        },
+        "groups": {
+          "drive/distance/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 676.9044489992666,
+            "mean_ms": 6.769044489992666,
+            "p50_ms": 2.646474000357557,
+            "p95_ms": 26.616632799959913,
+            "max_ms": 86.02279800106771
+          },
+          "drive/distance/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 1877.085181986331,
+            "mean_ms": 18.77085181986331,
+            "p50_ms": 12.339047999375907,
+            "p95_ms": 52.4651280499711,
+            "max_ms": 88.28951100076665
+          },
+          "drive/distance/B_closure/astar": {
+            "n": 100,
+            "total_ms": 770.6687780009815,
+            "mean_ms": 7.7066877800098155,
+            "p50_ms": 2.420857999823056,
+            "p95_ms": 28.041290400051356,
+            "max_ms": 96.78104200065718
+          },
+          "drive/distance/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 1873.2323399890447,
+            "mean_ms": 18.732323399890447,
+            "p50_ms": 10.60829099969851,
+            "p95_ms": 60.91679915034546,
+            "max_ms": 82.48277100028645
+          },
+          "drive/distance/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 136.78845899812586,
+            "mean_ms": 6.513736142767899,
+            "p50_ms": 4.611988000760903,
+            "p95_ms": 18.20644200051902,
+            "max_ms": 27.53910100000212
+          },
+          "drive/distance/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 513.0040049971285,
+            "mean_ms": 24.428762142720405,
+            "p50_ms": 27.445328998510377,
+            "p95_ms": 48.09969599955366,
+            "max_ms": 51.22672800098371
+          },
+          "drive/time/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 1834.03450699916,
+            "mean_ms": 18.3403450699916,
+            "p50_ms": 8.759003999330162,
+            "p95_ms": 68.44018745005087,
+            "max_ms": 89.93114799886825
+          },
+          "drive/time/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 2189.7041329957574,
+            "mean_ms": 21.897041329957574,
+            "p50_ms": 12.4082524998812,
+            "p95_ms": 69.76093200073592,
+            "max_ms": 99.95616600099311
+          },
+          "drive/time/B_closure/astar": {
+            "n": 100,
+            "total_ms": 1900.5785520093923,
+            "mean_ms": 19.005785520093923,
+            "p50_ms": 8.046307000768138,
+            "p95_ms": 73.78946980034016,
+            "max_ms": 105.9667810004612
+          },
+          "drive/time/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 2292.763608003952,
+            "mean_ms": 22.92763608003952,
+            "p50_ms": 13.01027050067205,
+            "p95_ms": 71.72999385065849,
+            "max_ms": 94.90018599899486
+          },
+          "drive/time/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 510.6908619982278,
+            "mean_ms": 24.318612476106086,
+            "p50_ms": 12.144127998908516,
+            "p95_ms": 95.59561999958532,
+            "max_ms": 119.06358799933514
+          },
+          "drive/time/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 511.8184610018943,
+            "mean_ms": 24.37230766675687,
+            "p50_ms": 18.10178399864526,
+            "p95_ms": 53.73147099999187,
+            "max_ms": 104.6177930002159
+          },
+          "walk/distance/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 765.0279269946623,
+            "mean_ms": 7.650279269946623,
+            "p50_ms": 2.7999620006085024,
+            "p95_ms": 25.180018000264663,
+            "max_ms": 110.35581000032835
+          },
+          "walk/distance/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 2146.5035529981833,
+            "mean_ms": 21.465035529981833,
+            "p50_ms": 15.37284450023435,
+            "p95_ms": 61.23473364941673,
+            "max_ms": 95.66868500041892
+          },
+          "walk/distance/B_closure/astar": {
+            "n": 100,
+            "total_ms": 753.2175400010601,
+            "mean_ms": 7.532175400010601,
+            "p50_ms": 2.504799500457011,
+            "p95_ms": 23.33058160083965,
+            "max_ms": 103.38827499981562
+          },
+          "walk/distance/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 2143.543417994806,
+            "mean_ms": 21.43543417994806,
+            "p50_ms": 15.4409474989734,
+            "p95_ms": 66.98009319889024,
+            "max_ms": 111.42148599901702
+          },
+          "walk/distance/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 129.06850099898293,
+            "mean_ms": 6.146119095189663,
+            "p50_ms": 3.8795470009063138,
+            "p95_ms": 20.66841200030467,
+            "max_ms": 22.5036519987043
+          },
+          "walk/distance/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 403.1459559992072,
+            "mean_ms": 19.197426476152724,
+            "p50_ms": 16.818459998830804,
+            "p95_ms": 58.65491500117059,
+            "max_ms": 65.37536699943303
+          },
+          "walk/time/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 983.4791160064924,
+            "mean_ms": 9.834791160064924,
+            "p50_ms": 4.010447999462485,
+            "p95_ms": 30.1530942501813,
+            "max_ms": 130.17623799896683
+          },
+          "walk/time/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 2265.2417059980507,
+            "mean_ms": 22.652417059980507,
+            "p50_ms": 14.569490000212681,
+            "p95_ms": 67.53702944961331,
+            "max_ms": 76.23679599964817
+          },
+          "walk/time/B_closure/astar": {
+            "n": 100,
+            "total_ms": 1023.0416609974782,
+            "mean_ms": 10.230416609974782,
+            "p50_ms": 4.497934499340772,
+            "p95_ms": 37.39091785037089,
+            "max_ms": 115.61540000002424
+          },
+          "walk/time/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 2338.973228010218,
+            "mean_ms": 23.38973228010218,
+            "p50_ms": 18.370388000221283,
+            "p95_ms": 73.75474035115985,
+            "max_ms": 103.48557799989067
+          },
+          "walk/time/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 154.12857099545363,
+            "mean_ms": 7.339455761688268,
+            "p50_ms": 4.087632998562185,
+            "p95_ms": 19.93125599983614,
+            "max_ms": 29.537397998865345
+          },
+          "walk/time/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 494.8307630056661,
+            "mean_ms": 23.56336966693648,
+            "p50_ms": 25.226061001376365,
+            "p95_ms": 53.305000999898766,
+            "max_ms": 98.81806799967308
+          }
+        }
+      },
+      "candidate": {
+        "variant": "candidate",
+        "pair": 6,
+        "case_count": 884,
+        "route_searches": 1768,
+        "semantic_sha256": "2b7ac0ce7fbb329b088959bb82b075850848b968107e08f2742f158ddc07556f",
+        "threshold_searches": 96,
+        "threshold_semantic_sha256": "523ccaad069c43dbfeb51df0b57e41a91dbd919bca2e9ec851d1604704d85ef6",
+        "route_timings": {
+          "n": 1768,
+          "total_ms": 20424.025155947675,
+          "mean_ms": 11.552050427572214,
+          "p50_ms": 4.943019000165805,
+          "p95_ms": 40.99463454995202,
+          "max_ms": 171.8791199982661
+        },
+        "threshold_timings": {
+          "n": 96,
+          "total_ms": 774.5375289960066,
+          "mean_ms": 8.06809926037507,
+          "p50_ms": 0.2743759996519657,
+          "p95_ms": 35.43440599923997,
+          "max_ms": 43.232775999058504
+        },
+        "groups": {
+          "drive/distance/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 490.4769720014883,
+            "mean_ms": 4.904769720014883,
+            "p50_ms": 1.9154619994878885,
+            "p95_ms": 17.191971150350582,
+            "max_ms": 48.71147800076869
+          },
+          "drive/distance/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 1258.4177419903426,
+            "mean_ms": 12.584177419903426,
+            "p50_ms": 8.761549000155355,
+            "p95_ms": 34.60314444919277,
+            "max_ms": 40.21345499859308
+          },
+          "drive/distance/B_closure/astar": {
+            "n": 100,
+            "total_ms": 516.1080849975406,
+            "mean_ms": 5.161080849975406,
+            "p50_ms": 1.760771999215649,
+            "p95_ms": 17.789408250064294,
+            "max_ms": 67.8713550005341
+          },
+          "drive/distance/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 1274.350953004614,
+            "mean_ms": 12.74350953004614,
+            "p50_ms": 8.316602000377316,
+            "p95_ms": 35.25054204974367,
+            "max_ms": 72.30270800027938
+          },
+          "drive/distance/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 138.989679995575,
+            "mean_ms": 6.618556190265475,
+            "p50_ms": 3.5974599995824974,
+            "p95_ms": 30.412649999561836,
+            "max_ms": 33.98513600041042
+          },
+          "drive/distance/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 324.9552199995378,
+            "mean_ms": 15.474058095216085,
+            "p50_ms": 15.89696399969398,
+            "p95_ms": 30.128575001072022,
+            "max_ms": 31.21047999957227
+          },
+          "drive/time/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 1389.8357649868558,
+            "mean_ms": 13.898357649868558,
+            "p50_ms": 5.96773600045708,
+            "p95_ms": 52.20664075050081,
+            "max_ms": 99.67146199960553
+          },
+          "drive/time/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 1459.6312069934356,
+            "mean_ms": 14.596312069934356,
+            "p50_ms": 7.4528904997350764,
+            "p95_ms": 47.048253800312516,
+            "max_ms": 61.02291699971829
+          },
+          "drive/time/B_closure/astar": {
+            "n": 100,
+            "total_ms": 1451.3804800008074,
+            "mean_ms": 14.513804800008074,
+            "p50_ms": 5.096526499073661,
+            "p95_ms": 57.37848744920484,
+            "max_ms": 171.8791199982661
+          },
+          "drive/time/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 1425.6063460070436,
+            "mean_ms": 14.256063460070436,
+            "p50_ms": 9.072814499631932,
+            "p95_ms": 44.832327700623864,
+            "max_ms": 52.77142400154844
+          },
+          "drive/time/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 365.9317249966989,
+            "mean_ms": 17.425320237938042,
+            "p50_ms": 9.371838999868487,
+            "p95_ms": 53.48183199930645,
+            "max_ms": 129.55193999914627
+          },
+          "drive/time/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 320.13864899818145,
+            "mean_ms": 15.244697571341973,
+            "p50_ms": 12.707963000138989,
+            "p95_ms": 39.69799399965268,
+            "max_ms": 44.8707209998247
+          },
+          "walk/distance/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 513.5651959953975,
+            "mean_ms": 5.135651959953975,
+            "p50_ms": 2.112690999638289,
+            "p95_ms": 16.80363885006954,
+            "max_ms": 63.03326299894252
+          },
+          "walk/distance/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 1596.8402989892638,
+            "mean_ms": 15.968402989892638,
+            "p50_ms": 10.111008499734453,
+            "p95_ms": 46.641038749930885,
+            "max_ms": 127.99528199866472
+          },
+          "walk/distance/B_closure/astar": {
+            "n": 100,
+            "total_ms": 577.5981380047597,
+            "mean_ms": 5.775981380047597,
+            "p50_ms": 2.4082509999061585,
+            "p95_ms": 18.64701015001628,
+            "max_ms": 84.22294999945734
+          },
+          "walk/distance/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 1671.2363229980838,
+            "mean_ms": 16.712363229980838,
+            "p50_ms": 11.872691999997187,
+            "p95_ms": 51.97515895142715,
+            "max_ms": 92.74179299973184
+          },
+          "walk/distance/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 87.5270830001682,
+            "mean_ms": 4.167956333341343,
+            "p50_ms": 3.7025990004622145,
+            "p95_ms": 9.332027999334969,
+            "max_ms": 18.81210999999894
+          },
+          "walk/distance/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 313.60084399602783,
+            "mean_ms": 14.933373523620373,
+            "p50_ms": 12.298788000407512,
+            "p95_ms": 32.34093699938967,
+            "max_ms": 60.71075900035794
+          },
+          "walk/time/A_baseline/astar": {
+            "n": 100,
+            "total_ms": 689.7713029902661,
+            "mean_ms": 6.897713029902661,
+            "p50_ms": 2.9673349990844144,
+            "p95_ms": 23.89175559919749,
+            "max_ms": 75.38914699944144
+          },
+          "walk/time/A_baseline/dijkstra": {
+            "n": 100,
+            "total_ms": 1633.2106220143032,
+            "mean_ms": 16.332106220143032,
+            "p50_ms": 11.807065000539296,
+            "p95_ms": 45.235671350110344,
+            "max_ms": 70.87557399972866
+          },
+          "walk/time/B_closure/astar": {
+            "n": 100,
+            "total_ms": 724.2149540015816,
+            "mean_ms": 7.2421495400158165,
+            "p50_ms": 2.7476374998514075,
+            "p95_ms": 29.886220349908392,
+            "max_ms": 68.46213200151396
+          },
+          "walk/time/B_closure/dijkstra": {
+            "n": 100,
+            "total_ms": 1741.6348659826326,
+            "mean_ms": 17.416348659826326,
+            "p50_ms": 13.231433500550338,
+            "p95_ms": 41.37410959992847,
+            "max_ms": 113.91856099908182
+          },
+          "walk/time/E_directed_and_damage/astar": {
+            "n": 21,
+            "total_ms": 133.43256700136408,
+            "mean_ms": 6.353931761969718,
+            "p50_ms": 3.862692001348478,
+            "p95_ms": 22.820363999926485,
+            "max_ms": 31.353496000519954
+          },
+          "walk/time/E_directed_and_damage/dijkstra": {
+            "n": 21,
+            "total_ms": 325.570137001705,
+            "mean_ms": 15.503339857224049,
+            "p50_ms": 14.302408999355976,
+            "p95_ms": 40.73011599939491,
+            "max_ms": 45.654491001187125
+          }
+        }
+      },
+      "exact_route_and_threshold_semantic_match": true
+    }
+  ],
+  "claim_boundary": "Wall-clock local shared-platform measurements, not production SLO or universally faster. Negative groups and full exploratory trial are retained. No changed costs, topology or algorithm; only immutable adjacency dispatch overhead. Full production regression executed and exact independent path/coverage outputs reproduced.",
+  "full_production_regression": {
+    "python_tests": 49,
+    "python_warnings": 2,
+    "python_elapsed_s": 23.94,
+    "node_tests": 7,
+    "actual_browser_main_records": 47,
+    "actual_browser_state_regression_records": 3,
+    "browser_external_requests": 0,
+    "browser_page_errors": 0,
+    "independent_shortest_and_coverage_all_non_timing_results_exact": true,
+    "actual_geojson_exports_rechecked": 4,
+    "actual_json_exports_rechecked": 2
+  }
+}

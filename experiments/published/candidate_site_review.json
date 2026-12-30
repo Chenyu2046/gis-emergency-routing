@@ -1,0 +1,345 @@
+{
+  "status": "PASS",
+  "database_sha256": "117b132866f88d29255f7593661a05b225edae0bec975d92d55641848b6585a7",
+  "pbf_sha256": "d1f33034c3165c9a5f535af30e7c6dc938ecf723b49d812a663d7ce127fe6d57",
+  "all_raw_candidate_tags_and_reference_points_verified": true,
+  "all_44_candidate_source_entities": 44,
+  "max_source_reference_point_error_m": 0.0,
+  "max_database_point_error_m": 0.0,
+  "baseline_eligible_count": 37,
+  "mapped_polygon_or_surface_count": 33,
+  "point_or_line_without_polygon_area_count": 4,
+  "clipped_footprint_count": 0,
+  "eligible_source_geometry_types": {
+    "Point": 4,
+    "MultiPolygon": 33
+  },
+  "area_m2_distribution": {
+    "n": 33,
+    "missing": 4,
+    "min": 818.9861056215627,
+    "p50": 22685.22436776809,
+    "p95": 135726.9024552744,
+    "max": 1784837.268498701
+  },
+  "point_slope_deg_distribution": {
+    "n": 37,
+    "missing": 0,
+    "min": 0.3105935752391815,
+    "p50": 2.843151330947876,
+    "p95": 5.642386722564692,
+    "max": 25.618253707885742
+  },
+  "footprint_slope_p50_deg_distribution": {
+    "n": 33,
+    "missing": 4,
+    "min": 0.7974849939346313,
+    "p50": 2.2840919494628906,
+    "p95": 4.867589855194091,
+    "max": 5.254542827606201
+  },
+  "point_water_within_120m_count": 13,
+  "point_industry_fuel_within_100m_count": 0,
+  "explicit_source_access_tag_count": 0,
+  "explicit_source_opening_hours_count": 0,
+  "scenario_eligible_counts": {
+    "baseline_all": 37,
+    "mapped_footprint_gt1000m2": 32,
+    "point_slope_le10deg": 36,
+    "mapped_footprint_gt1000m2_and_80pct_sampled_slope_le10deg": 29
+  },
+  "fixed_population_denominator": 464947.5310048092,
+  "scenario_results": [
+    {
+      "scenario": "baseline_all",
+      "eligible_candidate_count": 37,
+      "threshold_s": 300,
+      "k": 1,
+      "covered_population": 1846.7611846933,
+      "coverage_rate_pct": 0.39719776136937873
+    },
+    {
+      "scenario": "baseline_all",
+      "eligible_candidate_count": 37,
+      "threshold_s": 300,
+      "k": 3,
+      "covered_population": 5214.8244133013995,
+      "coverage_rate_pct": 1.121594172579327
+    },
+    {
+      "scenario": "baseline_all",
+      "eligible_candidate_count": 37,
+      "threshold_s": 300,
+      "k": 6,
+      "covered_population": 9432.9528083796,
+      "coverage_rate_pct": 2.02882092695359
+    },
+    {
+      "scenario": "mapped_footprint_gt1000m2",
+      "eligible_candidate_count": 32,
+      "threshold_s": 300,
+      "k": 1,
+      "covered_population": 1846.7611846933,
+      "coverage_rate_pct": 0.39719776136937873
+    },
+    {
+      "scenario": "mapped_footprint_gt1000m2",
+      "eligible_candidate_count": 32,
+      "threshold_s": 300,
+      "k": 3,
+      "covered_population": 5214.8244133013995,
+      "coverage_rate_pct": 1.121594172579327
+    },
+    {
+      "scenario": "mapped_footprint_gt1000m2",
+      "eligible_candidate_count": 32,
+      "threshold_s": 300,
+      "k": 6,
+      "covered_population": 9432.9528083796,
+      "coverage_rate_pct": 2.02882092695359
+    },
+    {
+      "scenario": "point_slope_le10deg",
+      "eligible_candidate_count": 36,
+      "threshold_s": 300,
+      "k": 1,
+      "covered_population": 1846.7611846933,
+      "coverage_rate_pct": 0.39719776136937873
+    },
+    {
+      "scenario": "point_slope_le10deg",
+      "eligible_candidate_count": 36,
+      "threshold_s": 300,
+      "k": 3,
+      "covered_population": 5214.8244133013995,
+      "coverage_rate_pct": 1.121594172579327
+    },
+    {
+      "scenario": "point_slope_le10deg",
+      "eligible_candidate_count": 36,
+      "threshold_s": 300,
+      "k": 6,
+      "covered_population": 9432.9528083796,
+      "coverage_rate_pct": 2.02882092695359
+    },
+    {
+      "scenario": "mapped_footprint_gt1000m2_and_80pct_sampled_slope_le10deg",
+      "eligible_candidate_count": 29,
+      "threshold_s": 300,
+      "k": 1,
+      "covered_population": 1846.7611846933,
+      "coverage_rate_pct": 0.39719776136937873
+    },
+    {
+      "scenario": "mapped_footprint_gt1000m2_and_80pct_sampled_slope_le10deg",
+      "eligible_candidate_count": 29,
+      "threshold_s": 300,
+      "k": 3,
+      "covered_population": 5214.8244133013995,
+      "coverage_rate_pct": 1.121594172579327
+    },
+    {
+      "scenario": "mapped_footprint_gt1000m2_and_80pct_sampled_slope_le10deg",
+      "eligible_candidate_count": 29,
+      "threshold_s": 300,
+      "k": 6,
+      "covered_population": 9432.9528083796,
+      "coverage_rate_pct": 2.02882092695359
+    },
+    {
+      "scenario": "baseline_all",
+      "eligible_candidate_count": 37,
+      "threshold_s": 600,
+      "k": 1,
+      "covered_population": 13083.0583438875,
+      "coverage_rate_pct": 2.813878442501542
+    },
+    {
+      "scenario": "baseline_all",
+      "eligible_candidate_count": 37,
+      "threshold_s": 600,
+      "k": 3,
+      "covered_population": 33800.18359374936,
+      "coverage_rate_pct": 7.269676972088221
+    },
+    {
+      "scenario": "baseline_all",
+      "eligible_candidate_count": 37,
+      "threshold_s": 600,
+      "k": 6,
+      "covered_population": 51748.87953150392,
+      "coverage_rate_pct": 11.130047173208593
+    },
+    {
+      "scenario": "mapped_footprint_gt1000m2",
+      "eligible_candidate_count": 32,
+      "threshold_s": 600,
+      "k": 1,
+      "covered_population": 13083.0583438875,
+      "coverage_rate_pct": 2.813878442501542
+    },
+    {
+      "scenario": "mapped_footprint_gt1000m2",
+      "eligible_candidate_count": 32,
+      "threshold_s": 600,
+      "k": 3,
+      "covered_population": 33800.18359374936,
+      "coverage_rate_pct": 7.269676972088221
+    },
+    {
+      "scenario": "mapped_footprint_gt1000m2",
+      "eligible_candidate_count": 32,
+      "threshold_s": 600,
+      "k": 6,
+      "covered_population": 51748.87953150392,
+      "coverage_rate_pct": 11.130047173208593
+    },
+    {
+      "scenario": "point_slope_le10deg",
+      "eligible_candidate_count": 36,
+      "threshold_s": 600,
+      "k": 1,
+      "covered_population": 13083.0583438875,
+      "coverage_rate_pct": 2.813878442501542
+    },
+    {
+      "scenario": "point_slope_le10deg",
+      "eligible_candidate_count": 36,
+      "threshold_s": 600,
+      "k": 3,
+      "covered_population": 33800.18359374936,
+      "coverage_rate_pct": 7.269676972088221
+    },
+    {
+      "scenario": "point_slope_le10deg",
+      "eligible_candidate_count": 36,
+      "threshold_s": 600,
+      "k": 6,
+      "covered_population": 51748.87953150392,
+      "coverage_rate_pct": 11.130047173208593
+    },
+    {
+      "scenario": "mapped_footprint_gt1000m2_and_80pct_sampled_slope_le10deg",
+      "eligible_candidate_count": 29,
+      "threshold_s": 600,
+      "k": 1,
+      "covered_population": 13083.0583438875,
+      "coverage_rate_pct": 2.813878442501542
+    },
+    {
+      "scenario": "mapped_footprint_gt1000m2_and_80pct_sampled_slope_le10deg",
+      "eligible_candidate_count": 29,
+      "threshold_s": 600,
+      "k": 3,
+      "covered_population": 33800.18359374936,
+      "coverage_rate_pct": 7.269676972088221
+    },
+    {
+      "scenario": "mapped_footprint_gt1000m2_and_80pct_sampled_slope_le10deg",
+      "eligible_candidate_count": 29,
+      "threshold_s": 600,
+      "k": 6,
+      "covered_population": 51748.87953150392,
+      "coverage_rate_pct": 11.130047173208593
+    },
+    {
+      "scenario": "baseline_all",
+      "eligible_candidate_count": 37,
+      "threshold_s": 900,
+      "k": 1,
+      "covered_population": 32363.6796207459,
+      "coverage_rate_pct": 6.960716524465456
+    },
+    {
+      "scenario": "baseline_all",
+      "eligible_candidate_count": 37,
+      "threshold_s": 900,
+      "k": 3,
+      "covered_population": 77180.11944431557,
+      "coverage_rate_pct": 16.599748207613832
+    },
+    {
+      "scenario": "baseline_all",
+      "eligible_candidate_count": 37,
+      "threshold_s": 900,
+      "k": 6,
+      "covered_population": 113897.66511268428,
+      "coverage_rate_pct": 24.49688567364522
+    },
+    {
+      "scenario": "mapped_footprint_gt1000m2",
+      "eligible_candidate_count": 32,
+      "threshold_s": 900,
+      "k": 1,
+      "covered_population": 32363.6796207459,
+      "coverage_rate_pct": 6.960716524465456
+    },
+    {
+      "scenario": "mapped_footprint_gt1000m2",
+      "eligible_candidate_count": 32,
+      "threshold_s": 900,
+      "k": 3,
+      "covered_population": 77180.11944431557,
+      "coverage_rate_pct": 16.599748207613832
+    },
+    {
+      "scenario": "mapped_footprint_gt1000m2",
+      "eligible_candidate_count": 32,
+      "threshold_s": 900,
+      "k": 6,
+      "covered_population": 108834.1393157911,
+      "coverage_rate_pct": 23.40783250974299
+    },
+    {
+      "scenario": "point_slope_le10deg",
+      "eligible_candidate_count": 36,
+      "threshold_s": 900,
+      "k": 1,
+      "covered_population": 32363.6796207459,
+      "coverage_rate_pct": 6.960716524465456
+    },
+    {
+      "scenario": "point_slope_le10deg",
+      "eligible_candidate_count": 36,
+      "threshold_s": 900,
+      "k": 3,
+      "covered_population": 77180.11944431557,
+      "coverage_rate_pct": 16.599748207613832
+    },
+    {
+      "scenario": "point_slope_le10deg",
+      "eligible_candidate_count": 36,
+      "threshold_s": 900,
+      "k": 6,
+      "covered_population": 113897.66511268428,
+      "coverage_rate_pct": 24.49688567364522
+    },
+    {
+      "scenario": "mapped_footprint_gt1000m2_and_80pct_sampled_slope_le10deg",
+      "eligible_candidate_count": 29,
+      "threshold_s": 900,
+      "k": 1,
+      "covered_population": 32363.6796207459,
+      "coverage_rate_pct": 6.960716524465456
+    },
+    {
+      "scenario": "mapped_footprint_gt1000m2_and_80pct_sampled_slope_le10deg",
+      "eligible_candidate_count": 29,
+      "threshold_s": 900,
+      "k": 3,
+      "covered_population": 77180.11944431557,
+      "coverage_rate_pct": 16.599748207613832
+    },
+    {
+      "scenario": "mapped_footprint_gt1000m2_and_80pct_sampled_slope_le10deg",
+      "eligible_candidate_count": 29,
+      "threshold_s": 900,
+      "k": 6,
+      "covered_population": 107902.1389302702,
+      "coverage_rate_pct": 23.207379700905243
+    }
+  ],
+  "private_utm_gpkg_quick_check": true,
+  "claim_boundary": "Mapped total area includes buildings, vegetation and inaccessible terrain; DSM center-sampled 30m slope and point proximity are screening proxies, NOT usable shelter area, capacity or safety. Unknown geometry is retained as unknown, not zero. Alternative >1000 m2 and slope filters are illustrative sensitivity only, not a universally applicable regulation or recommendation. No official site authorization confirmed. No changes to baseline database or application.",
+  "elapsed_s": 71.65214471199943
+}

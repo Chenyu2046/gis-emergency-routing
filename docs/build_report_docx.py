@@ -114,7 +114,7 @@ def contents(d,items,page_map):
     p=d.add_paragraph();p.alignment=WD_ALIGN_PARAGRAPH.CENTER;p.paragraph_format.first_line_indent=Cm(0);p.paragraph_format.space_after=Pt(10);set_font(p.add_run('目　录'),19,True,INK)
     for number,(level,title) in enumerate(items,1):
         p=d.add_paragraph();fmt=p.paragraph_format
-        fmt.left_indent=Cm(.40 if level==2 else 0);fmt.first_line_indent=Cm(0);fmt.space_after=Pt(0.7);fmt.space_before=Pt(0);fmt.line_spacing=1.0
+        fmt.left_indent=Cm(.40 if level==2 else 0);fmt.first_line_indent=Cm(0);fmt.space_after=Pt(0.3);fmt.space_before=Pt(0);fmt.line_spacing=Pt(14.5)
         fmt.tab_stops.add_tab_stop(Cm(16.0 if level==1 else 15.6),WD_TAB_ALIGNMENT.RIGHT,WD_TAB_LEADER.DOTS)
         # Keep the clickable label in the same text style as the body.
         hyperlink=OxmlElement('w:hyperlink');hyperlink.set(qn('w:anchor'),f'GIS_SEC_{number}')
@@ -123,13 +123,12 @@ def contents(d,items,page_map):
         field=OxmlElement('w:fldSimple');field.set(qn('w:instr'),f'PAGEREF GIS_SEC_{number} \\h')
         run=p.add_run(str(page_map.get(title,'—')));set_font(run,10.5,level==1,GRAY);p._p.remove(run._r);field.append(run._r);p._p.append(field)
     p=d.add_paragraph();p.paragraph_format.first_line_indent=Cm(0);p.paragraph_format.space_before=Pt(8);set_font(p.add_run('页码按配套 PDF；Word 内容修改后，可更新域重新生成页码。'),9,False,GRAY)
-    d.add_page_break()
 
 def main(root,out,page_map=None):
     src=root/'docs/private/实训总报告.md';text=src.read_text(encoding='utf-8');text=text.split('## 最终课程专项复验补充')[0];lines=text.splitlines();start=lines.index('## 摘要');lines=lines[start:]
     d=Document();setup(d);cover(d)
     items=entries(lines);bookmarks={title:i for i,(_,title) in enumerate(items,1)};contents(d,items,page_map or {})
-    maps=root/'docs/private/presentation/maps';shots=root/'experiments/outputs/e2e-p11-final-v2';exper=root/'experiments/outputs';figures={
+    maps=root/'docs/private/presentation/maps';shots=root/'experiments/outputs/e2e-p13-final-v2';exper=root/'experiments/outputs';figures={
       '## 3 网络构建与空间数据库':[(maps/'terrain.png','图 1　研究区地形、骨干道路与水系（Copernicus GLO-30、OSM 真实来源；研究区非行政边界）',10.4),(maps/'population_facilities.png','图 2　人口格网和医院/候选设施（WorldPop 2025 模型、OSM；非官方避难场所）',10.4)],
       '### 4.2 Dijkstra 与 A*':[(maps/'risk.png','图 3　坡度与危险环境参考分级（教学代理，非灾害概率或官方隐患图）',9.5)],
       '### 4.3 方向敏感服务区':[(maps/'hand_calculation.png','图 4　独立合成7节点、10有向边手算图（L为米，t为秒；非真实研究区空间数据）',15.4)],
@@ -147,7 +146,9 @@ def main(root,out,page_map=None):
         for path,cap,w in figures.get(x,[]):figure(d,path,cap,w)
         if x.startswith('#### '):d.add_heading(x[5:],3)
         elif x.startswith('### '):heading=d.add_heading(x[4:],2);bookmark(heading,bookmarks[x[4:]])
-        elif x.startswith('## '):heading=d.add_heading(x[3:],1);bookmark(heading,bookmarks[x[3:]])
+        elif x.startswith('## '):
+            heading=d.add_heading(x[3:],1);bookmark(heading,bookmarks[x[3:]])
+            if x=='## 摘要':heading.paragraph_format.page_break_before=True
         elif x.startswith('|'):
             group=[]
             while i<len(lines) and lines[i].strip().startswith('|'):
@@ -161,7 +162,7 @@ def main(root,out,page_map=None):
         i+=1
     # Evidence index and a truthful division template, not fake student roles.
     heading=d.add_heading('附录 A　交付材料与验收索引',1);bookmark(heading,bookmarks[heading.text])
-    add_table(d,[['交付材料','实际文件（项目根目录）','状态'],['原始数据与校验','data/raw/metadata.md、source_manifest.json','可追溯'],['空间数据库','data/processed/emergency_data.gpkg、graph_qa.json','实测'],['历史参考层','historical_hazards/；water_reference/（data/private_input/）','可选，不改变权重'],['算法与API源码','backend/app；pipeline','源码+测试'],['真实前端与截图','frontend/dist；experiments/outputs/e2e-p11-final-v2/','实测生产构建'],['实验与验收','experiments/published/；docs/course_acceptance.md','原始需求逐项'],['答辩','20页PPT与逐页讲稿','完整，可编辑']],compact=True,widths=[4.3,9.1,3.0])
+    add_table(d,[['交付材料','实际文件（项目根目录）','状态'],['原始数据与校验','data/raw/metadata.md、source_manifest.json','可追溯'],['空间数据库','data/processed/emergency_data.gpkg、graph_qa.json','实测'],['历史参考层','historical_hazards/；water_reference/（data/private_input/）','可选，不改变权重'],['算法与API源码','backend/app；pipeline','源码+测试'],['真实前端与截图','frontend/dist；experiments/outputs/e2e-p13-final-v2/','实测生产构建'],['实验与验收','experiments/published/；docs/course_acceptance.md','原始需求逐项'],['答辩','20页PPT与逐页讲稿','完整，可编辑']],compact=True,widths=[4.3,9.1,3.0])
     heading=d.add_heading('附录 B　小组真实分工及指导审核（待组员填写）',1);bookmark(heading,bookmarks[heading.text])
     paragraph(d,'原始课程要求地学分析、算法实现、后端数据库、前端报告四类角色轮换。以下留空由实际小组核对贡献及答辩分工，不记录虚构个人经历。',no_indent=True)
     add_table(d,[['成员姓名/学号','实际承担及代码/材料佐证','答辩分工'],*[['待填','待填','待填'] for _ in range(7)]],compact=True,widths=[4.0,8.5,3.9])

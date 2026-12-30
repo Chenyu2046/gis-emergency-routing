@@ -15,24 +15,44 @@ def search(graph:RoadGraph, source:int, target:int|None=None, impedance='time', 
     if target is not None and target not in graph.nodes:raise ValueError('target absent from mode graph')
     if impedance not in ('time','distance') or cutoff<0:raise ValueError('invalid search parameter')
     if use_astar and (target is None or reverse):raise ValueError('A* requires a forward destination')
-    h=(lambda n:graph.heuristic(n,target,impedance)) if use_astar else (lambda n:0.)
+    nodes=graph.nodes
+    is_time=impedance=='time'
+    if use_astar:
+        goal=nodes[target]
+        if is_time:
+            vmax=graph.v_max_ms
+            def h(n):return math.dist(nodes[n],goal)/vmax
+        else:
+            def h(n):return math.dist(nodes[n],goal)
+    else:
+        def h(n):return 0.
+    # Traverse immutable adjacency directly: avoid yielding a temporary
+    # (neighbor, edge) tuple, repeated method dispatch and weight mode tests.
+    # Retain exact edge order, arithmetic, heap tie order and scenario rules.
+    adjacency=graph.rev_adj if reverse else graph.adj
+    blocked=scenario.blocked
+    factor=scenario.factors.get
+    pop,push=heapq.heappop,heapq.heappush
+    infinity=math.inf
     started=time.perf_counter()
     tentative={source:0.};previous={};settled={}
     q=[(h(source),0.,source)]
     while q:
-        _,g,u=heapq.heappop(q)
+        _,g,u=pop(q)
         if u in settled or g!=tentative[u]:continue
         if g>cutoff:
             if not use_astar:break
             continue
         settled[u]=g
         if u==target:break
-        for v,e in graph.iter_edges(u,scenario,reverse):
+        for e in adjacency[u]:
+            if e.default_blocked or e.edge_id in blocked:continue
+            v=e.u if reverse else e.v
             if v in settled:continue
-            new=g+graph.weight(e,impedance,scenario)
-            if new<=cutoff and new<tentative.get(v,math.inf):
+            new=g+(e.time_s/factor(e.edge_id,1.) if is_time else e.length_m)
+            if new<=cutoff and new<tentative.get(v,infinity):
                 tentative[v]=new;previous[v]=e.edge_id
-                heapq.heappush(q,(new+h(v),new,v))
+                push(q,(new+h(v),new,v))
     return SearchResult(settled,previous,len(settled),(time.perf_counter()-started)*1000)
 
 @dataclass(frozen=True)
