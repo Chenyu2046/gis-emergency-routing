@@ -1,0 +1,241 @@
+{
+  "status": "PASS",
+  "base_database_sha256": "117b132866f88d29255f7593661a05b225edae0bec975d92d55641848b6585a7",
+  "source_files": [
+    {
+      "name": "points",
+      "count": 82,
+      "bytes": 39684,
+      "sha256": "de7bfe3387a08babc3bdc913b4f1f6125850c16e236027eefa43f0d6f6eb804a",
+      "ids_sha256": "ba8b93909a0ae6bb8d73e882b4a98b8ed2fbddac195fcd8cdbb9d540c87276e1"
+    },
+    {
+      "name": "polygons",
+      "count": 354,
+      "bytes": 372251,
+      "sha256": "9109bf6c589f778b0d3d206409ab4e7e11ad0920e6f3166ba71f49f2f4dc8c9d",
+      "ids_sha256": "cfa09b73bc2f0e62a48ed04336ec5758b45c56cf5e2cdda12c48ff679cda1915"
+    }
+  ],
+  "source_service": "https://services.arcgis.com/v01gqwM5QqNysAAi/arcgis/rest/services/GFDB_Version_5/FeatureServer",
+  "source_attribution": "USGS GFDB / Xu et al. (2014), Li et al. (2014), Gorum et al. (2011)",
+  "source_native_crs": "EPSG:3857",
+  "query_geojson_crs": "EPSG:4326",
+  "analysis_crs": "EPSG:32648",
+  "event_date": "2008-05-12",
+  "source_inventory_counts": {
+    "Gorum and others (2011)": 76,
+    "Cao et al. (2010)": 6,
+    "Xu and others (2014a)": 198,
+    "Li and others (2014)": 156
+  },
+  "analysis_core_inventory_counts": {
+    "Gorum and others (2011)": 45,
+    "Cao et al. (2010)": 5,
+    "Xu and others (2014a)": 78,
+    "Li and others (2014)": 61
+  },
+  "invalid_source_geometry_repairs": 0,
+  "invalid_after_clip_repairs": 0,
+  "all_inventory_areas": {
+    "xu_buffer_union_m2": 554445.5829811223,
+    "li_buffer_union_m2": 384585.10700624797,
+    "overlap_buffer_m2": 188955.0502321997,
+    "union_buffer_m2": 750075.639755085,
+    "overlap_fraction_of_union": 0.2519146606252902,
+    "xu_analysis_core_union_m2": 212012.0858115355,
+    "li_analysis_core_union_m2": 139682.72165102782,
+    "overlap_analysis_core_m2": 56931.00861797666
+  },
+  "cross_inventory_point_polygon_proximity": {
+    "gorum_point_in_xu_area": 30,
+    "gorum_point_in_li_area": 37,
+    "gorum_point_within_30m_xu": 40,
+    "gorum_point_within_30m_li": 47
+  },
+  "physical_segments_analyzed": 21423,
+  "road_distances": {
+    "xu": {
+      "intersecting_segments": 90,
+      "within_30m": 286,
+      "within_120m": 1126
+    },
+    "li": {
+      "intersecting_segments": 71,
+      "within_30m": 288,
+      "within_120m": 998
+    },
+    "gorum_point": {
+      "intersecting_segments": 0,
+      "within_30m": 34,
+      "within_120m": 435
+    }
+  },
+  "xu_li_segment_cross_comparison": {
+    "intersection": {
+      "both": 21,
+      "xu_only": 69,
+      "li_only": 50,
+      "neither": 21283
+    },
+    "30m": {
+      "both": 115,
+      "xu_only": 171,
+      "li_only": 173,
+      "neither": 20964
+    },
+    "120m": {
+      "both": 605,
+      "xu_only": 521,
+      "li_only": 393,
+      "neither": 19904
+    }
+  },
+  "existing_risk_proxy_cross_check": {
+    "0": {
+      "xu_intersecting": 0,
+      "xu_within_30m": 4,
+      "li_intersecting": 6
+    },
+    "1": {
+      "xu_intersecting": 9,
+      "xu_within_30m": 30,
+      "li_intersecting": 13
+    },
+    "2": {
+      "xu_intersecting": 81,
+      "xu_within_30m": 252,
+      "li_intersecting": 52
+    }
+  },
+  "scenario_segment_counts": {
+    "F1_xu_polygon_intersection": 90,
+    "F2_xu_polygon_within_30m": 286,
+    "F3_li_polygon_intersection": 71
+  },
+  "route_scenario_comparisons": [
+    {
+      "mode": "drive",
+      "scenario": "F1_xu_polygon_intersection",
+      "original_real_baseline_od_count": 100,
+      "actual_blocked_directed_edges": 130,
+      "baseline_reachable": 94,
+      "scenario_reachable": 91,
+      "became_unreachable": 3,
+      "reachable_cost_increased": 6,
+      "reachable_unchanged": 85,
+      "positive_time_increase_median_s": 1514.6255625381787,
+      "positive_time_increase_max_s": 2370.513178343297,
+      "all_scipy_dijkstra_astar_costs_equal_and_no_decrease": true
+    },
+    {
+      "mode": "drive",
+      "scenario": "F2_xu_polygon_within_30m",
+      "original_real_baseline_od_count": 100,
+      "actual_blocked_directed_edges": 378,
+      "baseline_reachable": 94,
+      "scenario_reachable": 89,
+      "became_unreachable": 5,
+      "reachable_cost_increased": 8,
+      "reachable_unchanged": 81,
+      "positive_time_increase_median_s": 1062.5685088690157,
+      "positive_time_increase_max_s": 2370.513178343297,
+      "all_scipy_dijkstra_astar_costs_equal_and_no_decrease": true
+    },
+    {
+      "mode": "drive",
+      "scenario": "F3_li_polygon_intersection",
+      "original_real_baseline_od_count": 100,
+      "actual_blocked_directed_edges": 76,
+      "baseline_reachable": 94,
+      "scenario_reachable": 94,
+      "became_unreachable": 0,
+      "reachable_cost_increased": 0,
+      "reachable_unchanged": 94,
+      "positive_time_increase_median_s": null,
+      "positive_time_increase_max_s": null,
+      "all_scipy_dijkstra_astar_costs_equal_and_no_decrease": true
+    },
+    {
+      "mode": "walk",
+      "scenario": "F1_xu_polygon_intersection",
+      "original_real_baseline_od_count": 100,
+      "actual_blocked_directed_edges": 168,
+      "baseline_reachable": 93,
+      "scenario_reachable": 91,
+      "became_unreachable": 2,
+      "reachable_cost_increased": 2,
+      "reachable_unchanged": 89,
+      "positive_time_increase_median_s": 1995.633351640543,
+      "positive_time_increase_max_s": 2361.8822887032766,
+      "all_scipy_dijkstra_astar_costs_equal_and_no_decrease": true
+    },
+    {
+      "mode": "walk",
+      "scenario": "F2_xu_polygon_within_30m",
+      "original_real_baseline_od_count": 100,
+      "actual_blocked_directed_edges": 544,
+      "baseline_reachable": 93,
+      "scenario_reachable": 84,
+      "became_unreachable": 9,
+      "reachable_cost_increased": 3,
+      "reachable_unchanged": 81,
+      "positive_time_increase_median_s": 2197.3824323179306,
+      "positive_time_increase_max_s": 2361.8822887032766,
+      "all_scipy_dijkstra_astar_costs_equal_and_no_decrease": true
+    },
+    {
+      "mode": "walk",
+      "scenario": "F3_li_polygon_intersection",
+      "original_real_baseline_od_count": 100,
+      "actual_blocked_directed_edges": 140,
+      "baseline_reachable": 93,
+      "scenario_reachable": 90,
+      "became_unreachable": 3,
+      "reachable_cost_increased": 7,
+      "reachable_unchanged": 83,
+      "positive_time_increase_median_s": 622.5666729788659,
+      "positive_time_increase_max_s": 4998.57293930728,
+      "all_scipy_dijkstra_astar_costs_equal_and_no_decrease": true
+    }
+  ],
+  "siting_scenario_comparisons": [
+    {
+      "scenario": "F1_xu_polygon_intersection",
+      "k": 3,
+      "threshold_s": 600,
+      "baseline_pct": 7.269676972088221,
+      "fixed_pct": 7.269676972088221,
+      "reselected_pct": 7.269676972088221,
+      "baseline_population_denominator": 464947.5310048092
+    },
+    {
+      "scenario": "F2_xu_polygon_within_30m",
+      "k": 3,
+      "threshold_s": 600,
+      "baseline_pct": 7.269676972088221,
+      "fixed_pct": 7.269676972088221,
+      "reselected_pct": 7.269676972088221,
+      "baseline_population_denominator": 464947.5310048092
+    },
+    {
+      "scenario": "F3_li_polygon_intersection",
+      "k": 3,
+      "threshold_s": 600,
+      "baseline_pct": 7.269676972088221,
+      "fixed_pct": 7.269676972088221,
+      "reselected_pct": 7.269676972088221,
+      "baseline_population_denominator": 464947.5310048092
+    }
+  ],
+  "demo_drive_available": true,
+  "demo_drive_aggregate": {
+    "baseline_time_s": 1367.6685752495937,
+    "blocked_time_s": 3738.181753592891,
+    "baseline_edge_count": 163,
+    "blocked_edge_count": 521
+  },
+  "actual_private_projected_gpkg_readback_pass": true,
+  "claim_boundary": "Historic published inventory geometries, not unique disaster counts, current hazard, modern roadway damage, verified passability or official local operational records. Xu/Li are distinct source inventories of the same earthquake; overlaps/disagreements are mapping differences. F1/F2/F3 explicitly simulate closure of present-day OSM segments based on historical geometrical proximity. Baseline graph/weights unchanged, optional display only. No live closure implication.",
+  "elapsed_s": 40.256112817998655
+}

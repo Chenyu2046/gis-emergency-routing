@@ -22,17 +22,19 @@ const topology=await read('experiments/published/course_topology_audit.json');
 const benchmarks=await fallback('experiments/outputs/benchmark_summary.json','experiments/published/benchmark_summary.json');
 const sens=await read('experiments/published/sensitivity.json');
 const scenarios=await read('experiments/published/scenario_results.json');
-const browser=await fallback('experiments/outputs/e2e-p13-final-v2/browser_checks.json','experiments/published/final_browser_checks.json');
-const tests=Number(process.env.PPT_TEST_COUNT||49),source='来源：项目真实实验与源数据清单（课堂模拟）';
-const mapdir='docs/private/presentation/maps',e2e='experiments/outputs/e2e-p13-final-v2';
+const browser=await fallback('experiments/outputs/e2e-p15-final/browser_checks.json','experiments/published/final_browser_checks.json');
+const tests=Number(process.env.PPT_TEST_COUNT||52),source='来源：项目真实实验与源数据清单（课堂模拟）';
+const mapdir='docs/private/presentation/maps',e2e='experiments/outputs/e2e-p15-final';
 const m=(f)=>mapdir+'/'+f;const shot=(f)=>e2e+'/'+f;
 const isoAB=await read('experiments/published/isochrone_geometry_ab.json');
 const httpAB=await read('experiments/published/http_geometry_p9.json');
-const stateProof=await read('experiments/published/browser_state_regression_p13.json');
+const stateProof=await read('experiments/published/browser_state_regression_p15.json');
 const oracle=await read('experiments/published/independent_coverage_oracle.json');
 const waterEvidence=await read('experiments/published/water_reference_audit.json');
 const roadOracle=await read('experiments/published/independent_road_source_audit.json');
 const pathOracle=await read('experiments/published/independent_shortest_path_oracle.json');
+const gfdb=await read('experiments/published/ground_failure_inventory_audit.json');
+const historyBrowser=await read('experiments/published/browser_ground_failure_p15.json');
 const confidence='真实数据驱动的教学模拟；不用于现场救援指挥';
 function addText(sl,x,y,w,h,t,o={}){const a=sl.shapes.add({name:o.name||'text',geometry:'textbox',position:{left:x,top:y,width:w,height:h},fill:'none',line:none});a.text=t;a.text.style={typeface:font,fontSize:`${o.size||18}pt`,color:o.color||C.ink,bold:o.bold||false,italic:o.italic||false,alignment:o.align||'left',verticalAlignment:o.valign||'top',insets:0,wrap:o.wrap||'square',autoFit:'none'};return a}
 function rect(sl,x,y,w,h,fill=C.white,stroke='none',sw=0,name='panel'){return sl.shapes.add({name,geometry:'rect',position:{left:x,top:y,width:w,height:h},fill,line:{style:'solid',fill:stroke,width:sw}})}
@@ -82,9 +84,9 @@ notes(s,['都江堰地形坡度和水系同时存在，适合课程中坡度及�
 // 05 native dataset table.
 {
 let s=page('五类数据均有真实来源和使用边界','源文件校验、年月、坐标和分辨率记录到元数据','02  数据与拓扑');
-table(s,63,178,1154,375,[['类型','实际来源','格式 / 时点','边界'],['道路网','OSM / Geofabrik','OSM / 2026-12-01','开放数据；非交通实时状态'],['高程与坡度','Copernicus GLO-30','GeoTIFF / 30 m','数字表面模型；坡度代理'],['人口格网','WorldPop 2025','GeoTIFF / 100 m','模型估计；非实时在场人数'],['医院 / 避难候选','真实 OSM 图层','3 医院POI / 44场所参考','37 初筛；未认证容量'],['易灾环境参考','OSM 水系 / 工业；另 JRC','164 环境实体 + 30m 辅助栅格','不是官方灾害点'] ],[190,245,314,405]);
-noteBar(s,64,573,1152,'当地历史地灾目录 30 条无坐标；NASA 历史 3 条；JRC 1984–2024 水体频率为独立历史参考');
-notes(s,['数据不是随机生成。核对成都公开数据目录中的都江堰地质灾害点30条，2021-02-26更新，字段仅含名称、行政区镇、灾害类型和威胁统计，缺空间坐标。另从 NASA COOLR 实际取回历史报告3条，定位精度分别1km、25km、50km；仅1km者误差圈参考显示。实际下载JRC 2024 occurrence官方瓦片，裁剪600×440、UTM30m；21423段120m邻近比较共同1705、仅OSM2710、仅JRC803，未加入权重，非洪水概率。官方避难所容量未获取，不能把候选当认证场所。'],['data/raw/metadata.md','https://www.chengdu.gov.cn/data/oportal/catalog/414dff9c6089407c8851068e58aaa80d','docs/official_data_review.md','experiments/published/water_reference_audit.json']);}
+table(s,63,178,1154,375,[['类型','实际来源','格式 / 时点','边界'],['道路网','OSM / Geofabrik','OSM / 2026-12-01','开放数据；非交通实时状态'],['高程与坡度','Copernicus GLO-30','GeoTIFF / 30 m','数字表面模型；坡度代理'],['人口格网','WorldPop 2025','GeoTIFF / 100 m','模型估计；非实时在场人数'],['医院 / 避难候选','真实 OSM 图层','3 医院POI / 44场所参考','37 初筛；未认证容量'],['易灾环境参考','OSM / JRC / USGS GFDB','164 环境实体 + 354 历史滑坡面','另76滑坡点；非当前险情'] ],[190,245,314,405]);
+noteBar(s,64,573,1152,'NASA 历史报告 3 条；USGS 2008 同一地震三套库存可能重叠；JRC 历史水体并非洪水概率');
+notes(s,['数据不是随机生成。核对成都公开数据目录中的都江堰地质灾害点30条，2021-02-26更新，字段仅含名称、行政区镇、灾害类型和威胁统计，缺空间坐标。另从 NASA COOLR 实际取回历史报告3条，定位精度分别1km、25km、50km；仅1km者误差圈参考显示。实际下载JRC 2024 occurrence官方瓦片，裁剪600×440、UTM30m；21423段120m邻近比较共同1705、仅OSM2710、仅JRC803，未加入权重，非洪水概率。USGS官方公开GFDB点层82、面层354，逐源ID及SHA验证；Xu198、Li156面、Gorum76滑坡点，Cao6液化点不混用。同一2008地震不同库存；源3857，查询4326，分析32648。历史图层默认关闭且不改权重。官方避难所容量未获取，不能把候选当认证场所。'],['data/raw/metadata.md','https://www.chengdu.gov.cn/data/oportal/catalog/414dff9c6089407c8851068e58aaa80d','docs/official_data_review.md','experiments/published/water_reference_audit.json','experiments/published/ground_failure_inventory_audit.json']);}
 // 06 pipeline.
 {
 let s=page('相同坐标体系保证长度、坡度与接驳可比较','显示使用 WGS84，经纬度不直接参与距离计算','02  数据与拓扑');
@@ -148,14 +150,17 @@ notes(s,['四层之间通过数据文件、不可变图与API边界连接。动�
 {
 let s=page('三栏 WebGIS 将地图操作和结果验证放在一起',priv?'真实浏览器上的本地生产构建，不是界面效果 mockup':'真实生产构建已通过浏览器实测；本页为去地理信息结构示意','04  系统实现');
 if(priv)await image(s,shot('01_route.png'),62,179,895,458,'实际本地 WebGIS 生产界面');else{rect(s,63,180,895,450,C.white,C.faint,1);rect(s,63,180,895,44,C.navy);addText(s,85,190,850,26,'GIS 应急路径分析  |  功能结构示意（非界面截图）',{size:14,bold:true,color:C.white});rect(s,75,237,184,376,C.mint);addText(s,91,258,150,260,'路径规划\n\n服务区\n\n选址\n\n灾损设置',{size:16,bold:true,color:C.deep});schema(s,269,237,479,376,'示意网络');rect(s,759,237,187,376,C.mint);addText(s,772,257,156,290,'分析结果\n\n最佳路线\n\n算法对比\n\n覆盖统计',{size:15,bold:true,color:C.deep})}
-small(s,982,193,228,127,'操作面板','三模式；点选、区域绘制/撤销');if(priv){await image(s,shot('16_water_occurrence.png'),978,319,237,148,'真实浏览器遥感水体与易灾叠加');addText(s,983,469,226,46,'遥感水体 / 易灾参考（实景）',{size:11,color:C.muted})}else small(s,982,338,228,117,'地图画布','真实底图、坡度、历史水体、人口与风险');small(s,982,523,228,106,'分析及本地导出','成本与覆盖；\nGeoJSON / JSON');
-notes(s,['私有版为实际浏览器生产构建截图；公网版为架构示意并移除真实地图。当前本地交互已验证桌面1366×768和窄屏412px无横向溢出；超范围点选阻止，自交多边形可撤销，高k只限制显示几何并保留统计；地形为本地源栅格，EPSG:3857仅显示。47项实际检查包含本地4份GeoJSON、2份JSON下载；转换脚本独立投影至32648并复核路线长度/等时圈面积/人口去重，大k不虚构服务面。新增米制比例尺与固定闭锁按钮。P9真实负控复现跨页旧路径/服务导出及中心迟到响应3类错误，P10修复后真实3项正控通过，当前导出与请求快照一致。JRC历史水体图层实际本地PNG/归属/图例/风险独立叠加及窄屏通过，非洪水概率。实际 Android 和 Windows 硬件未实跑。'],['experiments/published/final_browser_checks.json','frontend/src/App.vue','docs/presentation_design.md','experiments/published/export_gpkg_verification.json']);}
-// 15 route result: private map + real captured quantitative comparison.
+small(s,982,193,228,127,'操作面板','三模式；点选、区域绘制/撤销');if(priv){await image(s,'experiments/outputs/history-p15-final/18_historical_scenario.png',978,319,237,148,'真实浏览器历史滑坡与模拟绕行');addText(s,983,469,226,46,'历史滑坡相交模拟（实景）',{size:11,color:C.muted})}else small(s,982,338,228,117,'地图画布','真实底图、坡度、历史滑坡、水体、人口与风险');small(s,982,523,228,106,'分析及本地导出','成本与覆盖；\nGeoJSON / JSON');
+notes(s,['私有版为实际浏览器生产构建截图；公网版为架构示意并移除真实地图。当前本地交互已验证桌面1366×768和窄屏412px无横向溢出；超范围点选阻止，自交多边形可撤销，高k只限制显示几何并保留统计；地形为本地源栅格，EPSG:3857仅显示。47项实际检查包含本地4份GeoJSON、2份JSON下载；转换脚本独立投影至32648并复核路线长度/等时圈面积/人口去重，大k不虚构服务面。新增米制比例尺与固定闭锁按钮。P9真实负控复现跨页旧路径/服务导出及中心迟到响应3类错误，P10修复后真实3项正控通过，当前导出与请求快照一致。JRC历史水体图层实际本地PNG/归属/图例/风险独立叠加及窄屏通过，非洪水概率。USGS历史滑坡430真实图形本地加载，开关独立于模拟封路，真实F1浏览器导出逐边核验。实际 Android 和 Windows 硬件未实跑。'],['experiments/published/final_browser_checks.json','frontend/src/App.vue','docs/presentation_design.md','experiments/published/export_gpkg_verification_p15.json','experiments/published/browser_ground_failure_p15.json']);}
+// 15 historical-source explicit teaching route: independently measured F1.
 {
-let s=page('模拟封路后重规划：路线时间增加 90.03 秒','同一车行起终点、同一时间阻抗，阻断不修改全局路网','05  结果与实验');
-if(priv)await image(s,m('route_comparison.png'),63,176,720,468,'实际路网中基线与模拟绕行结果');else schema(s,63,183,715,442,'路线重规划原理示意（非真实地图）');
-number(s,815,188,395,'561.63 s','基线 6.58 km','同一对真实道路节点');number(s,815,388,395,'651.66 s','阻断后 6.84 km','增加 90.03 秒、256.38 米',C.red);addText(s,815,575,390,39,'本地API封路 P95 47.23 ms（3臂中位数）',{size:12,color:C.muted});
-notes(s,['现场演示加载示例路线，点选路段封闭，地图返回新路线并展示原始路径；前驱边中不允许出现封闭边。清空后恢复基线。这里的秒数是模型通行时间，不是车辆真实行驶时间；另单独测量本地API计算/传输毫秒，12次每臂三组P95中位47.23 ms，不能混为同一时间或实际SLA。'],['experiments/published/scenario_results.csv','experiments/published/final_browser_checks.json']);}
+let s=page('历史滑坡相交：一次模拟绕行的通行成本','2008 历史编目与 2026 静态路网叠加；不等于当年或当前实际封路','05  结果与实验');
+if(priv)await image(s,m('historical_route_scenario.png'),63,176,720,468,'实际路网历史面相交的F1基线与模拟绕行');else schema(s,63,183,715,442,'历史面相交模拟流程（非真实地图）');
+const d=gfdb.demo_drive_aggregate;
+number(s,815,188,395,fmt(d.baseline_time_s/60,1)+' min','正常基线','163 条有向路径边');
+number(s,815,388,395,fmt(d.blocked_time_s/60,1)+' min','历史相交模拟','521 条有向路径边',C.red);
+addText(s,815,575,390,58,'模拟封闭 90 物理段（130 车行边）\n清空恢复，不是实际封路。',{size:12,color:C.muted});
+notes(s,['取同一固定100车行OD序列首个核心区内且F1有正有限增加示例。实际时间1367.67→3738.18秒、共增加2370.51秒，真实路径边163→521。历史真实源是Xu2008面；只在主动选择情景时关闭与其相交的90条当前OSM物理路段，车行对应130条有效有向边。不把2008编目当当前危险或实际路损。F1/F2/F3由200固定OD比较共600组，各项SciPy/Dijkstra/A*一致，无成本下降；三套k3/10分钟覆盖均7.2697%，保留F3车行无效应。原基本90.03s小路段B情景仍保留在第2、16页。'],['experiments/published/ground_failure_inventory_audit.json','experiments/published/ground_failure_rebuild_audit.json','experiments/published/browser_ground_failure_p15.json','experiments/published/export_ground_failure_p15.json']);}
 // 16 native damage sensitivity.
 {
 let s=page('灾损速度系数从 1 降到 0，最优时间单调增加','6 个模拟状态均经过 Dijkstra/A* 一致性检查','05  结果与实验');
@@ -181,17 +186,17 @@ notes(s,['随机种子固定，按距离分层，四组A基线500对各、B封�
 let s=page('受阻后重选址恢复 2.56 个百分点的覆盖','场景 C 是针对设施接入的教学压力测试，不是真实灾情','05  结果与实验');
 chart(s,'bar',63,185,655,366,['A 正常','B 普通封路','C 接入受阻'],[{name:'固定设施',values:scenarios.map(r=>+r.fixed_coverage_pct.toFixed(4)),fill:C.gray},{name:'重选址',values:scenarios.map(r=>+r.reselected_coverage_pct.toFixed(4)),fill:C.teal}],{dataLabels:{showValue:true,position:'outEnd',textStyle:{fontSize:'11pt',typeface:font},numberFormatCode:'0.00"%"'},yAxis:{min:0,textStyle:{fontSize:'11pt',typeface:font},majorGridlines:{style:'solid',fill:C.faint,width:.7},numberFormatCode:'0"%"'}});
 number(s,753,200,455,fmt(sens.exhaustive_checks.reduce((a,b)=>a+b.combinations,0)),'独立穷举组合','37候选，k=1–3，5/10/15分钟');small(s,755,390,440,116,'九组：贪婪与精确最优相同','样本验证，不证明一般全局最优。');addText(s,755,523,444,45,fmt(oracle.actual_boolean_decisions)+' 次独立覆盖判定全部一致',{size:14,bold:true,color:C.deep});
-noteBar(s,63,590,1154,'普通封路 B 覆盖未下降也如实记录；接入受阻 C：7.27% → 4.46% → 7.01%');
-notes(s,['C在B基础上关闭一个已选候选的相邻接入段。固定站址覆盖20717人，重选后32600人，比固定受阻提升2.5558pp。另做5/10/15/20分钟×k1–6共24格敏感性；穷举25,419组合仅含5/10/15分钟k1–3，9组贪婪值等于精确最优。合成反例单测证明贪婪一般非全局最优。独立SQLite/SciPy反图Oracle共8,211,040次候选需求覆盖判定，全同；504,154覆盖时长误差0。阶数k1/3/6/37独立逐轮一致。'],['experiments/published/scenario_results.csv','experiments/published/sensitivity.json','backend/tests/test_differential.py','experiments/published/independent_coverage_oracle.json','experiments/published/candidate_site_review.json']);}
+noteBar(s,63,590,1154,'普通 B 与历史 F1/F2/F3 覆盖均不变；定向接入压力 C：7.27% → 4.46% → 7.01%');
+notes(s,['C在B基础上关闭一个已选候选的相邻接入段。固定站址覆盖20717人，重选后32600人，比固定受阻提升2.5558pp。另做5/10/15/20分钟×k1–6共24格敏感性；穷举25,419组合仅含5/10/15分钟k1–3，9组贪婪值等于精确最优。合成反例单测证明贪婪一般非全局最优。独立SQLite/SciPy反图Oracle共8,211,040次候选需求覆盖判定，全同；504,154覆盖时长误差0。阶数k1/3/6/37独立逐轮一致。USGS历史F1/F2/F3的k3/10min固定与重选全部7.2697%，不得把历史滑坡结果换写成定向C的改善。'],['experiments/published/scenario_results.csv','experiments/published/sensitivity.json','backend/tests/test_differential.py','experiments/published/independent_coverage_oracle.json','experiments/published/candidate_site_review.json']);}
 // 20 conclusion and demo.
 {
 let s=deck.slides.add();s.background.fill=C.navy;
 addText(s,62,38,1100,28,'06  验收与答辩',{size:13,bold:true,color:'#84C4B5'});addText(s,62,79,1150,58,'核心功能、实测证据与真实数据边界',{size:30,bold:true,color:C.white,name:'Title'});
-for(let [i,[a,b]] of [[String(tests)+' / '+String(tests),'最终 Python 单测'],[String(Object.keys(browser.checks).length+Object.keys(stateProof.after.checks).length),'真实浏览器记录（47+3）'],['0','浏览器站外网络请求']].entries()){let x=63+i*388;addText(s,x,165,370,76,a,{size:43,bold:true,color:'#8DCDBB'});addText(s,x,244,370,36,b,{size:17,color:C.white,bold:true});}
-line(s,63,311,1216,311,'#3D6266',1);addText(s,63,335,550,40,'现场展示顺序',{size:20,bold:true,color:C.white,name:'Panel heading'});addText(s,63,392,535,156,'01  加载真实图层、规划路径\n02  点选封路并恢复基线\n03  生成 5/10/15 分钟等时圈\n04  选址、调度比较、本地导出',{size:16,color:'#BCD6D1'});
+for(let [i,[a,b]] of [[String(tests)+' / '+String(tests),'最终 Python 单测'],[String(Object.keys(browser.checks).length+Object.keys(stateProof.checks || stateProof.after.checks).length+historyBrowser.check_count),'真实浏览器（47+3+9）'],['0','浏览器站外网络请求']].entries()){let x=63+i*388;addText(s,x,165,370,76,a,{size:43,bold:true,color:'#8DCDBB'});addText(s,x,244,370,36,b,{size:17,color:C.white,bold:true});}
+line(s,63,311,1216,311,'#3D6266',1);addText(s,63,335,550,40,'现场展示顺序',{size:20,bold:true,color:C.white,name:'Panel heading'});addText(s,63,392,535,156,'01  加载真实图层、规划路径\n02  点选或历史模拟封路、恢复\n03  生成 5/10/15 分钟等时圈\n04  选址、调度比较、本地导出',{size:16,color:'#BCD6D1'});
 addText(s,671,335,522,40,'仍需确认的现实条件',{size:20,bold:true,color:C.white,name:'Panel heading'});addText(s,671,392,526,156,'官方避难所名录、容量、实时灾损\n六对几何相交、完整交通法规约束\n教师审批、真实组员分工、Windows 实机',{size:15,color:'#BCD6D1'});
 footer(s,20,'感谢聆听  |  课堂演示与实验数据均可复现',true);
-notes(s,['演示时优先跑示例路径→固定或手工封路→清空→等时圈→选址→对比→本地下载。另前端7项单测全部通过；最新干净Linux首次安装到ready约67.12秒、11项实际HTTP含JRC本地PNG；4个实际GeoJSON独立转换为EPSG:32648 GPKG，2份JSON真实场景复核。课程核心软件已提供证据，但不代表实际救援系统得到官方认可。准备在Windows现场复验，另有Python应用进程loopback守卫11个API检查；实际Win64离线wheel包31文件已核官方SHA、目标依赖闭包及dry-run。未实体Windows执行。将老师批准和小组真实分工补入学校交付材料。'],['docs/course_acceptance.md','docs/DELIVERY.md','experiments/published/final_browser_checks.json']);}
+notes(s,['演示时优先跑示例路径→固定或手工封路→清空→等时圈→选址→对比→本地下载。另前端7项单测全部通过；实际新增9条历史浏览器交互检查，整体47+3+9真实记录无站外/JS异常。最新干净Linux首次安装到ready65.41秒、14项实际HTTP，包含JRC本地PNG与USGS历史/F1；4个实际GeoJSON独立转换为EPSG:32648 GPKG，2份JSON真实场景复核。课程核心软件已提供证据，但不代表实际救援系统得到官方认可。准备在Windows现场复验，另有Python应用进程loopback守卫15项实际本机HTTP检查，应用非回环尝试0；实际Win64离线wheel包31文件已核官方SHA、目标依赖闭包及dry-run。未实体Windows执行。将老师批准和小组真实分工补入学校交付材料。'],['docs/course_acceptance.md','docs/DELIVERY.md','experiments/published/final_browser_checks.json']);}
 if(deck.slides.items.length!==20)throw Error('Expected 20 slides');
 await fs.mkdir(out,{recursive:true});const f=path.join(out,'draft.pptx');await(await PresentationFile.exportPptx(deck)).save(f);
 for(const [i,s] of deck.slides.items.entries()){const png=await deck.export({slide:s,format:'png',scale:1});await fs.writeFile(path.join(out,'slide-'+String(i+1).padStart(2,'0')+'.png'),new Uint8Array(await png.arrayBuffer()))}

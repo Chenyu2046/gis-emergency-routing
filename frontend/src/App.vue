@@ -14,10 +14,10 @@ const thresholdOptions=[5,10,15],thresholds=ref([5,10,15]),k=ref(3),maxMinutes=r
 const intent=ref(''),blocked=ref([]),polygons=ref([]),drawPoints=ref([]),damaged=ref({}),damageFactor=ref(.5)
 const result=ref(null),baseline=ref(null),isoResult=ref(null),sitingResult=ref(null),comparison=ref(null),exportScope=ref('current')
 const busy=ref(false),notice=ref('正在加载真实数据…'),problem=ref(''),riskVisible=ref(false),popVisible=ref(false),waterVisible=ref(true),modeLoading=ref(false)
-const mapEl=ref(),chartEl=ref(),showChart=ref(true),historicalVisible=ref(false),terrainMode=ref('none'),waterOccurrenceVisible=ref(false)
-let map,roadLayer,roadsById=new Map(),hazardLayer,historicalLayer,terrainLayer,waterOccurrenceLayer,facilityLayer,areaLayer,popLayer,originLayer,resultLayer,isoLayer,coverageLayer,drawLayer,chart=null
+const mapEl=ref(),chartEl=ref(),showChart=ref(true),historicalVisible=ref(false),terrainMode=ref('none'),waterOccurrenceVisible=ref(false),groundFailureVisible=ref(false),groundScenarioLoading=ref(false)
+let map,roadLayer,roadsById=new Map(),hazardLayer,historicalLayer,terrainLayer,waterOccurrenceLayer,groundFailureLayer,facilityLayer,areaLayer,popLayer,originLayer,resultLayer,isoLayer,coverageLayer,drawLayer,chart=null
 let routeVersion=0,workVersion=0,roadVersion=0,pickVersion=0,dead=false,lastRouteRequest=null,lastRouteFullRequest=null,lastIsoRequest=null,lastSitingRequest=null,lastCompareRequest=null
-let populationPromise=null,resizeObserver=null
+let populationPromise=null,groundFailurePromise=null,groundFailurePayload=null,resizeObserver=null
 const roadCache=new Map()
 const fmt=(n,d=0)=>n==null?'—':Number(n).toLocaleString('zh-CN',{maximumFractionDigits:d,minimumFractionDigits:d})
 const dur=s=>s==null?'—':s<60?fmt(s,1)+' 秒':fmt(s/60,1)+' 分钟'
@@ -307,6 +307,55 @@ async function demo(){
   }
   baseline.value=null;refreshPoints();await plan()
 }
+// The historical inventory is display-only until someone explicitly loads the
+// separate teaching closure. Turning the display off never clears an active scenario.
+async function getGroundFailure(){
+  if(groundFailurePayload)return groundFailurePayload
+  groundFailurePromise??=api('/network/ground-failure-reference').then(data=>{groundFailurePayload=data;return data}).finally(()=>{groundFailurePromise=null})
+  return await groundFailurePromise
+}
+async function showGroundFailure(v){
+  const info=meta.value?.ground_failure_reference
+  if(!info?.available||dead)return
+  if(!v){
+    if(groundFailureLayer)map?.removeLayer(groundFailureLayer)
+    map?.attributionControl.removeAttribution(info.source_attribution)
+    return
+  }
+  try{
+    const data=await getGroundFailure()
+    if(dead||!groundFailureVisible.value)return
+    if(!groundFailureLayer){
+      const renderer=L.canvas({pane:'groundFailurePane'})
+      groundFailureLayer=L.geoJSON(data.feature_collection,{
+      pane:'groundFailurePane',interactive:false,renderer,
+      style:f=>f.properties.role==='primary_xu'?{color:'#a5502c',weight:1.1,fillColor:'#c17739',fillOpacity:.45}:{color:'#445da3',weight:1.4,fillColor:'#7088cb',fillOpacity:.13,dashArray:'4 3'},
+      pointToLayer:(f,ll)=>L.circleMarker(ll,{pane:'groundFailurePane',renderer,radius:3.2,color:'#6a387f',weight:1.3,fillColor:'#b485c1',fillOpacity:.75,interactive:false})
+      })
+    }
+    groundFailureLayer.addTo(map);map.attributionControl.addAttribution(info.source_attribution)
+  }catch(e){
+    if(!dead&&groundFailureVisible.value){groundFailureVisible.value=false;problem.value='历史滑坡图层加载失败：'+e.message}
+  }
+}
+async function loadGroundScenario(){
+  const info=meta.value?.ground_failure_reference
+  if(!info?.demo_available||tab.value!=='route'||mode.value!=='drive'||impedance.value!=='time'||busy.value||modeLoading.value)return
+  const guard={routeVersion,workVersion,pickVersion}
+  groundScenarioLoading.value=true
+  try{
+    const {demo:d}=await getGroundFailure()
+    // Do not overwrite a newer map action or navigation while the local file loads.
+    if(dead||tab.value!=='route'||mode.value!=='drive'||impedance.value!=='time'||guard.routeVersion!==routeVersion||guard.workVersion!==workVersion||guard.pickVersion!==pickVersion)return
+    if(!d.simulation_only||d.scenario_id!=='F1_xu_polygon_intersection'||d.blocked_segment_ids.length!==info.primary_intersection_segment_count)throw Error('历史相交示例未通过数据完整性检查。')
+    origin.value=d.origin;destination.value=d.destination;center.value=null;facility.value=null
+    pickVersion++;blocked.value=[...d.blocked_segment_ids];polygons.value=[];damaged.value={};drawPoints.value=[];intent.value=''
+    map?.getContainer().style.removeProperty('cursor');changedOD();invalidateScenarioAnalysis();refreshPoints();paintRoads();drawPolygons()
+    groundFailureVisible.value=true
+    await plan(false)
+    if(!dead&&result.value?.reachable)notice.value='历史滑坡面相交教学封路已模拟；非2008实际封路，非当前灾情。'
+  }catch(e){if(!dead)problem.value=e.message}finally{groundScenarioLoading.value=false}
+}
 async function togglePopulation(){
   popVisible.value=!popVisible.value
   if(!popVisible.value){if(popLayer)map.removeLayer(popLayer);return}
@@ -352,6 +401,7 @@ watch(waterOccurrenceVisible,v=>{
   image.on('error',()=>{if(waterOccurrenceLayer===image)problem.value='历史水体参考加载失败，请检查本地数据完整性。'})
   waterOccurrenceLayer=image.addTo(map);map.attributionControl.addAttribution(info.source_attribution)
 })
+watch(groundFailureVisible,showGroundFailure)
 watch(historicalVisible,v=>{if(historicalLayer){if(v){historicalLayer.addTo(map);map.attributionControl.addAttribution("NASA GSFC / COOLR")}else{map.removeLayer(historicalLayer);map.attributionControl.removeAttribution("NASA GSFC / COOLR")}}})
 watch(mode,async()=>{pickVersion++;invalidateRouteOutput();invalidateWork();baseline.value=null;await loadRoads()})
 watch([direction,facility,thresholds],()=>{if(tab.value==='service')invalidateWork()},{deep:true})
@@ -360,7 +410,7 @@ function fit(){if(meta.value){const [l,b,r,t]=meta.value.bbox_wgs84;map.fitBound
 onMounted(async()=>{
   map=L.map(mapEl.value,{zoomControl:true,preferCanvas:true,attributionControl:true,minZoom:9,maxZoom:19}).setView([31.005,103.64],13)
   L.control.scale({metric:true,imperial:false,position:'bottomleft',maxWidth:100}).addTo(map)
-  for(const [p,z] of [['terrainPane',210],['waterOccurrencePane',245],['waterPane',250],['populationPane',310],['roadPane',350]]){map.createPane(p).style.zIndex=z}
+  for(const [p,z] of [['terrainPane',210],['waterOccurrencePane',245],['waterPane',250],['populationPane',310],['groundFailurePane',340],['roadPane',350]]){map.createPane(p).style.zIndex=z}
   if(new URLSearchParams(location.search).has('e2e'))window.__GIS_MAP_TEST__=map;map.attributionControl.setPrefix(false);map.attributionControl.addAttribution('© OpenStreetMap contributors · Copernicus DEM · WorldPop 2025')
   originLayer=L.layerGroup().addTo(map);resultLayer=L.layerGroup().addTo(map);isoLayer=L.layerGroup().addTo(map);coverageLayer=L.layerGroup().addTo(map);drawLayer=L.layerGroup().addTo(map)
   map.on('click',onMapClick)
@@ -396,6 +446,8 @@ onUnmounted(()=>{dead=true;resizeObserver?.disconnect();chart?.dispose();map?.re
             <div class="field"><label>算法</label><select v-model="algorithm"><option value="both">Dijkstra + A* 对比</option><option value="dijkstra">Dijkstra</option><option value="astar">A*</option></select></div>
             <button class="primary" data-testid="plan" :disabled="busy||modeLoading" @click="plan(false)">计算路线 <span>→</span></button>
             <button class="ghost full" data-testid="demo" :disabled="busy||modeLoading||!meta" @click="demo">加载示例路线</button>
+            <button v-if="meta?.ground_failure_reference?.demo_available" class="ghost full historical-demo" data-testid="ground-failure-demo" :disabled="busy||modeLoading||groundScenarioLoading||mode!=='drive'||impedance!=='time'" title="替换当前起终点与模拟情景；使用车辆最快时间，历史滑坡面相交仅作教学封路" @click="loadGroundScenario">{{groundScenarioLoading?'加载历史图层…':'复现历史相交封路（模拟）'}}</button>
+            <p v-if="meta?.ground_failure_reference?.demo_available && (mode!=='drive'||impedance!=='time')" class="hint">历史相交示例使用车辆最快时间。</p>
           </template>
           <template v-if="tab==='service'">
             <div class="label">网络方向</div><div class="segmented"><button :class="{selected:direction==='outbound'}" @click="direction='outbound';mode='drive'">救援出站</button><button :class="{selected:direction==='inbound'}" @click="direction='inbound';mode='walk'">疏散入站</button></div>
@@ -426,8 +478,8 @@ onUnmounted(()=>{dead=true;resizeObserver?.disconnect();chart?.dispose();map?.re
       <section class="map-wrap">
         <div class="map-toolbar"><div><strong>{{meta?.study_area||'四川省都江堰市'}}</strong><span> EPSG:4326 显示 · UTM 48N 计算</span></div><button @click="fit">◎ 全域</button></div>
         <div ref="mapEl" class="map-view" data-testid="map"></div>
-        <div class="floating-tools"><button :class="{selected:riskVisible}" @click="riskVisible=!riskVisible">易灾参考</button><button :class="{selected:popVisible}" @click="togglePopulation">人口分布</button><button :class="{selected:waterVisible}" @click="waterVisible=!waterVisible">水系 / 环境</button><button v-if="meta?.water_reference?.available" data-testid="water-occurrence-toggle" :aria-pressed="waterOccurrenceVisible" :class="{selected:waterOccurrenceVisible}" @click="waterOccurrenceVisible=!waterOccurrenceVisible">遥感水体</button><button v-if="meta?.historical_reference?.available" data-testid="historical-toggle" :class="{selected:historicalVisible}" @click="historicalVisible=!historicalVisible">历史报告</button><select v-if="meta?.terrain?.available" data-testid="terrain-select" aria-label="地形图层" v-model="terrainMode"><option value="none">地形关闭</option><option value="hillshade">地形阴影</option><option value="slope">坡度参考</option></select></div>
-        <div class="map-guide">{{mapsHint}}</div><div class="map-legend"><template v-if="terrainMode==='slope'"><b>地表坡度（非灾害概率）</b><span v-for="row in meta?.terrain?.slope_legend" :key="row.label"><i class="slope-swatch" :style="{background:row.color}"></i>{{row.label}}</span></template><template v-if="waterOccurrenceVisible&&meta?.water_reference?.available"><b data-testid="water-occurrence-legend">历史水体出现频率</b><span v-for="row in meta.water_reference.legend" :key="row.label"><i class="slope-swatch" :style="{background:row.color}"></i>{{row.label}}</span></template><template v-if="riskVisible"><b data-testid="risk-proxy-legend">易灾环境参考（非灾害概率）</b><span><i class="l-line risk-mid"></i>中参考</span><span><i class="l-line risk-high"></i>高参考</span></template><span><i class="l-line"></i>道路</span><span><i class="l-line route"></i>规划路线</span><span><i class="l-line closure"></i>模拟封闭</span><span><i class="l-line damage"></i>灾损折减</span><span><i class="dot red"></i>医院</span><span><i class="dot green"></i>候选设施</span></div>
+        <div class="floating-tools"><button :class="{selected:riskVisible}" @click="riskVisible=!riskVisible">易灾参考</button><button :class="{selected:popVisible}" @click="togglePopulation">人口分布</button><button :class="{selected:waterVisible}" @click="waterVisible=!waterVisible">水系 / 环境</button><button v-if="meta?.water_reference?.available" data-testid="water-occurrence-toggle" :aria-pressed="waterOccurrenceVisible" :class="{selected:waterOccurrenceVisible}" @click="waterOccurrenceVisible=!waterOccurrenceVisible">遥感水体</button><button v-if="meta?.historical_reference?.available" data-testid="historical-toggle" :class="{selected:historicalVisible}" @click="historicalVisible=!historicalVisible">历史报告</button><button v-if="meta?.ground_failure_reference?.available" data-testid="ground-failure-toggle" :aria-pressed="groundFailureVisible" :class="{selected:groundFailureVisible}" @click="groundFailureVisible=!groundFailureVisible">历史滑坡</button><select v-if="meta?.terrain?.available" data-testid="terrain-select" aria-label="地形图层" v-model="terrainMode"><option value="none">地形关闭</option><option value="hillshade">地形阴影</option><option value="slope">坡度参考</option></select></div>
+        <div class="map-guide">{{mapsHint}}</div><div class="map-legend"><template v-if="terrainMode==='slope'"><b>地表坡度（非灾害概率）</b><span v-for="row in meta?.terrain?.slope_legend" :key="row.label"><i class="slope-swatch" :style="{background:row.color}"></i>{{row.label}}</span></template><template v-if="waterOccurrenceVisible&&meta?.water_reference?.available"><b data-testid="water-occurrence-legend">历史水体出现频率</b><span v-for="row in meta.water_reference.legend" :key="row.label"><i class="slope-swatch" :style="{background:row.color}"></i>{{row.label}}</span></template><template v-if="groundFailureVisible"><b data-testid="ground-failure-legend">2008 历史滑坡编目</b><span><i class="slope-swatch" style="background:#c17739"></i>Xu 滑坡面</span><span><i class="slope-swatch" style="background:#7088cb"></i>Li 滑坡面</span><span><i class="dot" style="background:#b485c1"></i>Gorum 滑坡点</span></template><template v-if="riskVisible"><b data-testid="risk-proxy-legend">易灾环境参考（非灾害概率）</b><span><i class="l-line risk-mid"></i>中参考</span><span><i class="l-line risk-high"></i>高参考</span></template><span><i class="l-line"></i>道路</span><span><i class="l-line route"></i>规划路线</span><span><i class="l-line closure"></i>模拟封闭</span><span><i class="l-line damage"></i>灾损折减</span><span><i class="dot red"></i>医院</span><span><i class="dot green"></i>候选设施</span></div>
         <div v-if="busy" class="busy-overlay"><span class="spinner"></span> 执行网络分析…</div>
       </section>
       <aside class="right-panel">
@@ -436,6 +488,7 @@ onUnmounted(()=>{dead=true;resizeObserver?.disconnect();chart?.dispose();map?.re
         <div v-if="meta?.topology_stats_by_mode?.[mode]" class="status-note" data-testid="topology-summary">无向物理路段 {{fmt(meta.topology_stats_by_mode[mode].undirected_physical_segments)}} · 端点 {{fmt(meta.topology_stats_by_mode[mode].degree_one_nodes)}}（保留合法尽端）</div>
         <div v-if="terrainMode!=='none'" class="status-note" data-testid="terrain-summary">真实 DSM 30m {{terrainMode==='slope'?'坡度':'地形阴影'}}显示；EPSG:3857 仅用于显示，原始分析仍为 UTM 48N。非实测道路坡度。</div>
         <div v-if="riskVisible" class="status-note" data-testid="risk-proxy-summary">原易灾参考按地表坡度、OSM 水体/燃油/工业邻近分级；颜色并非真实灾害危险度，须现场核查。不自动封闭道路。</div><div v-if="waterOccurrenceVisible && meta?.water_reference?.available" class="status-note" data-testid="water-occurrence-summary">JRC 1984–2024 历史水体出现频率；30m UTM 分析参考，EPSG:3857 仅显示。非洪水概率、实时险情或积水深度，不参与路权与阻断。Source: EC JRC/Google</div><div v-if="historicalVisible && meta?.historical_reference?.available" class="status-note" data-testid="historical-summary">NASA 历史报告 {{meta.historical_reference.report_count}} 条；显示 {{meta.historical_reference.displayable_count}} 个定位≤1km参考及误差圈；较粗 {{meta.historical_reference.coarse_hidden_count}} 条不定位。不参与风险权重。</div>
+        <div v-if="groundFailureVisible&&meta?.ground_failure_reference?.available" class="status-note" data-testid="ground-failure-summary">USGS 汇编 2008-05-12 地震历史滑坡：Xu 198 面、Li 156 面、Gorum 76 点（编目可能重复）。非当前灾情，不自动影响路权；仅显式历史相交模拟才封闭道路。</div>
         <div v-if="problem" role="alert" class="alert" data-testid="error">{{problem}}</div>
         <div v-else class="status-note" role="status" data-testid="notice">{{notice}}</div>
         <template v-if="tab==='route'">

@@ -128,7 +128,7 @@ def main(root,out,page_map=None):
     src=root/'docs/private/实训总报告.md';text=src.read_text(encoding='utf-8');text=text.split('## 最终课程专项复验补充')[0];lines=text.splitlines();start=lines.index('## 摘要');lines=lines[start:]
     d=Document();setup(d);cover(d)
     items=entries(lines);bookmarks={title:i for i,(_,title) in enumerate(items,1)};contents(d,items,page_map or {})
-    maps=root/'docs/private/presentation/maps';shots=root/'experiments/outputs/e2e-p13-final-v2';exper=root/'experiments/outputs';figures={
+    maps=root/'docs/private/presentation/maps';shots=root/'experiments/outputs/e2e-p15-final';exper=root/'experiments/outputs';figures={
       '## 3 网络构建与空间数据库':[(maps/'terrain.png','图 1　研究区地形、骨干道路与水系（Copernicus GLO-30、OSM 真实来源；研究区非行政边界）',10.4),(maps/'population_facilities.png','图 2　人口格网和医院/候选设施（WorldPop 2025 模型、OSM；非官方避难场所）',10.4)],
       '### 4.2 Dijkstra 与 A*':[(maps/'risk.png','图 3　坡度与危险环境参考分级（教学代理，非灾害概率或官方隐患图）',9.5)],
       '### 4.3 方向敏感服务区':[(maps/'hand_calculation.png','图 4　独立合成7节点、10有向边手算图（L为米，t为秒；非真实研究区空间数据）',15.4)],
@@ -138,7 +138,8 @@ def main(root,out,page_map=None):
       '### 6.5 深度迭代：敏感性与独立精确校验':[(shots/'07_isochrone_overview.png','图 9　实际交互入站等时圈，着色范围为可达路网缓冲近似',16.0),(shots/'08_siting_overview.png','图 10　真实格网与候选设施计算的最大覆盖及服务范围结果',16.0)],
       '### 6.11 本地导出与独立GIS复核（P9）':[(shots/'15_local_export.png','图 11　实际浏览器本地结果导出与米制比例尺（真实数据不公开）',13.5)],
       '### 6.13 遥感历史水体与OSM邻水环境交叉核验（P11）':[(maps/'water_occurrence.png','图 12　真实历史水体出现频率和道路邻水参考（Source: EC JRC/Google；OSM；非实际灾害）',15.1)],
-      '## 7 运行、演示与学习总结':[(shots/'14_slope_risk_overlay.png','图 13　真实坡度栅格、易灾路段代理和水系环境的本机叠加展示',15),(exper/'coverage_curve.png','图 14　10 分钟阈值下 k=1～6 实际覆盖率曲线，分母固定',14.6)]}
+      '### 6.17 USGS 历史滑坡面编目、路网相交及情景复核（P15）':[(maps/'historical_inventory.png','图 13　真实2008历史滑坡编目与当前静态OSM路网（USGS GFDB及原始作者；非当前险情）',15.1)],
+      '## 7 运行、演示与学习总结':[(maps/'historical_route_scenario.png','图 14　历史滑坡面相交的F1明确教学闭路模拟（真实路线几何，非历史实际封路）',15.1),(exper/'history-p15-final/18_historical_scenario.png','图 15　实际本机WebGIS复现历史相交情景和两算法一致结果（模拟非实况）',15),(shots/'14_slope_risk_overlay.png','图 16　真实坡度栅格、易灾路段代理和水系环境的本机叠加展示',15),(exper/'coverage_curve.png','图 17　10 分钟阈值下 k=1～6 实际覆盖率曲线，分母固定',14.6)]}
     i=0
     while i<len(lines):
         x=lines[i].strip()
@@ -162,7 +163,7 @@ def main(root,out,page_map=None):
         i+=1
     # Evidence index and a truthful division template, not fake student roles.
     heading=d.add_heading('附录 A　交付材料与验收索引',1);bookmark(heading,bookmarks[heading.text])
-    add_table(d,[['交付材料','实际文件（项目根目录）','状态'],['原始数据与校验','data/raw/metadata.md、source_manifest.json','可追溯'],['空间数据库','data/processed/emergency_data.gpkg、graph_qa.json','实测'],['历史参考层','historical_hazards/；water_reference/（data/private_input/）','可选，不改变权重'],['算法与API源码','backend/app；pipeline','源码+测试'],['真实前端与截图','frontend/dist；experiments/outputs/e2e-p13-final-v2/','实测生产构建'],['实验与验收','experiments/published/；docs/course_acceptance.md','原始需求逐项'],['答辩','20页PPT与逐页讲稿','完整，可编辑']],compact=True,widths=[4.3,9.1,3.0])
+    add_table(d,[['交付材料','实际文件（项目根目录）','状态'],['原始数据与校验','data/raw/metadata.md、source_manifest.json','可追溯'],['空间数据库','data/processed/emergency_data.gpkg、graph_qa.json','实测'],['历史参考层','historical_hazards/；water_reference/；ground_failure_inventory/（data/private_input/）','可选，不改变权重'],['算法与API源码','backend/app；pipeline','源码+测试'],['真实前端与截图','frontend/dist；experiments/outputs/e2e-p15-final/','实测生产构建'],['实验与验收','experiments/published/；docs/course_acceptance.md','原始需求逐项'],['答辩','20页PPT与逐页讲稿','完整，可编辑']],compact=True,widths=[4.3,9.1,3.0])
     heading=d.add_heading('附录 B　小组真实分工及指导审核（待组员填写）',1);bookmark(heading,bookmarks[heading.text])
     paragraph(d,'原始课程要求地学分析、算法实现、后端数据库、前端报告四类角色轮换。以下留空由实际小组核对贡献及答辩分工，不记录虚构个人经历。',no_indent=True)
     add_table(d,[['成员姓名/学号','实际承担及代码/材料佐证','答辩分工'],*[['待填','待填','待填'] for _ in range(7)]],compact=True,widths=[4.0,8.5,3.9])

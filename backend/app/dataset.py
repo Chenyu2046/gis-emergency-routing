@@ -17,6 +17,7 @@ from .core.mclp import Demand,Candidate
 from .historical import load_reference
 from .terrain import load_terrain
 from .water_reference import load_water_reference
+from .ground_failure_reference import load_ground_failure_reference
 
 PROJECT=Transformer.from_crs(4326,32648,always_xy=True)
 DISPLAY=Transformer.from_crs(32648,4326,always_xy=True)
@@ -77,6 +78,7 @@ class Dataset:
                 features.append(feature(line,{'segment_id':sid,'edge_ids':list(ids2),'network_mode':m,'road_class':e.road_class,'name':e.name,'length_m':e.length_m,'risk_proxy_level':e.risk_proxy_level,'directions':[road_attributes[k]['direction'] for k in ids2],'oneway_raw':road_attributes[e.edge_id]['oneway_raw']}))
             self.segment_trees[m]=(seg_ids,STRtree(lines));self.road_features[m]=fc(features)
             self.all_segment_ids.update(seg_ids);self.all_edge_ids.update(g.edges_by_id)
+        self.ground_failure_reference,self.ground_failure_payload=load_ground_failure_reference(path.parent.parent/'private_input/ground_failure_inventory',self.cfg['bbox'],self.cfg['buffer'],self.all_segment_ids)
         self.demands=[];self.demand_geometry={}
         for r in frame(path,'demand_points').itertuples():
             d=Demand(str(r.demand_id),float(r.population),oid(r.nearest_walk_node_id),clean(r.walk_access_time_s),float(r.geometry.x),float(r.geometry.y))

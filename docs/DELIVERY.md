@@ -41,3 +41,6 @@
 
 ## P11 真实遥感环境源的独立发布范围
 公开JRC官方源链接、版本/哈希/许可证、可重建脚本及去标识路段邻近统计。实际原生栅格剪裁、UTM栅格、显示PNG、路段参考GPKG和详细地图只在私有授权包；原生产路网未改。Source: EC JRC/Google。
+
+
+P15 安装与发布边界：真正新Linux x86_64 CPython3.12环境（无继承包、无真实原始全量数据、无测试/制图依赖），通过公开PyPI实际安装31个运行包（另pip），65.41秒健康就绪，pip check PASS；14项实际本机HTTP，包括历史层与F1正常/模拟。已安装依赖后的Python回环守卫+PROJ网络OFF独立冷启动15项HTTP通过，守卫负控有效、应用外网尝试0。环境清单仅云端Linux，无连接的Windows实体电脑；已核Win64离线轮包，不声称实际Windows执行。证据 experiments/published/clean_linux_runtime_p15.json 与授权私有日志；真实地图、源点面、实际设备数据及学校材料不推公开仓库。

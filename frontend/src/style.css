@@ -27,3 +27,4 @@
 .floating-tools{max-width:calc(100% - 54px);flex-wrap:wrap;justify-content:flex-end}.map-legend{max-height:calc(100% - 155px);overflow-y:auto;overscroll-behavior:contain}
 
 .l-line.risk-mid{border-top:3px solid #d1b36d}.l-line.risk-high{border-top:4px solid #c77c35}
+.historical-demo{border-color:#d8c0a9;background:#fbf7f0;color:#805b38;line-height:1.4}

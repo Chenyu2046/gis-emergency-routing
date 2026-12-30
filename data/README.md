@@ -45,3 +45,10 @@ NASA COOLR Reports Points 可选补充历史参考：公开API实际查得3个�
 实际裁剪与衍生GeoTIFF、PNG、逐段参考GPKG仅授权私有目录，原生产GPKG与路权保持SHA不变。历史检测水体不是洪水概率、积水深度、实时灾情或实际阻断，邻近差异留待现场核查。可独立运行 `python -m pipeline.collect_water_reference --download`（显式联网、目标新目录），再 `python -m experiments.water_reference_audit`（输出新私有参考GPKG，不覆盖旧文件）。
 
 P14独立候选源轮廓审计：在已验证的完整四川2026-12-01 PBF上运行 python -m experiments.candidate_site_review --pbf /path/to/sichuan-261201.osm.pbf，哈希须与原data/raw/source_manifest.json完全相符。私有目录data/private_input/candidate_review/输出真实映射轮廓UTM48N、坡度代理和场所筛选36组复算，不增添虚构容量，也不改变GPKG/默认选址。
+
+## P15 历史地灾编目（真实原始及投影派生均私有）
+- 来源：官方 [USGS Earthquake-Triggered Ground-Failure Inventories](https://www.usgs.gov/tools/earthquake-triggered-ground-failure-inventories)；GFDB公共服务层1/2，真实查询2026-12-30；原生3857、查询4326、核心分析32648。
+- data/private_input/ground_failure_inventory/source/：82点及354面原始GeoJSON、独立IDs、含URL/查询范围、时间、字节、SHA及作者的source_metadata.json。原GFDB汇编引用 Schmitt等 DOI 10.5066/F7H70DB4；原作者Xu/Li/Gorum/Cao各自保留。
+- display_features.geojson 为430个真实滑坡几何（未混入6液化点），display_metadata.json 记录显示范围、CRS、统计、哈希；ground_failure_reference.gpkg 包含4个历史库存图层与21,423物理段参照图层，EPSG:32648。scenario_segments.json 为F1/F2/F3显式教学模拟，含实际空间及OD结果，仅私有使用。
+- 无外网离线复现：python -m pipeline.collect_ground_failure_inventory --source-dir data/private_input/ground_failure_inventory/source --out-dir <新的私有目标目录> --summary <新的聚合JSON>。有网源采集用新的来源目录及 --fetch（公开服务内容未来可能变化，应用只接收目前固定源SHA，不能静默接受不同源；需要重新审计及版本更新）。再次用 python -m experiments.verify_ground_failure_delivery --recreated <新目录> --recreated-summary <新聚合JSON> --out <回执JSON> 复核所有非时值、真实几何、字段、固定源/显示/情景SHA。实际独立重建证据 experiments/published/ground_failure_rebuild_audit.json。
+- 历史库存属同一2008地震，经不同团队调查可能重复，不是唯一灾害总数、现实路损或当前隐患概率。默认不改基础路权；只有显式教学模拟才封路，详见报告6.17。

@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "actual_live_server": true,
+  "negative_control": false,
+  "checks": {
+    "cross_tab_route_autorecompute_and_current_export": true,
+    "cross_tab_service_result_and_export_invalidated": true,
+    "late_real_response_ignored_and_new_center_export_current": true
+  },
+  "external_network_requests": 0,
+  "browser_page_errors": 0,
+  "claim_boundary": "Real local Chromium, genuine backend responses. Only latency was controlled for one response; no fabricated data. Exact geographic results remain private."
+}

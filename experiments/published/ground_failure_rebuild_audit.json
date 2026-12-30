@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "all_non_time_aggregate_fields_exact": true,
+  "source_and_derived_exact_sha256": {
+    "display_features.geojson": "1cc849fe74be73b171345764eec1254376d7547fb3ae0eb0379924d6d2b0353e",
+    "scenario_segments.json": "a24d169674b583ccc0cb3e99649d6f2b721bfa676b66f0609702b96a23b8433e",
+    "source/points.geojson": "de7bfe3387a08babc3bdc913b4f1f6125850c16e236027eefa43f0d6f6eb804a",
+    "source/polygons.geojson": "9109bf6c589f778b0d3d206409ab4e7e11ad0920e6f3166ba71f49f2f4dc8c9d",
+    "source/points_ids.json": "ba8b93909a0ae6bb8d73e882b4a98b8ed2fbddac195fcd8cdbb9d540c87276e1",
+    "source/polygons_ids.json": "cfa09b73bc2f0e62a48ed04336ec5758b45c56cf5e2cdda12c48ff679cda1915"
+  },
+  "projected_gpkg_all_fields_geometry_wkb_equality": {
+    "xu2008_polygons": 198,
+    "li2008_polygons": 156,
+    "gorum2008_points": 76,
+    "cao2008_liquefaction_points": 6,
+    "road_historical_reference": 21423
+  },
+  "rebuild_elapsed_s": 38.90785559399956,
+  "original_elapsed_s": 40.256112817998655,
+  "claim_boundary": "Intentionally no claim that separately created SQLite container bytes match metadata timestamps; spatial/field readback and original GPKG hash match."
+}

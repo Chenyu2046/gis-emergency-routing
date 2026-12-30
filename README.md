@@ -62,7 +62,7 @@ OSM © OpenStreetMap contributors，ODbL: https://www.openstreetmap.org/copyrigh
 - [完整交付范围、大小及发布限制](docs/DELIVERY.md)
 
 ### 原始课程方案五专项复核
-见 [原始需求逐项复核与残余限制](docs/course_acceptance.md)。最新 49/49 Python 自动化测试、7/7 前端单元测试、47 条真实浏览器主链及 3 条专项回归记录已通过；NetworkX 有向/无向拓扑审计及实际悬挂边、相交歧义诊断见 [拓扑审计](experiments/published/course_topology_audit.json)。
+见 [原始需求逐项复核与残余限制](docs/course_acceptance.md)。最新 52/52 Python 自动化测试、7/7 前端单元测试、47 条真实浏览器主链、3 条专项状态回归及 9 条历史情景记录已通过；NetworkX 有向/无向拓扑审计及实际悬挂边、相交歧义诊断见 [拓扑审计](experiments/published/course_topology_audit.json)。
 
 补充 [官方数据与相交复核](docs/official_data_review.md)、[PPT设计参考](docs/presentation_design.md)、[敏感性与独立穷举结果](experiments/published/sensitivity.json)。私有完整包可在安装前运行 `python scripts/doctor.py --manifest --no-runtime` 校验全部交付文件。
 
@@ -101,3 +101,9 @@ OSM © OpenStreetMap contributors，ODbL: https://www.openstreetmap.org/copyrigh
 ### P13–P14 内核配对实测与真实场所轮廓复核
 
 五对交替真实A/B保持全部路径和阈值结果精确一致，路线P95配对中位-5.93%、阈值总时长-24.12%，部分分组回退如实保留。重新校验源PBF中44候选/参考，37原候选中33个真实映射面/4仅点；独立36组替代筛选实验全部一致，非正式避难安全判断或容量。参见 [搜索内核A/B](experiments/published/search_kernel_ab.json) 和 [场所轮廓核验](experiments/published/candidate_site_review.json)。
+
+
+### P15 真实历史地灾源与课堂情景
+- 从 USGS GFDB 官方服务获取同一2008年汶川地震历史库存82点/354面，核对服务 count/IDs、固定SHA、源3857/查询4326/分析32648；430个真实滑坡点/面显示（6液化点原始保留、不混用）。两独立面积调查和21,423物理道路几何复核；Xu/Li相交90/71，交集21。
+- 独立显示图层“历史滑坡”默认关闭、不改路权；车辆最快时间可明确选择“复现历史相交封路（模拟）”，替换当前OD及模拟情景。正常22.8→模拟62.3分钟，清空恢复；隐藏图层只关显示，当前模拟仍有效。不是实际2008封路或当前危险。
+- 3套几何历史情景F1/F2/F3，600真实OD情景组，所有SciPy/Dijkstra/A*成本、可达性一致；k3/10分钟三套覆盖无变化。依据及限制见 [真实来源审计](docs/official_data_review.md)、[实际实验](experiments/published/ground_failure_inventory_audit.json)。可选私有数据 ground_failure_inventory/ 含原始库存、5个投影图层、源及派生哈希，不公开实际地理图件。

@@ -16,3 +16,6 @@
 演示脚本源 `docs/presentation_build.mjs`；它以项目根目录和实际结果文件为输入，需合法可用的官方 Artifact Tool 运行时、对应 helper 和 CJK 字体。仅在开发者需要重新生成时使用；普通用户直接打开已经导出的 PPTX，不需安装 Node。所有关键比例、计数、路径与日期均可在 `experiments/published/` 的去标识参数和私有 `experiments/outputs/` 的明细复核。正式上台前按学生真实姓名、组内实际分工和教师要求填写，不伪造贡献。
 
 P7复现：从项目根目录确保安装/可解析相应公开可用的演示文稿authoring runtime，再将环境变量 PRESENTATION_HELPERS 指向该安装提供的 artifact_tool_utils.mjs。运行 node docs/presentation_build.mjs --private（私有数据/图件必需）或 --public；随后运行 docs/normalize_chart_workbooks.py，使用支持PPTX原生图表/表格的结构与布局验证器、逐页渲染复核。作者工具不属于WebGIS运行依赖。P7最终20页、4原生图表、3原生表格、20页讲稿；私有9媒体，公开0实际地理媒体。
+
+
+P15 展示设计复验：沿用官方 GitHub slide skill 与三栏GIS仪表盘、现代信息图的布局参考（见上），使用真正本机生产UI及独立USGS历史来源投影图，非套模板伪造。17/20页不新造图表；四原生图表及三原生表格逐值验证，全部20页带讲者备注；公开版无真实地图媒体。第15页突出实际F1模型结果与“非实际封路”边界。 

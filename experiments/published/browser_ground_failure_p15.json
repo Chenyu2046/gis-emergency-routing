@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "checks": {
+    "optional_layer_default_off_no_closure": true,
+    "actual_430_features_legend_attribution_no_auto_route": true,
+    "hide_overlay_and_replan_same_baseline": true,
+    "explicit_f1_90_physical_130_directed_edges_actual_route": true,
+    "actual_download_preserves_explicit_f1_ids": true,
+    "hiding_reference_does_not_clear_explicit_closure": true,
+    "reset_restores_same_historical_demo_baseline": true,
+    "historical_demo_requires_drive_time": true,
+    "narrow_layout_history_controls_within_viewport": true
+  },
+  "check_count": 9,
+  "external_requests": 0,
+  "page_errors": 0,
+  "actual_historical_demo_baseline_s": 1367.6685752495932,
+  "actual_historical_demo_blocked_s": 3738.18175359289,
+  "actual_f1_physical_segments": 90,
+  "actual_f1_drive_edges": 130,
+  "source_display_features": 430,
+  "claim_boundary": "real local Chromium; historical source and simulated closure, not real disaster navigation; no Windows native test"
+}
