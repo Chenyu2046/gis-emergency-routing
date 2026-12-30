@@ -2,10 +2,10 @@
 No team/teacher information is invented. Run from project root only with private data permission.
 """
 from pathlib import Path
-import argparse,re
+import argparse,json,re
 from docx import Document
 from docx.shared import Cm,Pt,RGBColor
-from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT, WD_TAB_LEADER
 from docx.enum.table import WD_TABLE_ALIGNMENT,WD_CELL_VERTICAL_ALIGNMENT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
@@ -38,6 +38,7 @@ def setup(d):
     h=sec.header.paragraphs[0];h.alignment=WD_ALIGN_PARAGRAPH.RIGHT;set_font(h.add_run('空间信息感知综合实训报告　方案五'),9,False,GRAY)
     f=sec.footer.paragraphs[0];f.alignment=WD_ALIGN_PARAGRAPH.CENTER;set_font(f.add_run('第 '),9,False,GRAY)
     fld=OxmlElement('w:fldSimple');fld.set(qn('w:instr'),'PAGE');f._p.append(fld);set_font(f.add_run(' 页'),9,False,GRAY)
+    update=OxmlElement('w:updateFields');update.set(qn('w:val'),'true');d.settings.element.append(update)
     props=d.core_properties;props.title='基于 GIS 网络分析的灾害应急疏散与救援路径优化系统开发';props.subject='综合实训方案五 私有报告';props.author='课程项目组（真实信息待填）';props.keywords='GIS; Dijkstra; A*; MCLP; WebGIS'
 
 def inline(p,text,size=None):
@@ -93,9 +94,41 @@ def cover(d):
     p=d.add_paragraph();p.alignment=WD_ALIGN_PARAGRAPH.CENTER;p.paragraph_format.first_line_indent=Cm(0);p.paragraph_format.space_before=Pt(18);set_font(p.add_run('2026 年 12 月　教学研究与模拟，非实际灾害指挥'),10,False,GRAY)
     d.add_page_break()
 
-def main(root,out):
+def entries(lines):
+    result=[]
+    for line in lines:
+        text=line.strip()
+        if text.startswith('## '):result.append((1,text[3:]))
+        elif text.startswith('### '):result.append((2,text[4:]))
+    result.extend([(1,'附录 A　交付材料与验收索引'),(1,'附录 B　小组真实分工及指导审核（待组员填写）')])
+    return result
+
+def bookmark(p,number):
+    start=OxmlElement('w:bookmarkStart');start.set(qn('w:id'),str(number));start.set(qn('w:name'),f'GIS_SEC_{number}')
+    end=OxmlElement('w:bookmarkEnd');end.set(qn('w:id'),str(number))
+    p._p.insert(1 if p._p.pPr is not None else 0,start);p._p.append(end)
+
+def contents(d,items,page_map):
+    # Native editable paragraphs with right-tab dot leaders and hyperlink
+    # PAGEREF fields. Cached page numbers match paired final PDF rendering.
+    p=d.add_paragraph();p.alignment=WD_ALIGN_PARAGRAPH.CENTER;p.paragraph_format.first_line_indent=Cm(0);p.paragraph_format.space_after=Pt(10);set_font(p.add_run('目　录'),19,True,INK)
+    for number,(level,title) in enumerate(items,1):
+        p=d.add_paragraph();fmt=p.paragraph_format
+        fmt.left_indent=Cm(.40 if level==2 else 0);fmt.first_line_indent=Cm(0);fmt.space_after=Pt(0.7);fmt.space_before=Pt(0);fmt.line_spacing=1.0
+        fmt.tab_stops.add_tab_stop(Cm(16.0 if level==1 else 15.6),WD_TAB_ALIGNMENT.RIGHT,WD_TAB_LEADER.DOTS)
+        # Keep the clickable label in the same text style as the body.
+        hyperlink=OxmlElement('w:hyperlink');hyperlink.set(qn('w:anchor'),f'GIS_SEC_{number}')
+        run=p.add_run(title);set_font(run,10.5,level==1,INK if level==1 else '303030');p._p.remove(run._r);hyperlink.append(run._r);p._p.append(hyperlink)
+        p.add_run('\t')
+        field=OxmlElement('w:fldSimple');field.set(qn('w:instr'),f'PAGEREF GIS_SEC_{number} \\h')
+        run=p.add_run(str(page_map.get(title,'—')));set_font(run,10.5,level==1,GRAY);p._p.remove(run._r);field.append(run._r);p._p.append(field)
+    p=d.add_paragraph();p.paragraph_format.first_line_indent=Cm(0);p.paragraph_format.space_before=Pt(8);set_font(p.add_run('页码按配套 PDF；Word 内容修改后，可更新域重新生成页码。'),9,False,GRAY)
+    d.add_page_break()
+
+def main(root,out,page_map=None):
     src=root/'docs/private/实训总报告.md';text=src.read_text(encoding='utf-8');text=text.split('## 最终课程专项复验补充')[0];lines=text.splitlines();start=lines.index('## 摘要');lines=lines[start:]
     d=Document();setup(d);cover(d)
+    items=entries(lines);bookmarks={title:i for i,(_,title) in enumerate(items,1)};contents(d,items,page_map or {})
     maps=root/'docs/private/presentation/maps';shots=root/'experiments/outputs/e2e-p11-final-v2';exper=root/'experiments/outputs';figures={
       '## 3 网络构建与空间数据库':[(maps/'terrain.png','图 1　研究区地形、骨干道路与水系（Copernicus GLO-30、OSM 真实来源；研究区非行政边界）',10.4),(maps/'population_facilities.png','图 2　人口格网和医院/候选设施（WorldPop 2025 模型、OSM；非官方避难场所）',10.4)],
       '### 4.2 Dijkstra 与 A*':[(maps/'risk.png','图 3　坡度与危险环境参考分级（教学代理，非灾害概率或官方隐患图）',9.5)],
@@ -113,8 +146,8 @@ def main(root,out):
         if not x:i+=1;continue
         for path,cap,w in figures.get(x,[]):figure(d,path,cap,w)
         if x.startswith('#### '):d.add_heading(x[5:],3)
-        elif x.startswith('### '):d.add_heading(x[4:],2)
-        elif x.startswith('## '):d.add_heading(x[3:],1)
+        elif x.startswith('### '):heading=d.add_heading(x[4:],2);bookmark(heading,bookmarks[x[4:]])
+        elif x.startswith('## '):heading=d.add_heading(x[3:],1);bookmark(heading,bookmarks[x[3:]])
         elif x.startswith('|'):
             group=[]
             while i<len(lines) and lines[i].strip().startswith('|'):
@@ -127,12 +160,12 @@ def main(root,out):
         else:paragraph(d,x,no_indent=x.startswith('**关键词'))
         i+=1
     # Evidence index and a truthful division template, not fake student roles.
-    d.add_heading('附录 A　交付材料与验收索引',1)
+    heading=d.add_heading('附录 A　交付材料与验收索引',1);bookmark(heading,bookmarks[heading.text])
     add_table(d,[['交付材料','实际文件（项目根目录）','状态'],['原始数据与校验','data/raw/metadata.md、source_manifest.json','可追溯'],['空间数据库','data/processed/emergency_data.gpkg、graph_qa.json','实测'],['历史参考层','historical_hazards/；water_reference/（data/private_input/）','可选，不改变权重'],['算法与API源码','backend/app；pipeline','源码+测试'],['真实前端与截图','frontend/dist；experiments/outputs/e2e-p11-final-v2/','实测生产构建'],['实验与验收','experiments/published/；docs/course_acceptance.md','原始需求逐项'],['答辩','20页PPT与逐页讲稿','完整，可编辑']],compact=True,widths=[4.3,9.1,3.0])
-    d.add_heading('附录 B　小组真实分工及指导审核（待组员填写）',1)
+    heading=d.add_heading('附录 B　小组真实分工及指导审核（待组员填写）',1);bookmark(heading,bookmarks[heading.text])
     paragraph(d,'原始课程要求地学分析、算法实现、后端数据库、前端报告四类角色轮换。以下留空由实际小组核对贡献及答辩分工，不记录虚构个人经历。',no_indent=True)
     add_table(d,[['成员姓名/学号','实际承担及代码/材料佐证','答辩分工'],*[['待填','待填','待填'] for _ in range(7)]],compact=True,widths=[4.0,8.5,3.9])
     paragraph(d,'指导教师对选题/研究区/数据源的审核意见：待确认。课程最终格式、实际贡献与评定应由学生团队和授课教师按学校要求完成。',no_indent=True)
     out.parent.mkdir(parents=True,exist_ok=True);d.save(out);print(out)
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--root',type=Path,default=Path('.'));p.add_argument('--out',type=Path,default=Path('docs/private/实训报告_方案五_可编辑.docx'));a=p.parse_args();main(a.root,a.out)
+    p=argparse.ArgumentParser();p.add_argument('--root',type=Path,default=Path('.'));p.add_argument('--out',type=Path,default=Path('docs/private/实训报告_方案五_可编辑.docx'));p.add_argument('--page-map',type=Path);a=p.parse_args();main(a.root,a.out,json.loads(a.page_map.read_text()) if a.page_map else None)

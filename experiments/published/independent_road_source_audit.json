@@ -1,0 +1,84 @@
+{
+  "status": "PASS",
+  "base_database_sha256": "117b132866f88d29255f7593661a05b225edae0bec975d92d55641848b6585a7",
+  "source_osm_sha256": "403fba889dc5c8bba8fdd031c0d08056870058ca5198b8fcac1791eb8f4f67c0",
+  "source_ways": 2717,
+  "source_nodes": 23442,
+  "source_adjacent_node_pairs": 25209,
+  "xml_geojson_way_tags_and_references_exact": true,
+  "max_source_coordinate_difference_degree": 0.0,
+  "conditional_way_tag_counts": {},
+  "independent_geos_geographic_clip": {
+    "all_physical_clipped_segments_including_no_modes": 21702,
+    "geometry_counts": {
+      "boundary_segments": 157,
+      "outside_or_degenerate": 3507
+    },
+    "valid_physical_segments_at_least_one_mode": 21423,
+    "excluded_from_both_modes": 279,
+    "source_and_artificial_boundary_nodes": 19993,
+    "artificial_boundary_nodes": 157,
+    "max_reconstructed_node_coordinate_error_m": 0.0,
+    "max_reconstructed_node_geographic_error_degree": 0.0,
+    "max_directed_edge_endpoint_coordinate_error_m": 0.0,
+    "max_directed_edge_length_error_m": 1.1368683772161603e-13
+  },
+  "all_directed_source_edges_including_omissions_equal": true,
+  "directed_edges_verified": 69641,
+  "direction_count": {
+    "drive": {
+      "1": 16934,
+      "-1": 12705
+    },
+    "walk": {
+      "1": 20001,
+      "-1": 20001
+    }
+  },
+  "one_direction_edges_by_mode": {
+    "drive": 4255
+  },
+  "base_speed_policy_max_abs_error_kmh": 0.0,
+  "independent_scipy_topology": {
+    "drive": {
+      "directed_nodes": 15589,
+      "directed_edges": 29639,
+      "undirected_physical_segments": 16947,
+      "weak_components": 24,
+      "largest_weak_component": 15108,
+      "strong_components": 755,
+      "largest_strong_component": 14185,
+      "degree_one_nodes": 595,
+      "boundary_degree_one_nodes": 141,
+      "non_boundary_degree_one_nodes": 454,
+      "dangling_physical_segments": 594,
+      "isolated_single_segment_components": 1,
+      "leaf_source_classification": {
+        "clipped_boundary_endpoints": 141,
+        "raw_xml_adjacent_pair_degree_one": 382,
+        "raw_xml_more_than_one_adjacent_pair_mode_filter_or_clipping": 72
+      }
+    },
+    "walk": {
+      "directed_nodes": 18599,
+      "directed_edges": 40002,
+      "undirected_physical_segments": 20001,
+      "weak_components": 44,
+      "largest_weak_component": 17253,
+      "strong_components": 44,
+      "largest_strong_component": 17253,
+      "degree_one_nodes": 817,
+      "boundary_degree_one_nodes": 131,
+      "non_boundary_degree_one_nodes": 686,
+      "dangling_physical_segments": 814,
+      "isolated_single_segment_components": 3,
+      "leaf_source_classification": {
+        "clipped_boundary_endpoints": 131,
+        "raw_xml_adjacent_pair_degree_one": 528,
+        "raw_xml_more_than_one_adjacent_pair_mode_filter_or_clipping": 158
+      }
+    }
+  },
+  "claim_boundary": "Exact source/processing/model agreement within FP geometry tolerance. Does not certify traffic legality, general turn/conditional support, geodetic field accuracy, or connect ambiguous bridge/underpass crossings. Source tags and teaching conservative policy only.",
+  "elapsed_s": 6.902038897000239
+}

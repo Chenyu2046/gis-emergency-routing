@@ -93,3 +93,7 @@ OSM © OpenStreetMap contributors，ODbL: https://www.openstreetmap.org/copyrigh
 
 ### P11 真实历史水体辅助参照
 可选“遥感水体”本地真实图层使用实际JRC GSW v1.5 2024 occurrence官方瓦片，经裁剪与30m UTM分析；源数据和许可详见 [来源](data/water_reference_source.json)，[独立邻近核验](experiments/published/water_reference_audit.json)。21,423道路与真实水像元面/OSM主要水系独立比较，120m共同1,705、仅JRC803、仅OSM2,710。历史水体出现频率不是洪水概率/实际险情，独立参考未更改生产图或路权；原始GeoTIFF与逐段参考仅授权私有包。
+
+### P12 独立来源拓扑与最短路真值
+
+真实原始OSM XML/源GeoJSON及独立GEOS裁剪完整复核69,641合法有向边及预期排除；SciPy独立图核验全部2,400历史OD/4,800个算法成本、884组/1,768次重新搜索、174,934实际路径边及30,780,638弧—目标启发一致性检查。见 [源路网独立核验](experiments/published/independent_road_source_audit.json) 与 [最短路独立真值](experiments/published/independent_shortest_path_oracle.json)。静态模型不代表实地合法与安全。

@@ -31,6 +31,8 @@ const httpAB=await read('experiments/published/http_geometry_p9.json');
 const stateProof=await read('experiments/published/browser_state_regression_p11.json');
 const oracle=await read('experiments/published/independent_coverage_oracle.json');
 const waterEvidence=await read('experiments/published/water_reference_audit.json');
+const roadOracle=await read('experiments/published/independent_road_source_audit.json');
+const pathOracle=await read('experiments/published/independent_shortest_path_oracle.json');
 const confidence='真实数据驱动的教学模拟；不用于现场救援指挥';
 function addText(sl,x,y,w,h,t,o={}){const a=sl.shapes.add({name:o.name||'text',geometry:'textbox',position:{left:x,top:y,width:w,height:h},fill:'none',line:none});a.text=t;a.text.style={typeface:font,fontSize:`${o.size||18}pt`,color:o.color||C.ink,bold:o.bold||false,italic:o.italic||false,alignment:o.align||'left',verticalAlignment:o.valign||'top',insets:0,wrap:o.wrap||'square',autoFit:'none'};return a}
 function rect(sl,x,y,w,h,fill=C.white,stroke='none',sw=0,name='panel'){return sl.shapes.add({name,geometry:'rect',position:{left:x,top:y,width:w,height:h},fill,line:{style:'solid',fill:stroke,width:sw}})}
@@ -101,8 +103,8 @@ notes(s,['小图仅手算示意，不是研究区地图。真实图由 NetworkX 
 let s=page('拓扑质量问题显式记录而不是强行修补','车行最大弱连通分量占 96.91%，步行占 92.76%','02  数据与拓扑');
 const d=topology.mode_topology.drive,w=topology.mode_topology.walk;table(s,63,180,725,365,[['指标','车行','步行'],['有向节点',fmt(d.directed_nodes),fmt(w.directed_nodes)],['有向边',fmt(d.directed_edges),fmt(w.directed_edges)],['无向物理段',fmt(d.undirected_physical_segments),fmt(w.undirected_physical_segments)],['弱连通分量',fmt(d.weak_components),fmt(w.weak_components)],['度为 1 的节点',fmt(d.degree_one_nodes),fmt(w.degree_one_nodes)],['悬挂段',fmt(d.dangling_physical_segments),fmt(w.dangling_physical_segments)]],[321,202,202]);
 number(s,833,196,360,'216','未连接的几何相交对','210 有层级标签，6 对待核实',C.orange);small(s,837,411,364,134,'近邻端点额外诊断','5 m 内 16 车 / 26 步；15 / 24 缺证据，不自动连线。');
-noteBar(s,63,573,1154,'21,423 段独立复核：投影 / 测地长度绝对差中位 0.019%，30m 坡度采样全一致');
-notes(s,['NetworkX MultiGraph 与 MultiDiGraph 的节点、物理段、弱/强连通分量统计独立复算，和生成前QA比较。道路源几何无共同OSM节点的216对中，210有高程/桥隧等标签，另6对保留待核验；另5m非边界悬挂端点近邻诊断车16步26，15车24步未明确，不自动连线。真实全21,423段的投影/测地相对差最大0.02146%，30m坡度独立采样无差异。'],['experiments/published/course_topology_audit.json','experiments/published/course_rebuild_summary.json']);}
+noteBar(s,63,573,1154,'独立源 XML / GEOS 裁剪：69,641 有向边及方向、端点与预期排除完全一致');
+notes(s,['NetworkX MultiGraph 与 MultiDiGraph 的节点、物理段、弱/强连通分量统计独立复算，和生成前QA比较。道路源几何无共同OSM节点的216对中，210有高程/桥隧等标签，另6对保留待核验；另5m非边界悬挂端点近邻诊断车16步26，15车24步未明确，不自动连线。真实全21,423段的投影/测地相对差最大0.02146%，30m坡度独立采样无差异。P12从2717原XML way独立GEOS裁剪，复核69641合法边及遗漏；车一度节点141边界、382原尽端、72筛选/裁剪，步131/528/158。独立SciPy强分量车755、步44。'],['experiments/published/course_topology_audit.json','experiments/published/course_rebuild_summary.json','experiments/published/independent_road_source_audit.json']);}
 // 09 edge weight.
 {
 let s=page('四因子共同决定最快时间权重','坡度与环境仅作风险参考；JRC 遥感水体及 NASA 历史报告不加入权重','03  核心算法');
@@ -120,9 +122,9 @@ noteBar(s,63,587,1154,'最快 62 s / 580 m；最短 570 m / 89 s；封闭边3后
 }else{
 rect(s,63,185,550,325,C.white,C.faint,1);addText(s,83,206,500,38,'Dijkstra',{size:22,bold:true,name:'Panel heading'});addText(s,83,262,495,63,'g(n)\n按当前累计最小代价扩展',{size:19,color:C.deep,bold:true});small(s,83,361,495,115,'优先队列 + 前驱边','手算最快 62 秒 / 580 米；最短 570 米 / 89 秒。');
 rect(s,647,185,569,325,C.mint);addText(s,670,206,510,38,'A*',{size:22,bold:true,name:'Panel heading'});addText(s,670,262,510,63,'f(n) = g(n) + h(n)\nh ≤ 从 n 到终点的真实最小代价',{size:18,color:C.deep,bold:true});small(s,670,361,510,115,'距离 / 时间的下界','手算小图仍扩展7节点；封闭边3后找到69秒 / 640米。');
-noteBar(s,63,550,1154,'独立的7节点10有向边手算图及完整逐轮松弛记录见交付 docs/hand_calculation.md');
+noteBar(s,63,550,1154,'独立 SciPy 全核验原4,800成本；另1,768次复跑、174,934路径边完全一致');
 }
-notes(s,['算法不调用 NetworkX shortest_path；NetworkX 作为测试预言机。边长不小于欧氏距离、灾损速度不会上升，时间启发是下界。独立合成手算图有7节点10有向边，Dijkstra取出顺序0/1/2/3/4/5/6，A*为0/1/3/5/2/4/6，均扩展7节点；另外固定40秒可达线比例和25秒入站390/670。边3闭路/0.45折减后69秒，独立差分支持平行边、同点不可达。'],['backend/app/core/search.py','docs/hand_calculation.md','backend/tests/test_toy_graph.py','backend/tests/test_differential.py']);}
+notes(s,['算法不调用 NetworkX shortest_path；NetworkX 作为测试预言机。边长不小于欧氏距离、灾损速度不会上升，时间启发是下界。独立合成手算图有7节点10有向边，Dijkstra取出顺序0/1/2/3/4/5/6，A*为0/1/3/5/2/4/6，均扩展7节点；另外固定40秒可达线比例和25秒入站390/670。边3闭路/0.45折减后69秒，独立差分支持平行边、同点不可达。P12独立SQLite/SciPy前向CSR逐条验证原2400输入4800成本和884组1768次搜索，174934实际路径边/几何及30780638弧—终点启发一致性均通过，最短成本零差。E为实际边模拟新阻断和折减。'],['backend/app/core/search.py','docs/hand_calculation.md','backend/tests/test_toy_graph.py','backend/tests/test_differential.py','experiments/published/independent_shortest_path_oracle.json']);}
 // 11 service area.
 {
 let s=page('正反向阈值搜索回答两种可达性','救援出站：从设施到现场。疏散入站：居民到设施','03  核心算法');
@@ -180,7 +182,7 @@ let s=page('受阻后重选址恢复 2.56 个百分点的覆盖','场景 C 是�
 chart(s,'bar',63,185,655,366,['A 正常','B 普通封路','C 接入受阻'],[{name:'固定设施',values:scenarios.map(r=>+r.fixed_coverage_pct.toFixed(4)),fill:C.gray},{name:'重选址',values:scenarios.map(r=>+r.reselected_coverage_pct.toFixed(4)),fill:C.teal}],{dataLabels:{showValue:true,position:'outEnd',textStyle:{fontSize:'11pt',typeface:font},numberFormatCode:'0.00"%"'},yAxis:{min:0,textStyle:{fontSize:'11pt',typeface:font},majorGridlines:{style:'solid',fill:C.faint,width:.7},numberFormatCode:'0"%"'}});
 number(s,753,200,455,fmt(sens.exhaustive_checks.reduce((a,b)=>a+b.combinations,0)),'独立穷举组合','37候选，k=1–3，5/10/15分钟');small(s,755,390,440,116,'九组：贪婪与精确最优相同','样本验证，不证明一般全局最优。');addText(s,755,523,444,45,fmt(oracle.actual_boolean_decisions)+' 次独立覆盖判定全部一致',{size:14,bold:true,color:C.deep});
 noteBar(s,63,590,1154,'普通封路 B 覆盖未下降也如实记录；接入受阻 C：7.27% → 4.46% → 7.01%');
-notes(s,['C在B基础上关闭一个已选候选的相邻接入段。固定站址覆盖20717人，重选后32600人，比固定受阻提升2.5558pp。另做5/10/15/20分钟×k1–6共24格敏感性；穷举25,419组合仅含5/10/15分钟k1–3，9组贪婪值等于精确最优。合成反例单测证明贪婪一般非全局最优。独立SQLite/SciPy反图Oracle共8,211,040次候选需求覆盖判定，全同；504,154覆盖时长误差0。阶数k1/3/6/37独立逐轮一致。'],['experiments/published/scenario_results.csv','experiments/published/sensitivity.json','backend/tests/test_differential.py']);}
+notes(s,['C在B基础上关闭一个已选候选的相邻接入段。固定站址覆盖20717人，重选后32600人，比固定受阻提升2.5558pp。另做5/10/15/20分钟×k1–6共24格敏感性；穷举25,419组合仅含5/10/15分钟k1–3，9组贪婪值等于精确最优。合成反例单测证明贪婪一般非全局最优。独立SQLite/SciPy反图Oracle共8,211,040次候选需求覆盖判定，全同；504,154覆盖时长误差0。阶数k1/3/6/37独立逐轮一致。'],['experiments/published/scenario_results.csv','experiments/published/sensitivity.json','backend/tests/test_differential.py','experiments/published/independent_shortest_path_oracle.json']);}
 // 20 conclusion and demo.
 {
 let s=deck.slides.add();s.background.fill=C.navy;
