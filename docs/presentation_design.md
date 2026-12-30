@@ -14,3 +14,5 @@
 16:9、20页，深墨色封面与结尾、低饱和绿灰正文、高对比青色主题、橙红风险和变化，中文 Noto Sans CJK SC。章节叙事为研究任务→多源数据与拓扑→四类自主算法→四层实现→实际实验和验收。尽量使用可编辑文本、原生图表、原生表格与几何示意，原始数值来自固定的真实计算证据，所有负结果/假设均保留。私有版地图使用 `experiments/presentation_maps.py` 渲染真实授权经纬度源、已有实际Chromium生产界面截图；公共版用明确标注的非地理原理示意替代，不公开实景地图、路线ID/点位或个人资料。
 
 演示脚本源 `docs/presentation_build.mjs`；它以项目根目录和实际结果文件为输入，需合法可用的官方 Artifact Tool 运行时、对应 helper 和 CJK 字体。仅在开发者需要重新生成时使用；普通用户直接打开已经导出的 PPTX，不需安装 Node。所有关键比例、计数、路径与日期均可在 `experiments/published/` 的去标识参数和私有 `experiments/outputs/` 的明细复核。正式上台前按学生真实姓名、组内实际分工和教师要求填写，不伪造贡献。
+
+P7复现：从项目根目录确保安装/可解析相应公开可用的演示文稿authoring runtime，再将环境变量 PRESENTATION_HELPERS 指向该安装提供的 artifact_tool_utils.mjs。运行 node docs/presentation_build.mjs --private（私有数据/图件必需）或 --public；随后运行 docs/normalize_chart_workbooks.py，使用支持PPTX原生图表/表格的结构与布局验证器、逐页渲染复核。作者工具不属于WebGIS运行依赖。P7最终20页、4原生图表、3原生表格、20页讲稿；私有9媒体，公开0实际地理媒体。

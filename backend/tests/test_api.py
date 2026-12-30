@@ -114,3 +114,48 @@ def test_historical_report_reference_isolated(real):
         assert meta['features']['features'][0]['properties']['uncertainty_m']==1000
         assert all(f['properties']['status']=='historical_reference_only' for f in meta['features']['features'])
         assert 'source_link' not in meta['features']['features'][0]['properties']
+
+
+def test_georeferenced_terrain_display_isolated(real):
+    from io import BytesIO
+    from PIL import Image
+    from backend.app.dataset import DISPLAY
+    with TestClient(create_app(dataset=real)) as c:
+        m=c.get('/api/v1/network/meta').json()['data'];t=m['terrain']
+        if not t['available']:
+            assert c.get('/api/v1/network/terrain/slope').status_code==404;return
+        assert t['source_crs']=='EPSG:32648' and t['display_crs']=='EPSG:3857' and t['source_resolution_m']==30
+        l,b,r,y=t['bounds_wgs84'];a,z,d,e=m['bbox_wgs84'];assert l<=a<d<=r and b<=z<e<=y
+        for layer in ('hillshade','slope'):
+            res=c.get('/api/v1/network/terrain/'+layer);assert res.status_code==200 and res.headers['content-type']=='image/png'
+            with Image.open(BytesIO(res.content)) as im:assert im.size==tuple(t['display_grid_shape'][::-1]) and im.mode=='RGBA'
+        assert c.get('/api/v1/network/terrain/imaginary').status_code==422
+
+
+def test_response_pacing_without_changing_coverage(real):
+    import math
+    with TestClient(create_app(dataset=real)) as c:
+        fac=real.candidates[0].id
+        req={'facility_id':fac,'thresholds_sec':[120,240],'direction':'inbound'}
+        a=c.post('/api/v1/service-area/isochrone',json=req).json()['data'];b=c.post('/api/v1/service-area/isochrone',json={**req,'include_reachable_edges':False}).json()['data']
+        assert a['statistics']==b['statistics'] and a['isochrones_geojson']==b['isochrones_geojson']
+        assert a['reachable_edges_geojson']['features'] and a['reachable_edges_included']
+        assert not b['reachable_edges_geojson']['features'] and not b['reachable_edges_included']
+        large={'k':37,'service_threshold_sec':1200,'include_demands':False}
+        x=c.post('/api/v1/siting/mclp',json=large);assert x.status_code==400 and 'include_geometries=false' in x.json()['message']
+        y=c.post('/api/v1/siting/mclp',json={**large,'include_geometries':False});assert y.status_code==200
+        assert len(y.json()['data']['selected_facilities'])==37 and not y.json()['data']['service_area_geometries_included']
+        # Static caching preserves API object, not just byte content size.
+        assert not c.app.state.static_json
+        a=c.get('/api/v1/network/roads?network_mode=drive');b=c.get('/api/v1/network/roads?network_mode=drive')
+        assert set(c.app.state.static_json)=={'drive'}
+        import json
+        assert a.content==b.content and a.json()['data']==json.loads(json.dumps(real.road_features['drive']))
+
+
+def test_missing_dataset_startup_is_read_only_and_explained(tmp_path):
+    missing=tmp_path/'missing.gpkg'
+    with TestClient(create_app(data_path=missing)) as c:
+        h=c.get('/healthz');assert h.status_code==503 and h.json()['data']['reason']=='missing_authorized_dataset'
+        m=c.get('/api/v1/network/meta');assert m.status_code==503 and '完整交付' in m.json()['message']
+    assert not missing.exists()

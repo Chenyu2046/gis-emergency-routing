@@ -1,9 +1,10 @@
 from contextlib import asynccontextmanager
 from pathlib import Path
-import os
+from typing import Literal
+import os,json,threading
 from fastapi import FastAPI,Query,Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse,FileResponse,Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from .dataset import Dataset
@@ -15,54 +16,79 @@ def ok(data,code=0,message='ok'):return {'code':code,'message':message,'data':da
 def create_app(data_path=None,dataset=None):
     @asynccontextmanager
     async def lifespan(app):
-        app.state.dataset=None;app.state.error=None
-        try:app.state.dataset=dataset or Dataset(Path(data_path or os.getenv('GIS_DATA_PATH',ROOT/'data/processed/emergency_data.gpkg')))
-        except Exception as e:app.state.error=repr(e);print('GIS data not ready:',repr(e))
+        app.state.dataset=None;app.state.error=None;app.state.reason=None;app.state.static_json={};app.state.static_lock=threading.Lock()
+        try:
+            app.state.dataset=dataset or Dataset(Path(data_path or os.getenv('GIS_DATA_PATH',ROOT/'data/processed/emergency_data.gpkg')))
+
+        except Exception as e:
+            app.state.error=repr(e);app.state.dataset=None;app.state.static_json={}
+            app.state.reason='missing_authorized_dataset' if isinstance(e,FileNotFoundError) else 'data_integrity_or_environment_error'
+            print('GIS data not ready:',repr(e))
         yield
-        app.state.dataset=None
+        app.state.dataset=None;app.state.static_json={}
     app=FastAPI(title='GIS 教学模拟 · 都江堰',version='1.1.0',lifespan=lifespan)
     app.add_middleware(CORSMiddleware,allow_origins=['http://localhost:5173','http://127.0.0.1:5173'],allow_methods=['GET','POST'],allow_headers=['Content-Type'])
     def ds():
-        if app.state.dataset is None:raise service.UserError(5030,'真实数据未就绪。请先运行预处理。')
+        if app.state.dataset is None:
+            message='未找到授权真实 GeoPackage。请解压完整交付或先导入数据运行预处理。' if app.state.reason=='missing_authorized_dataset' else '真实数据未就绪。请运行 scripts/doctor.py，检查预处理及服务日志。'
+            raise service.UserError(5030,message)
         return app.state.dataset
+    def static_response(key):
+        d=ds();serialized=app.state.static_json.get(key)
+        if serialized is None:
+            # Source layer objects are immutable. Lazy memoization avoids paying
+            # for rarely requested walk/population data at cold startup. Serialize
+            # at most once per layer and app lifespan, even under concurrent clients.
+            with app.state.static_lock:
+                serialized=app.state.static_json.get(key)
+                if serialized is None:
+                    source=d.population_geojson if key=='population' else d.road_features[key]
+                    serialized=json.dumps(ok(source),ensure_ascii=False,separators=(',',':'),allow_nan=False).encode('utf-8')
+                    app.state.static_json[key]=serialized
+        return Response(serialized,media_type='application/json')
     @app.exception_handler(service.UserError)
     def usererror(request,exc):
         return JSONResponse(status_code=503 if exc.code==5030 else 400,content=ok(None,exc.code,str(exc)))
     @app.exception_handler(RequestValidationError)
     def valerror(request,exc):
-        return JSONResponse(status_code=422,content=ok(None,4220,'请求参数不合法: '+str(exc)))
+        return JSONResponse(status_code=422,content=ok({'issues':[{'parameter':'.'.join(map(str,e.get('loc',[]))),'reason':e.get('msg','invalid')} for e in exc.errors()]},4220,'请求参数不合法，请检查坐标、时间阈值、模式或选址数量。'))
     @app.exception_handler(RuntimeError)
     def internalerror(request,exc):
         print('GIS calculation error',repr(exc))
         return JSONResponse(status_code=500,content=ok(None,5001,'算法或图校验失败，请查看服务日志。'))
     @app.get('/healthz')
     def health():
-        if app.state.dataset is None:return JSONResponse(status_code=503,content=ok({'state':'not_ready'},5030,'data not ready'))
+        if app.state.dataset is None:return JSONResponse(status_code=503,content=ok({'state':'not_ready','reason':app.state.reason},5030,'data not ready'))
         return ok({'state':'ready','dataset_version':ds().cfg['dataset_version']})
     @app.get('/api/v1/network/meta')
     def meta():
         d=ds();q=d.qa
-        return ok({'dataset_version':d.cfg['dataset_version'],'study_area':d.cfg['study_area'],'bbox_wgs84':d.cfg['bbox'],'routing_buffer_wgs84':d.cfg['buffer'],'crs_proj':'EPSG:32648','graph_stats_by_mode':q['mode_stats'],'topology_stats_by_mode':d.topology_summary,'population':{k:v for k,v in q.items() if k.startswith('population_')},'available_candidate_count':q['actual_eligible_candidates'],'demo':d.demo,'facilities_geojson':d.facilities_geojson,'hazards_geojson':d.hazards_geojson,'historical_reference':d.historical_reference,'aoi_geojson':d.aoi_geojson,'snap_max_m':d.cfg['snap_max_m'],'data_limits':['OSM非官方路况，人口模型估计，候选场所非官方避难所。','风险和阻断为课堂模拟，未覆盖完整交通转向约束。'],'attribution':'© OpenStreetMap contributors, Copernicus DEM, WorldPop 2025'})
+        return ok({'dataset_version':d.cfg['dataset_version'],'study_area':d.cfg['study_area'],'bbox_wgs84':d.cfg['bbox'],'routing_buffer_wgs84':d.cfg['buffer'],'crs_proj':'EPSG:32648','graph_stats_by_mode':q['mode_stats'],'topology_stats_by_mode':d.topology_summary,'population':{k:v for k,v in q.items() if k.startswith('population_')},'available_candidate_count':q['actual_eligible_candidates'],'demo':d.demo,'facilities_geojson':d.facilities_geojson,'hazards_geojson':d.hazards_geojson,'historical_reference':d.historical_reference,'terrain':d.terrain,'aoi_geojson':d.aoi_geojson,'snap_max_m':d.cfg['snap_max_m'],'data_limits':['OSM非官方路况，人口模型估计，候选场所非官方避难所。','风险和阻断为课堂模拟，未覆盖完整交通转向约束。'],'attribution':'© OpenStreetMap contributors, Copernicus DEM, WorldPop 2025'})
+    @app.get('/api/v1/network/terrain/{layer}')
+    def terrain(layer:Literal['hillshade','slope']):
+        file=ds().terrain_paths.get(layer)
+        if file is None:return JSONResponse(status_code=404,content=ok(None,4040,'地形显示图层未生成；请使用已授权数据运行预处理。'))
+        return FileResponse(file,media_type='image/png')
     @app.get('/api/v1/network/topology')
     def topology():return ok(ds().topology_summary)
     @app.get('/api/v1/network/roads')
     def roads(network_mode:str=Query(default='drive',pattern='^(drive|walk)$')):
-        return ok(ds().road_features[network_mode])
+        return static_response(network_mode)
     @app.get('/api/v1/network/pick')
     def pick(lon:float,lat:float,network_mode:str=Query(default='drive',pattern='^(drive|walk)$'),radius_m:float=Query(default=35,gt=0,le=100)):
         try:return ok(ds().pick_segment(lon,lat,network_mode,radius_m))
         except ValueError as e:raise service.UserError(4001,str(e)) from e
     @app.get('/api/v1/network/population')
-    def population():return ok(ds().population_geojson)
+    def population():return static_response('population')
     @app.post('/api/v1/route/plan')
     def r(req:RouteRequest):
-        x=service.route(ds(),req);return ok(x,0 if x['reachable'] else 2001,'ok' if x['reachable'] else '当前模式和情景不可达')
+        x=service.route(ds(),req);return JSONResponse(ok(x,0 if x['reachable'] else 2001,'ok' if x['reachable'] else '当前模式和情景不可达'))
     @app.post('/api/v1/service-area/isochrone')
-    def i(req:ServiceRequest):return ok(service.iso(ds(),req))
+    def i(req:ServiceRequest):return JSONResponse(ok(service.iso(ds(),req)))
     @app.post('/api/v1/siting/mclp')
-    def m(req:SitingRequest):return ok(service.siting(ds(),req))
+    def m(req:SitingRequest):return JSONResponse(ok(service.siting(ds(),req)))
     @app.post('/api/v1/scenario/compare')
-    def c(req:CompareRequest):return ok(service.compare(ds(),req))
+    def c(req:CompareRequest):return JSONResponse(ok(service.compare(ds(),req)))
     dist=ROOT/'frontend/dist'
     if dist.exists():app.mount('/',StaticFiles(directory=dist,html=True),name='frontend')
     else:

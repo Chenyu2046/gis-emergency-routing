@@ -62,8 +62,13 @@ OSM © OpenStreetMap contributors，ODbL: https://www.openstreetmap.org/copyrigh
 - [完整交付范围、大小及发布限制](docs/DELIVERY.md)
 
 ### 原始课程方案五专项复核
-见 [原始需求逐项复核与残余限制](docs/course_acceptance.md)。最新 30/30 自动化测试、27 条真实浏览器检查记录已通过；NetworkX 有向/无向拓扑审计及实际悬挂边、相交歧义诊断见 [拓扑审计](experiments/published/course_topology_audit.json)。
+见 [原始需求逐项复核与残余限制](docs/course_acceptance.md)。最新 33/33 自动化测试、34 条真实浏览器检查记录已通过；NetworkX 有向/无向拓扑审计及实际悬挂边、相交歧义诊断见 [拓扑审计](experiments/published/course_topology_audit.json)。
 
 补充 [官方数据与相交复核](docs/official_data_review.md)、[PPT设计参考](docs/presentation_design.md)、[敏感性与独立穷举结果](experiments/published/sensitivity.json)。私有完整包可在安装前运行 `python scripts/doctor.py --manifest --no-runtime` 校验全部交付文件。
 
 可选 NASA COOLR 历史报告层：公开官方接口查询3个历史名义点，定位1/25/50km。默认关闭，仅1km记录显示误差圈、另外两条标粗精度且不定位；不参与实际灾损权重。
+
+### P7 交互与可复核补充
+- 预处理附同源DEM地形阴影与坡度展示PNG，EPSG:3857仅供显示，原分析投影不变；选择图层与易灾参考可叠加查看。图层为本地真实数据，不依赖在线地图。
+- 连通质量追加 [近邻悬挂端点诊断](experiments/published/endpoint_gap_summary.json)，保留不明关系不连线；[独立7节点手算图](docs/hand_calculation.md) 给出逐轮Dijkstra/A*、闭路、服务区和贪婪真值。
+- 过大 k×阈值 仅限制服务多边形绘制、不减少覆盖优化；WebGIS自动切换完整统计。API 静态层优化的 [三对配对实测](experiments/published/runtime_p7.json)、[本地冷启动守卫](experiments/published/offline_cold_p7.json) 保留真实性能及限制；不承诺整体加速，非OS断网/Windows实机验证。

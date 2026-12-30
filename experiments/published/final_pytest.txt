@@ -1,2 +1,1 @@
-30 passed, 2 warnings in 23.16s
-Real-data tests not skipped. Full logs in authorized private package.
+Actual all-data suite on Linux Python 3.12: 33 passed, 2 dependency deprecation warnings in 23.45s. No private-data skips.

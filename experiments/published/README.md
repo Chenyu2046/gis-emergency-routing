@@ -9,3 +9,9 @@
 - `sensitivity.json`：24个真实覆盖格、25,419个穷举组合（9组小k全等最优）、6种灾损系数。所有输出为非定位统计，不公开原始道路与设施IDs。
 - `windows_wheel_resolution.json`：19项锁定依赖的Win64 CPython3.12目标wheel dry-run解析通过（53个候选）。未在Windows安装或运行。
 - NASA历史报告的非空间可公开统计与源入口见 `docs/official_data_review.md`；详细坐标单独留私有授权包，无需网上地图即可分析。
+
+## P7 追加（实测）
+- `final_pytest.txt` 与 `final_browser_checks.json` 更新为33/33与34条记录，原阶段为历史结果。
+- `runtime_p7.json`：同源数据库AB/BA/AB三对，静态GeoJSON及完整等时圈语义全一致；路线中位数轻微回退，不作全部加速声明。
+- `endpoint_gap_summary.json`：真实非边界度1节点0.5/1/3/5m邻近非关联物理段的聚合诊断，不自动连线、不公开坐标与ID。
+- 合成7节点手算图见 `docs/hand_calculation.md`，不是实际研究区道路。

@@ -26,3 +26,6 @@ Windows 原生主机尚未现场运行；首次安装 Python 包需要联网，�
 - 完整报告、20页私有答辩PPT与真实GIS图件由授权私有包交付；公共版可编辑20页PPT不含真实地理媒体。
 
 公开源码 CI（若仓库支持 GitHub Actions）：Linux/Windows 两平台执行无私有数据测试，另前端构建；缺少授权数据测试的 skip 明确报告。不能据此代替私有完整包的 Windows 真机运行。
+
+## P7 最终实测局部关卡
+实际完整私有数据33项测试全部通过（23.45s，两依赖警告，无skip），34条真实Chromium操作记录均通过、0对外网络请求、0JS异常。源地形栅格和两个本地PNG经哈希和投影判定后显示；34条记录包含异常点选、多边形自交撤销和高k完整覆盖统计。静态层三组AB/BA/AB配对、同库语义一致，冷启动Python回环守卫的11个真实HTTP请求均通过。记录见 experiments/published/runtime_p7.json, offline_cold_p7.json, endpoint_gap_summary.json。此守卫仅覆盖Python应用出站，不是OS网络断网或真实Windows现场安装，首次依赖安装仍需要网络。

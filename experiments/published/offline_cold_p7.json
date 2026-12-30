@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "scope": "Fresh app process with Python socket loopback guard, PROJ network OFF. Actual local HTTP paths and terrain assets, negative guard control; not OS-level network isolation. strace/unshare were unavailable (host operation not permitted).",
+  "cold_ready_ms": 8739.36073599998,
+  "guard_control_blocked": 1,
+  "application_python_nonloop_attempts": 0,
+  "route_baseline_time_s": 561.6327644988661,
+  "route_detour_time_s": 651.6625330678356,
+  "siting_coverage_pct": 7.269676972088221,
+  "database_sha256": "117b132866f88d29255f7593661a05b225edae0bec975d92d55641848b6585a7",
+  "actual_http_checks": [
+    "health",
+    "index",
+    "roads",
+    "population",
+    "hillshade",
+    "slope",
+    "historical",
+    "baseline",
+    "detour",
+    "isochrone",
+    "siting"
+  ]
+}

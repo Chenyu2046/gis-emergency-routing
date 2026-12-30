@@ -23,6 +23,7 @@ class ServiceRequest(ScenarioFields):
     network_mode:Literal['drive','walk']='walk'
     thresholds_sec:list[float]=Field(default_factory=lambda:[300.,600.,900.],min_length=1,max_length=6)
     direction:Literal['inbound','outbound']='inbound'
+    include_reachable_edges:bool=True
     @model_validator(mode='after')
     def choice(self):
         if (self.center is None)==(self.facility_id is None):raise ValueError('provide exactly one center or facility_id')
@@ -32,7 +33,7 @@ class SitingRequest(ScenarioFields):
     service_threshold_sec:float=Field(gt=0,le=3600)
     network_mode:Literal['walk']='walk'
     candidate_type:Literal['shelter_candidate']='shelter_candidate'
-    candidate_ids:list[int]|None=None
+    candidate_ids:list[int]|None=Field(default=None,max_length=37)
     include_geometries:bool=True
     include_demands:bool=True
 class CompareRequest(ScenarioFields):

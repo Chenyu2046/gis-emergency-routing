@@ -31,6 +31,14 @@ def main():
         expect(page.get_by_test_id('notice')).to_contain_text('真实来源图层加载完成',timeout=90000)
         expect(page.get_by_test_id('topology-summary')).to_contain_text('无向物理路段')
         checks['topology_summary_visible']=True
+        if meta.get('terrain',{}).get('available'):
+            with page.expect_response(lambda r:'/network/terrain/hillshade?' in r.url) as r:page.get_by_test_id('terrain-select').select_option('hillshade')
+            assert r.value.status==200;expect(page.get_by_test_id('terrain-summary')).to_contain_text('30m');page.screenshot(path=str(a.out/'12_hillshade.png'));checks['terrain_hillshade_real_png']=True
+            with page.expect_response(lambda r:'/network/terrain/slope?' in r.url) as r:page.get_by_test_id('terrain-select').select_option('slope')
+            assert r.value.status==200;expect(page.get_by_test_id('terrain-summary')).to_contain_text('EPSG:3857');expect(page.locator('.map-legend')).to_contain_text('≥30°');page.screenshot(path=str(a.out/'13_slope.png'));checks['terrain_slope_real_png_legend']=True
+            # Combine actual slope raster and the independently derived road risk-proxy style.
+            risk=page.get_by_role('button',name='易灾参考');risk.click();expect(risk).to_have_class('selected');page.screenshot(path=str(a.out/'14_slope_risk_overlay.png'));checks['terrain_risk_overlay_visible']=True;risk.click()
+            page.get_by_test_id('terrain-select').select_option('none');expect(page.get_by_test_id('terrain-summary')).to_have_count(0);checks['terrain_toggle_restored']=True
         if meta.get('historical_reference',{}).get('available'):
             page.get_by_test_id('historical-toggle').click();expect(page.get_by_test_id('historical-summary')).to_contain_text('显示 1 个');expect(page.get_by_test_id('historical-summary')).to_contain_text('较粗 2 条');checks['historical_reference_accuracy_visible']=True
             page.screenshot(path=str(a.out/'11_historical_reference.png'));page.get_by_test_id('historical-toggle').click();expect(page.get_by_test_id('historical-summary')).to_have_count(0)
@@ -41,7 +49,7 @@ def main():
             page.wait_for_timeout(250)
             pt=page.evaluate("([lat,lon])=>{const q=window.__GIS_MAP_TEST__.latLngToContainerPoint([lat,lon]);const r=document.querySelector('[data-testid=map]').getBoundingClientRect();return [q.x+r.left,q.y+r.top]}",[lat,lon])
             page.mouse.click(*pt)
-        page.get_by_test_id('pick-origin').click();click_geo(demo['origin']['lon'],demo['origin']['lat'])
+        page.get_by_test_id('pick-origin').click();l,b,_,_=meta['routing_buffer_wgs84'];click_geo(l+.001,b+.001);expect(page.get_by_test_id('error')).to_contain_text('研究区范围内');checks['outside_aoi_pick_rejected']=True;click_geo(demo['origin']['lon'],demo['origin']['lat'])
         page.get_by_test_id('pick-destination').click();click_geo(demo['destination']['lon'],demo['destination']['lat'])
         with page.expect_response(lambda r:r.url.endswith('/route/plan') and r.request.method=='POST') as rr:page.get_by_test_id('plan').click()
         manual=rr.value.json()['data'];assert manual['reachable'] and manual['metrics']['cost_consistent']
@@ -86,7 +94,13 @@ def main():
         page.screenshot(path=str(a.out/'06_damage.png'))
         with page.expect_response(lambda r:r.url.endswith('/route/plan') and r.request.method=='POST') as r:page.get_by_test_id('reset').click()
         assert math.isclose(r.value.json()['data']['summary']['network_time_s'],base['summary']['network_time_s'])
-        # Draw a small polygon around the same real road segment via actual map clicks.
+        # Invalid self-crossing polygon stays a draft, user can undo; no false closure.
+        page.get_by_test_id('polygon').click()
+        page.evaluate("([lat,lon])=>window.__GIS_MAP_TEST__.setView([lat,lon],18,{animate:false})",[y,x]);page.wait_for_timeout(250)
+        for dx,dy in ((-.00005,-.00005),(.00005,.00005),(-.00005,.00005),(.00005,-.00005)):
+            pix=page.evaluate("([lat,lon])=>{const q=window.__GIS_MAP_TEST__.latLngToContainerPoint([lat,lon]);const r=document.querySelector('[data-testid=map]').getBoundingClientRect();return [q.x+r.left,q.y+r.top]}",[y+dy,x+dx]);page.mouse.click(*pix)
+        page.get_by_role('button',name='确认区域 (4 点)').click();expect(page.get_by_test_id('error')).to_contain_text('自交');expect(page.locator('.tiny-badge')).to_have_text('0');page.get_by_test_id('undo-polygon').click();expect(page.get_by_role('button',name='确认区域 (3 点)')).to_be_visible();checks['invalid_polygon_draft_undo']=True;page.get_by_test_id('polygon').click()
+        # Draw a small valid polygon around the same road via actual map clicks.
         page.get_by_test_id('polygon').click()
         page.evaluate("([lat,lon])=>window.__GIS_MAP_TEST__.setView([lat,lon],18,{animate:false})",[y,x])
         page.wait_for_timeout(250)
@@ -149,6 +163,11 @@ def main():
         with page.expect_response(lambda r:r.url.endswith('/scenario/compare') and r.request.method=='POST',timeout=120000) as r:page.get_by_test_id('compare').click()
         comp=r.value.json()['data'];assert comp['siting']['coverage_drop_pp']==0 and comp['route']['network_time_delta_s']==0
         checks['compare_baseline_no_closure']=True
+        # Large candidate selection remains available with all population stats,
+        # expensive individual service-area polygons are explicitly omitted.
+        page.get_by_role('slider',name='选址数量').fill('37');page.locator('.control-body select').select_option('20')
+        with page.expect_response(lambda r:r.url.endswith('/siting/mclp') and r.request.method=='POST') as r:page.get_by_test_id('siting').click()
+        high=r.value.json()['data'];assert len(high['selected_facilities'])==37 and not high['service_area_geometries_included'];expect(page.get_by_test_id('siting-result')).to_contain_text('隐藏逐设施服务面');checks['high_k_stats_preserved_geometry_budget']=True
         page.get_by_role('button',name='01 路径规划').click()
         with page.expect_response(lambda r:r.url.endswith('/route/plan') and r.request.method=='POST') as r:page.get_by_test_id('demo').click()
         wr=r.value.json()['data'];assert wr['network_mode']=='walk' and wr['reachable']

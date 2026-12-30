@@ -24,3 +24,8 @@ NASA GSFC 的 [COOLR 数据说明](https://gpm.nasa.gov/applications/landslides/
 | 2013-07-10 | 滑坡 | GLC | 50 km | 仅计数，不显示名义点 |
 
 3条均非当前灾情或当地官方地灾名录。25/50km精度大于研究区尺度，不能当作本AOI内精确发生点；1km也只是历史参考，误差圈非灾害覆盖面。独立可选图层与风险代理、当前阻断完全分离，默认关闭；精确坐标、源链接和来源SHA在授权私有路径 `data/private_input/historical_hazards/`，公共源码只含可复现采集脚本与去标识统计。依据官方项目要求标注文献：Kirschbaum et al. (2015) DOI 10.1016/j.geomorph.2015.03.016；Kirschbaum et al. (2010) DOI 10.1007/s11069-009-9401-4；Juang et al. (2019) DOI 10.1371/journal.pone.0218657。
+
+## 场所身份交叉核对（不等于官方避难资格）
+- OSM实际3个医院POI中，两处有名字。`都江堰市中医院` 与 [都江堰市中医医院官网](https://www.djyszyy.com/about.aspx?category_id=9) 名称一致（简称差异）；`都江堰首嘉医院` 与 [首嘉医院官网](https://www.djysjyy.com/public) 名称一致。另一处OSM医院标注未给名称，距离两处有名POI均大于2.9 km，不强行补名或声称已确证医院主体。官网只能交叉确认机构身份，不能验证OSM点为实际入口或当前急救通行能力。
+- 44个场所参考中的`都江堰凤凰体育场`为实际OSM设施标签；该项目 [建设管理单位公开项目简介](https://en.wacs.cn/index.php?a=show&c=index&catid=50&id=160&m=content) 有应急避难功能设计说明。但未获得当地主管部门最新认证名录、容量及开放条件，保留教学候选身份，不以看台座位数充当疏散容量。
+- 未下载包含个人姓名/联系方式的表，未虚构坐标或填造场所名录；原始基准与真实结果保持不变。

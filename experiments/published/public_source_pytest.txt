@@ -1,2 +1,1 @@
-21 passed, 9 skipped, 2 warnings in 2.16s
-All nine skips require authorized private data; separate full private suite 30/30 passed.
+Actual public-source-only Linux Python 3.12 run: 22 passed, 11 skipped (only tests needing the authorized private dataset), 2 dependency deprecation warnings in 2.46s. No private data present.

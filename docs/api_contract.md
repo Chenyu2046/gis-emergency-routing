@@ -25,3 +25,10 @@ Siting 固定总人口为有效原始格网权重总和，未吸附仍计入分�
 - 距离阻抗不受非零速度折减影响；时间阻抗增大且不会损坏 A* 下界；场景与图不可变隔离。
 
 `GET /api/v1/network/meta` 增加 `historical_reference` 可选辅助对象（availability, report_count, displayable_count, coarse_hidden_count, accuracy_distribution, features / EPSG:4326）。默认无数据时为空；已授权历史报告数据只暴露定位精度≤1km的名义点、日期、误差范围和类别，不暴露原始链接/个人字段。粗定位仅计数；任何历史报告均不参与权重和阻断。
+
+## P7 本地展示与响应预算（兼容既有接口）
+- metadata `terrain` 可选（available、display_crs、source_crs、source_resolution_m、bounds_wgs84、坡度legend与PNG哈希）；GET /api/v1/network/terrain/{hillshade|slope} 本地 PNG，缺失图层返回404、数据未就绪503。源分析 EPSG:32648 30m，PNG为EPSG:3857展示。
+- `ServiceRequest.include_reachable_edges` 默认true，false仅不返回原始逐边可达线，等时圈多边形及统计不变；响应 `reachable_edges_included` 标识。
+- `SitingRequest.include_geometries` 默认true；绘制预算 k×阈值秒 > 14400 时返回明确400，需传 false 关闭逐设施面。全部选址/覆盖计算及点位仍可获得，`service_area_geometries_included` 标识。自动前端规则一致。
+- 静态道路和人口响应按图层、首次请求并发加锁序列化后复用不可变JSON字节；动态情景则保持请求隔离，不缓存整套状态。
+- 参数422统一 JSON `code=4220`、中文消息、issues 含 parameter 和 reason。数据无法加载5030与健康接口 state/reason，禁止凭空生成数据库。

@@ -1,0 +1,119 @@
+{
+  "status": "PASS",
+  "method": "Alternate A/B process order; warm static-layer medians exclude first request; server startup and peak RSS reported, not a production SLA.",
+  "order": [
+    "AB",
+    "BA",
+    "AB"
+  ],
+  "pairs_n": 3,
+  "all_static_geojson_and_full_iso_semantic_outputs_match": true,
+  "input_database_sha256": "117b132866f88d29255f7593661a05b225edae0bec975d92d55641848b6585a7",
+  "baseline_definition": "Exact previous P6 private package source, same input database.",
+  "optimized_definition": "Lazy one-time static-layer JSON cache, direct JSONResponse; optional lightweight isochrone with same polygons and statistics.",
+  "aggregate": {
+    "baseline": {
+      "ready_ms": 11560.164696000356,
+      "rss_ready_mib": 434.921875,
+      "rss_peak_mib": 539.546875,
+      "rss_end_mib": 496.5625,
+      "cases": {
+        "roads": {
+          "requests_per_arm": 5,
+          "first_ms": 2132.680290999815,
+          "warm_median_ms": 1258.3901809998679,
+          "median_ms": 1660.0420349996057,
+          "bytes": 5721563
+        },
+        "population": {
+          "requests_per_arm": 5,
+          "first_ms": 250.04587800049194,
+          "warm_median_ms": 287.8775629997108,
+          "median_ms": 284.16312799981824,
+          "bytes": 1953210
+        },
+        "route": {
+          "requests_per_arm": 12,
+          "first_ms": 33.29554999982065,
+          "warm_median_ms": 19.985486999757995,
+          "median_ms": 20.179445999929158,
+          "p95_ms": 32.31261364990132,
+          "bytes": 4501
+        },
+        "closure": {
+          "requests_per_arm": 12,
+          "first_ms": 43.757567000284325,
+          "warm_median_ms": 35.26147899992793,
+          "median_ms": 35.429708500032575,
+          "p95_ms": 50.0488473502628,
+          "bytes": 4327
+        },
+        "iso_full": {
+          "requests_per_arm": 1,
+          "first_ms": 6586.28106300057,
+          "median_ms": 6586.28106300057,
+          "bytes": 7668744
+        }
+      }
+    },
+    "optimized": {
+      "ready_ms": 9279.79082300044,
+      "rss_ready_mib": 436.46484375,
+      "rss_peak_mib": 515.08203125,
+      "rss_end_mib": 496.74609375,
+      "cases": {
+        "roads": {
+          "requests_per_arm": 5,
+          "first_ms": 243.33261499941727,
+          "warm_median_ms": 7.552704500085383,
+          "median_ms": 8.557879999898432,
+          "bytes": 5721563
+        },
+        "population": {
+          "requests_per_arm": 5,
+          "first_ms": 40.73259900087578,
+          "warm_median_ms": 3.491098999802489,
+          "median_ms": 3.5261719995105523,
+          "bytes": 1953210
+        },
+        "route": {
+          "requests_per_arm": 12,
+          "first_ms": 24.919977000536164,
+          "warm_median_ms": 21.579281000413175,
+          "median_ms": 21.706153000195627,
+          "p95_ms": 29.79068404988538,
+          "bytes": 4500
+        },
+        "closure": {
+          "requests_per_arm": 12,
+          "first_ms": 39.25347799940937,
+          "warm_median_ms": 31.471850000343693,
+          "median_ms": 35.36266399987653,
+          "p95_ms": 47.230187249670045,
+          "bytes": 4328
+        },
+        "iso_full": {
+          "requests_per_arm": 1,
+          "first_ms": 6230.618063999827,
+          "median_ms": 6230.618063999827,
+          "bytes": 7668776
+        },
+        "iso_light": {
+          "requests_per_arm": 1,
+          "first_ms": 5713.795319999917,
+          "median_ms": 5713.795319999917,
+          "bytes": 3255973
+        }
+      }
+    }
+  },
+  "paired_median_ratio_B_over_A": {
+    "roads": 0.005294402812013098,
+    "population": 0.012127027071595698,
+    "route": 1.0756565368678521,
+    "closure": 0.9333201193297761,
+    "iso_full": 0.9456588457076225
+  },
+  "light_iso_payload_reduction_pct": 57.542468315673844,
+  "limitations": "Three pairs, local shared Linux cloud environment, no production SLA; route median did not improve in paired summary, memory/startup readings are not isolated hardware guarantees; full vs light optional output differs only in raw reachable line geometries."
+}

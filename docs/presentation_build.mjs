@@ -5,7 +5,10 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {Presentation,PresentationFile} from '@oai/artifact-tool';
-import {applyPresentationChartFont,makeSpeakerNotesParagraphs} from '/home/agent/.codex/skills/builtins/presentations/container_tools/artifact_tool_utils.mjs';
+import {pathToFileURL} from 'node:url';
+const helperPath=process.env.PRESENTATION_HELPERS;
+if(!helperPath)throw Error('Set PRESENTATION_HELPERS to the installed artifact_tool_utils.mjs file');
+const {applyPresentationChartFont,makeSpeakerNotesParagraphs}=await import(pathToFileURL(path.resolve(helperPath)).href);
 const root=process.cwd(),mode=process.argv.includes('--public')?'public':'private',priv=mode==='private';
 const out=process.env.PPT_OUTPUT_DIR||path.join(root,'.ppt-course-work','deck20-'+mode);
 const deck=Presentation.create({slideSize:{width:1280,height:720}});
@@ -18,9 +21,9 @@ async function fallback(...files){for(const f of files)try{return await read(f)}
 const topology=await read('experiments/published/course_topology_audit.json');
 const benchmarks=await fallback('experiments/outputs/benchmark_summary.json','experiments/published/benchmark_summary.json');
 const sens=await read('experiments/published/sensitivity.json');
-const browser=await fallback('experiments/outputs/e2e-final20/browser_checks.json','experiments/published/final_browser_checks.json');
-const tests=Number(process.env.PPT_TEST_COUNT||30),source='来源：项目真实实验与源数据清单（课堂模拟）';
-const mapdir='docs/private/presentation/maps',e2e='experiments/outputs/e2e-final20';
+const browser=await fallback('experiments/outputs/e2e-p7-ux-final/browser_checks.json','experiments/published/final_browser_checks.json');
+const tests=Number(process.env.PPT_TEST_COUNT||33),source='来源：项目真实实验与源数据清单（课堂模拟）';
+const mapdir='docs/private/presentation/maps',e2e='experiments/outputs/e2e-p7-ux-final';
 const m=(f)=>mapdir+'/'+f;const shot=(f)=>e2e+'/'+f;
 const confidence='真实数据驱动的教学模拟；不用于现场救援指挥';
 function addText(sl,x,y,w,h,t,o={}){const a=sl.shapes.add({name:o.name||'text',geometry:'textbox',position:{left:x,top:y,width:w,height:h},fill:'none',line:none});a.text=t;a.text.style={typeface:font,fontSize:`${o.size||18}pt`,color:o.color||C.ink,bold:o.bold||false,italic:o.italic||false,alignment:o.align||'left',verticalAlignment:o.valign||'top',insets:0,wrap:o.wrap||'square',autoFit:'none'};return a}
@@ -56,7 +59,7 @@ notes(s,['以都江堰真实多源地理数据为输入，通过自主算法和�
 let s=page('真实路网、两个决策场景、四类算法','软件核心与课程功能已复验；实际应急行动仍需专业核验','01  项目概览');
 number(s,65,202,365,fmt(2400),'真实 OD 成对搜索','另有 800 对在独立重建图上复验');number(s,455,202,360,'90.03 s','一次模拟封路时间增量','基线 561.63 s，封路 651.66 s',C.red);number(s,847,202,355,'+2.56 pp','接入受阻后重选址恢复','同一人口分母，k=3、10 分钟');
 line(s,67,419,1213,419,C.faint,1);small(s,65,452,530,125,'救援：最快到达','车行有向路网；模拟道路关闭、速度折减与路线重规划');small(s,655,452,540,125,'疏散：尽量覆盖人口','步行入站可达；按候选设施边际人口增益选择 k 个');
-notes(s,['这三项数字来自实际执行的模型实验；参数不是实际灾损或实测速度。先介绍两个决策任务，再解释算法为何不同。'],['experiments/published/benchmark_summary.json','experiments/published/scenario_results.csv','experiments/published/course_regression_summary.json']);}
+notes(s,['这三项数字来自实际执行的模型实验；参数不是实际灾损或实测速度。先介绍两个决策任务，再解释算法为何不同。'],['experiments/published/benchmark_summary.json','experiments/published/scenario_results.csv','experiments/published/course_regression_summary.json','experiments/published/runtime_p7.json']);}
 // 03 agenda/scope.
 {
 let s=page('课程任务的四个可交付模块','不是单纯用地图画线路：所有核心决策均来自网络分析','01  项目概览');
@@ -71,7 +74,7 @@ notes(s,['都江堰地形坡度和水系同时存在，适合课程中坡度及�
 // 05 native dataset table.
 {
 let s=page('五类数据均有真实来源和使用边界','源文件校验、年月、坐标和分辨率记录到元数据','02  数据与拓扑');
-table(s,63,178,1154,375,[['类型','实际来源','格式 / 时点','边界'],['道路网','OSM / Geofabrik','OSM / 2026-12-01','开放数据；非交通实时状态'],['高程与坡度','Copernicus GLO-30','GeoTIFF / 30 m','数字表面模型；坡度代理'],['人口格网','WorldPop 2025','GeoTIFF / 100 m','模型估计；非实时在场人数'],['医院 / 避难候选','真实 OSM 图层','3 医院 / 44 候选与参考','37 初筛；未认证容量'],['易灾环境参考','OSM 水系 / 工业 / 加油等','164 个环境实体','不是官方灾害点']],[190,245,314,405]);
+table(s,63,178,1154,375,[['类型','实际来源','格式 / 时点','边界'],['道路网','OSM / Geofabrik','OSM / 2026-12-01','开放数据；非交通实时状态'],['高程与坡度','Copernicus GLO-30','GeoTIFF / 30 m','数字表面模型；坡度代理'],['人口格网','WorldPop 2025','GeoTIFF / 100 m','模型估计；非实时在场人数'],['医院 / 避难候选','真实 OSM 图层','3 医院POI / 44场所参考','37 初筛；未认证容量'],['易灾环境参考','OSM 水系 / 工业 / 加油等','164 个环境实体','不是官方灾害点']],[190,245,314,405]);
 noteBar(s,64,573,1152,'当地历史地灾名录 30 条无坐标；NASA COOLR 3 条历史报告，只有 1 km 精度者可选显示误差圈');
 notes(s,['数据不是随机生成。核对成都公开数据目录中的都江堰地质灾害点30条，2021-02-26更新，字段仅含名称、行政区镇、灾害类型和威胁统计，缺空间坐标。另从 NASA COOLR 实际取回历史报告3条，定位精度分别1km、25km、50km；仅1km者误差圈参考显示。官方避难所容量未获取，不能把候选当认证场所。'],['data/raw/metadata.md','https://www.chengdu.gov.cn/data/oportal/catalog/414dff9c6089407c8851068e58aaa80d','docs/official_data_review.md']);}
 // 06 pipeline.
@@ -91,9 +94,9 @@ notes(s,['小图仅手算示意，不是研究区地图。真实图由 NetworkX 
 {
 let s=page('拓扑质量问题显式记录而不是强行修补','车行最大弱连通分量占 96.91%，步行占 92.76%','02  数据与拓扑');
 const d=topology.mode_topology.drive,w=topology.mode_topology.walk;table(s,63,180,725,365,[['指标','车行','步行'],['有向节点',fmt(d.directed_nodes),fmt(w.directed_nodes)],['有向边',fmt(d.directed_edges),fmt(w.directed_edges)],['无向物理段',fmt(d.undirected_physical_segments),fmt(w.undirected_physical_segments)],['弱连通分量',fmt(d.weak_components),fmt(w.weak_components)],['度为 1 的节点',fmt(d.degree_one_nodes),fmt(w.degree_one_nodes)],['悬挂段',fmt(d.dangling_physical_segments),fmt(w.dangling_physical_segments)]],[321,202,202]);
-number(s,833,196,360,'216','未连接的几何相交对','210 有层级标签，6 对待核实',C.orange);small(s,837,411,364,134,'保留合法尽端','不删除村路、边界端点或真实孤岛来提高报表连通率。');
+number(s,833,196,360,'216','未连接的几何相交对','210 有层级标签，6 对待核实',C.orange);small(s,837,411,364,134,'近邻端点额外诊断','5 m 内 16 车 / 26 步；15 / 24 缺证据，不自动连线。');
 noteBar(s,63,573,1154,'对真实数据独立重建：原 25 项核心 QA 一致，新增 NetworkX 审计统计也一致');
-notes(s,['NetworkX MultiGraph 与 MultiDiGraph 的节点、物理段、弱/强连通分量统计独立复算，和生成前QA比较。道路源几何无共同OSM节点的216对中，210有高程/桥隧等标签，另6对保留待核验；不填造路网。'],['experiments/published/course_topology_audit.json','experiments/published/course_rebuild_summary.json']);}
+notes(s,['NetworkX MultiGraph 与 MultiDiGraph 的节点、物理段、弱/强连通分量统计独立复算，和生成前QA比较。道路源几何无共同OSM节点的216对中，210有高程/桥隧等标签，另6对保留待核验；另外5m非边界悬挂端点近邻诊断，车16步26，15车24步未确认层级/准入，不自动连线。'],['experiments/published/course_topology_audit.json','experiments/published/course_rebuild_summary.json']);}
 // 09 edge weight.
 {
 let s=page('四因子共同决定最快时间权重','坡度与环境仅作风险参考；NASA 历史报告单独展示，不加入权重','03  核心算法');
@@ -103,10 +106,17 @@ notes(s,['坡度参考来自 DEM 采样，越陡模型速度越低；道路等�
 // 10 Dijkstra A* proof and small hand case.
 {
 let s=page('Dijkstra 与 A* 自主实现并共享同一成本定义','A* 的直线距离启发式是可采纳下界，结果要与 Dijkstra 一致','03  核心算法');
-rect(s,63,185,550,325,C.white,C.faint,1);addText(s,83,206,500,38,'Dijkstra',{size:22,bold:true,name:'Panel heading'});addText(s,83,262,495,63,'g(n)\n按当前累计最小代价扩展',{size:19,color:C.deep,bold:true});small(s,83,361,495,115,'优先队列 + 前驱边','维护已确定节点，尝试松弛出边；恢复边 ID 和原始方向几何。');
-rect(s,647,185,569,325,C.mint);addText(s,670,206,510,38,'A*',{size:22,bold:true,name:'Panel heading'});addText(s,670,262,510,63,'f(n) = g(n) + h(n)\nh ≤ 从 n 到终点的真实最小代价',{size:18,color:C.deep,bold:true});small(s,670,361,510,115,'距离 / 时间的下界','h距离=直线距离；h时间=直线距离÷模式最大有效速度。非负灾损只会增大时间。');
-noteBar(s,63,550,1154,'小图手算：最快时间 62 s / 580 m；最短距离 570 m / 89 s；不同目标应得到不同路径');
-notes(s,['算法不调用 NetworkX shortest_path；NetworkX 作为测试预言机。边长不小于欧氏距离、灾损速度不会上升，时间启发是下界。手算图支持方向、平行边、封闭、同点与不可达，另新增独立差分测试。'],['backend/app/core/search.py','backend/tests/test_toy_graph.py','backend/tests/test_differential.py']);}
+if(priv){
+rect(s,63,178,550,79,C.white,C.faint,1);addText(s,83,195,510,47,'Dijkstra：按累计最小代价 g(n) 扩展',{size:17,bold:true,color:C.deep});
+rect(s,647,178,569,79,C.mint);addText(s,667,194,532,47,'A*：f(n)=g(n)+h(n)，h=直线距离/最大速度',{size:15,bold:true,color:C.deep});
+await image(s,m('hand_calculation.png'),68,269,1140,319,'独立合成7节点有向手算图，不是实际研究区');
+noteBar(s,63,587,1154,'最快 62 s / 580 m；最短 570 m / 89 s；封闭边3后 69 s / 640 m。小图 A* 也扩展7节点。');
+}else{
+rect(s,63,185,550,325,C.white,C.faint,1);addText(s,83,206,500,38,'Dijkstra',{size:22,bold:true,name:'Panel heading'});addText(s,83,262,495,63,'g(n)\n按当前累计最小代价扩展',{size:19,color:C.deep,bold:true});small(s,83,361,495,115,'优先队列 + 前驱边','手算最快 62 秒 / 580 米；最短 570 米 / 89 秒。');
+rect(s,647,185,569,325,C.mint);addText(s,670,206,510,38,'A*',{size:22,bold:true,name:'Panel heading'});addText(s,670,262,510,63,'f(n) = g(n) + h(n)\nh ≤ 从 n 到终点的真实最小代价',{size:18,color:C.deep,bold:true});small(s,670,361,510,115,'距离 / 时间的下界','手算小图仍扩展7节点；封闭边3后找到69秒 / 640米。');
+noteBar(s,63,550,1154,'独立的7节点10有向边手算图及完整逐轮松弛记录见交付 docs/hand_calculation.md');
+}
+notes(s,['算法不调用 NetworkX shortest_path；NetworkX 作为测试预言机。边长不小于欧氏距离、灾损速度不会上升，时间启发是下界。独立合成手算图有7节点10有向边，Dijkstra取出顺序0/1/2/3/4/5/6，A*为0/1/3/5/2/4/6，均扩展7节点；另外固定40秒可达线比例和25秒入站390/670。边3闭路/0.45折减后69秒，独立差分支持平行边、同点不可达。'],['backend/app/core/search.py','docs/hand_calculation.md','backend/tests/test_toy_graph.py','backend/tests/test_differential.py']);}
 // 11 service area.
 {
 let s=page('正反向阈值搜索回答两种可达性','救援出站：从设施到现场。疏散入站：居民到设施','03  核心算法');
@@ -130,18 +140,18 @@ notes(s,['四层之间通过数据文件、不可变图与API边界连接。动�
 {
 let s=page('三栏 WebGIS 将地图操作和结果验证放在一起',priv?'真实浏览器上的本地生产构建，不是界面效果 mockup':'真实生产构建已通过浏览器实测；本页为去地理信息结构示意','04  系统实现');
 if(priv)await image(s,shot('01_route.png'),62,179,895,458,'实际本地 WebGIS 生产界面');else{rect(s,63,180,895,450,C.white,C.faint,1);rect(s,63,180,895,44,C.navy);addText(s,85,190,850,26,'GIS 应急路径分析  |  功能结构示意（非界面截图）',{size:14,bold:true,color:C.white});rect(s,75,237,184,376,C.mint);addText(s,91,258,150,260,'路径规划\n\n服务区\n\n选址\n\n灾损设置',{size:16,bold:true,color:C.deep});schema(s,269,237,479,376,'示意网络');rect(s,759,237,187,376,C.mint);addText(s,772,257,156,290,'分析结果\n\n最佳路线\n\n算法对比\n\n覆盖统计',{size:15,bold:true,color:C.deep})}
-small(s,982,193,228,127,'操作面板','三模式；坐标点选；道路与区域阻断');small(s,982,340,228,117,'地图画布','真实底图、风险、人口、设施、可选历史报告');small(s,982,481,228,132,'结果区','网络成本、算法扩展、选址与调度');
-notes(s,['私有版为实际浏览器生产构建截图；公网版为架构示意并移除真实地图。当前本地交互已验证桌面1366×768和窄屏412px无横向溢出。实际 Android 和 Windows 硬件未实跑。'],['experiments/published/final_browser_checks.json','frontend/src/App.vue','docs/presentation_design.md']);}
+small(s,982,193,228,127,'操作面板','三模式；点选、区域绘制/撤销');if(priv){await image(s,shot('14_slope_risk_overlay.png'),978,319,237,148,'真实浏览器坡度与易灾叠加');addText(s,983,469,226,46,'坡度 / 风险叠加（实际页面）',{size:11,color:C.muted})}else small(s,982,338,228,117,'地图画布','真实底图、DEM坡度、风险、人口与历史报告');small(s,982,523,228,101,'分析结果','成本、扩展、选址与调度');
+notes(s,['私有版为实际浏览器生产构建截图；公网版为架构示意并移除真实地图。当前本地交互已验证桌面1366×768和窄屏412px无横向溢出；超范围点选阻止，自交多边形可撤销，高k只限制显示几何并保留统计；地形为本地源栅格，EPSG:3857仅显示。实际 Android 和 Windows 硬件未实跑。'],['experiments/published/final_browser_checks.json','frontend/src/App.vue','docs/presentation_design.md']);}
 // 15 route result: private map + real captured quantitative comparison.
 {
 let s=page('模拟封路后重规划：路线时间增加 90.03 秒','同一车行起终点、同一时间阻抗，阻断不修改全局路网','05  结果与实验');
 if(priv)await image(s,m('route_comparison.png'),63,176,720,468,'实际路网中基线与模拟绕行结果');else schema(s,63,183,715,442,'路线重规划原理示意（非真实地图）');
-number(s,815,188,395,'561.63 s','基线 6.58 km','同一对真实道路节点');number(s,815,388,395,'651.66 s','阻断后 6.84 km','增加 90.03 秒、256.38 米',C.red);
-notes(s,['现场演示加载示例路线，点选路段封闭，地图返回新路线并展示原始路径；前驱边中不允许出现封闭边。清空后恢复基线。这里的秒数是模型通行时间，不是车辆真实行驶时间。'],['experiments/published/scenario_results.csv','experiments/published/final_browser_checks.json']);}
+number(s,815,188,395,'561.63 s','基线 6.58 km','同一对真实道路节点');number(s,815,388,395,'651.66 s','阻断后 6.84 km','增加 90.03 秒、256.38 米',C.red);addText(s,815,575,390,39,'本地API封路 P95 47.23 ms（3臂中位数）',{size:12,color:C.muted});
+notes(s,['现场演示加载示例路线，点选路段封闭，地图返回新路线并展示原始路径；前驱边中不允许出现封闭边。清空后恢复基线。这里的秒数是模型通行时间，不是车辆真实行驶时间；另单独测量本地API计算/传输毫秒，12次每臂三组P95中位47.23 ms，不能混为同一时间或实际SLA。'],['experiments/published/scenario_results.csv','experiments/published/final_browser_checks.json']);}
 // 16 native damage sensitivity.
 {
 let s=page('灾损速度系数从 1 降到 0，最优时间单调增加','6 个模拟状态均经过 Dijkstra/A* 一致性检查','05  结果与实验');
-const a=sens.damage_sweep;chart(s,'bar',63,181,780,413,a.map(r=>r.closed?'封闭 (0)':String(r.factor)),[{name:'估计通行时间（秒）',values:a.map(r=>+r.time_s.toFixed(2)),fill:C.teal}],{hasLegend:false,dataLabels:{showValue:true,position:'outEnd',textStyle:{fontSize:'10pt',typeface:font}},yAxis:{min:0,textStyle:{fontSize:'11pt',typeface:font},majorGridlines:{style:'solid',fill:C.faint,width:.7},numberFormatCode:'0'}});
+const a=sens.damage_sweep;chart(s,'bar',63,181,780,413,a.map(r=>r.closed?'封闭 (0)':String(r.factor)),[{name:'估计通行时间（秒）',values:a.map(r=>+r.time_s.toFixed(2)),fill:C.teal}],{hasLegend:false,dataLabels:{showValue:true,position:'outEnd',numberFormatCode:'0.00',textStyle:{fontSize:'10pt',typeface:font}},yAxis:{min:0,textStyle:{fontSize:'11pt',typeface:font},majorGridlines:{style:'solid',fill:C.faint,width:.7},numberFormatCode:'0'}});
 small(s,875,209,326,133,'0.5 速度折减','562.09 秒。路线未换，微小代价增加。');small(s,875,376,326,139,'0 代表阻断','651.66 秒。必须重新规划，代价显著变化。',C.red);
 noteBar(s,63,602,1154,'全部状态保持非改善约束；距离阻抗与灾损时间阻抗区分，0 必须显式关闭道路');
 notes(s,['变量是所选物理段及其合法有向边的速度折减，取 1、.75、.5、.25、.1、0。零用封闭；半速只加0.45秒是因为这条道路本身很短。不是灾害造成的实测通行时间。'],['experiments/sensitivity.py','experiments/published/sensitivity.json']);}
@@ -150,14 +160,14 @@ notes(s,['变量是所选物理段及其合法有向边的速度折减，取 1�
 let s=page('37 个真实场所候选，贪婪选出 3 个','在 10 分钟步行入站阈值下覆盖模型人口 7.27%','05  结果与实验');
 if(priv)await image(s,shot('08_siting_overview.png'),63,181,781,447,'真实 WebGIS 候选设施、服务区和人口覆盖');else schema(s,63,185,780,435,'覆盖集合原理示意（非真实地图或点位）');
 number(s,869,194,339,'33,800','估计覆盖人口','不重复计数');number(s,869,384,339,'4,031','无法吸附的人口估计','仍在固定 464,947.53 人口分母内',C.orange);
-notes(s,['人口覆盖是网络可达，不是将缓冲面上的格网直接相交。选址结果图显示被覆盖与未覆盖格网、候选和服务范围。44个场所参考中37个初筛候选，3家医院另列；未取得容量与官方避难所名单，实际安全性需核实。'],['experiments/published/sensitivity.json','experiments/published/coverage_curve.json','experiments/published/final_browser_checks.json']);}
+notes(s,['人口覆盖是网络可达，不是将缓冲面上的格网直接相交。选址结果图显示被覆盖与未覆盖格网、候选和服务范围。44个场所参考中37个初筛候选，3个医院POI另列；未取得容量与官方避难所名单，实际安全性需核实。'],['experiments/published/sensitivity.json','experiments/published/coverage_curve.json','experiments/published/final_browser_checks.json']);}
 // 18 A* performance chart and table.
 {
 let s=page('A* 平均扩展节点减少 32% 至 72%，成本一致','原始实验 2,400 对，另 800 对独立重建回归；保留不利 P95','05  结果与实验');
 let r=benchmarks.filter(q=>q.scenario==='A_baseline');let labels=['车行 / 时间','车行 / 距离','步行 / 时间','步行 / 距离'];chart(s,'bar',63,182,695,376,labels,[{name:'Dijkstra',values:r.map(z=>Math.round(z.dijkstra_mean_expanded)),fill:C.gray},{name:'A*',values:r.map(z=>Math.round(z.astar_mean_expanded)),fill:C.teal}],{dataLabels:{showValue:false},yAxis:{min:0,textStyle:{fontSize:'11pt',typeface:font},majorGridlines:{style:'solid',fill:C.faint,width:.7}}});
 let vals=[['基线组','D P95','A* P95'],...r.map((e,i)=>[labels[i],fmt(e.dijkstra_ms_p95,1),fmt(e.astar_ms_p95,1)])];table(s,783,181,433,300,vals,[186,123,124]);addText(s,788,495,415,60,'车行时间 P95：70.3 → 81.9 ms，A* 尾延迟反而更高。',{size:14,bold:true,color:C.red});
-noteBar(s,63,588,1154,'已验证的是最优成本与扩展节点减少；运行耗时受硬件、缓存及数据模式影响，不承诺所有场景加速');
-notes(s,['随机种子固定，按距离分层，四组A基线500对各、B封路100对各；运行次序交替，每组暖机。所有2,400对、4,800次搜索一致。另在独立重建图执行800对、一致。车行时间P95恶化必须解释；P50变化见完整实验。'],['experiments/published/benchmark_summary.json','experiments/published/course_regression_summary.json']);}
+noteBar(s,63,588,1154,'API 同库三对：道路暖访问 1258→7.55ms、人口 287.9→3.49ms；路线中位 20.18→21.71ms 略慢');
+notes(s,['随机种子固定，按距离分层，四组A基线500对各、B封路100对各；运行次序交替，每组暖机。所有2,400对、4,800次搜索一致。另在独立重建图执行800对、一致。车行时间P95恶化必须解释；P50变化见完整实验。独立3对AB/BA/AB同库测试静态层暖缓存大幅改善，完整等时圈语义哈希一致，而路径中位略慢；不是总体或生产性能保证。'],['experiments/published/benchmark_summary.json','experiments/published/course_regression_summary.json','experiments/published/runtime_p7.json']);}
 // 19 scenario recovery and exact validation, native chart.
 {
 let s=page('受阻后重选址恢复 2.56 个百分点的覆盖','场景 C 是针对设施接入的教学压力测试，不是真实灾情','05  结果与实验');
@@ -169,11 +179,11 @@ notes(s,['C在B基础上关闭一个已选候选的相邻接入段。固定站�
 {
 let s=deck.slides.add();s.background.fill=C.navy;
 addText(s,62,38,1100,28,'06  验收与答辩',{size:13,bold:true,color:'#84C4B5'});addText(s,62,79,1150,58,'核心功能、实测证据与真实数据边界',{size:30,bold:true,color:C.white,name:'Title'});
-for(let [i,[a,b]] of [[String(tests)+' / '+String(tests),'最终 Python 单测'],[String(Object.keys(browser.checks).length),'真实浏览器检查记录'],['0','分析界面外网请求']].entries()){let x=63+i*388;addText(s,x,165,370,76,a,{size:43,bold:true,color:'#8DCDBB'});addText(s,x,244,370,36,b,{size:17,color:C.white,bold:true});}
+for(let [i,[a,b]] of [[String(tests)+' / '+String(tests),'最终 Python 单测'],[String(Object.keys(browser.checks).length),'真实浏览器检查记录'],['0','浏览器站外网络请求']].entries()){let x=63+i*388;addText(s,x,165,370,76,a,{size:43,bold:true,color:'#8DCDBB'});addText(s,x,244,370,36,b,{size:17,color:C.white,bold:true});}
 line(s,63,311,1216,311,'#3D6266',1);addText(s,63,335,550,40,'现场展示顺序',{size:20,bold:true,color:C.white,name:'Panel heading'});addText(s,63,392,535,156,'01  加载真实图层、规划路径\n02  点选封路并恢复基线\n03  生成 5/10/15 分钟等时圈\n04  选址、查看覆盖与调度比较',{size:16,color:'#BCD6D1'});
-addText(s,671,335,522,40,'仍需确认的现实条件',{size:20,bold:true,color:C.white,name:'Panel heading'});addText(s,671,392,526,156,'官方避难所名录、容量、实时灾损\n六对几何相交、完整交通法规约束\n教师研究区审批、组员分工、Windows 现场运行',{size:15,color:'#BCD6D1'});
+addText(s,671,335,522,40,'仍需确认的现实条件',{size:20,bold:true,color:C.white,name:'Panel heading'});addText(s,671,392,526,156,'官方避难所名录、容量、实时灾损\n六对几何相交、完整交通法规约束\n教师审批、真实组员分工、Windows 实机',{size:15,color:'#BCD6D1'});
 footer(s,20,'感谢聆听  |  课堂演示与实验数据均可复现',true);
-notes(s,['演示时优先跑示例路径→封路→清空→等时圈→选址→对比。课程核心软件已提供证据，但不代表实际救援系统得到官方认可。准备在Windows现场复验，将老师批准和小组真实分工补入学校交付材料。'],['docs/course_acceptance.md','docs/DELIVERY.md','experiments/published/final_browser_checks.json']);}
+notes(s,['演示时优先跑示例路径→封路→清空→等时圈→选址→对比。课程核心软件已提供证据，但不代表实际救援系统得到官方认可。准备在Windows现场复验，另有Python应用进程loopback守卫断网冷启动11个API检查、8739ms ready，不是OS隔离或Windows实机。将老师批准和小组真实分工补入学校交付材料。'],['docs/course_acceptance.md','docs/DELIVERY.md','experiments/published/final_browser_checks.json']);}
 if(deck.slides.items.length!==20)throw Error('Expected 20 slides');
 await fs.mkdir(out,{recursive:true});const f=path.join(out,'draft.pptx');await(await PresentationFile.exportPptx(deck)).save(f);
 for(const [i,s] of deck.slides.items.entries()){const png=await deck.export({slide:s,format:'png',scale:1});await fs.writeFile(path.join(out,'slide-'+String(i+1).padStart(2,'0')+'.png'),new Uint8Array(await png.arrayBuffer()))}

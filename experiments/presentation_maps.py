@@ -54,7 +54,7 @@ def render(root,out):
     nonzero=pop[pop.population>0];sizes=np.clip(np.sqrt(nonzero.population)*1.2,1.0,16)
     ax.scatter(nonzero.geometry.x,nonzero.geometry.y,s=sizes,c=nonzero.population,cmap='viridis',vmin=0,vmax=float(nonzero.population.quantile(.98)),alpha=.6,linewidths=0,zorder=3)
     ax.scatter(cand.geometry.x,cand.geometry.y,s=35,c='#169981',marker='o',edgecolors='white',linewidths=.7,label='37 candidates',zorder=6)
-    ax.scatter(hosp.geometry.x,hosp.geometry.y,s=60,c='#ad3a37',marker='+',linewidths=2.0,label='3 hospitals',zorder=7);context(ax);ax.legend(loc='upper left',fontsize=9,facecolor='#f6f7f2')
+    ax.scatter(hosp.geometry.x,hosp.geometry.y,s=60,c='#ad3a37',marker='+',linewidths=2.0,label='3 hospital POIs',zorder=7);context(ax);ax.legend(loc='upper left',fontsize=9,facecolor='#f6f7f2')
     fig.text(.03,.025,'WorldPop 2025 100 m estimates + OSM facilities; candidates are not officially verified shelters.',fontsize=9,color='#425e5a');fig.savefig(out/'population_facilities.png',dpi=140);plt.close(fig)
 
     # Private comparison map: measured model paths, actual OSM geometry, no external tiles.

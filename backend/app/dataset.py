@@ -15,6 +15,7 @@ from pyproj import Transformer
 from .core.graph import RoadGraph,Edge
 from .core.mclp import Demand,Candidate
 from .historical import load_reference
+from .terrain import load_terrain
 
 PROJECT=Transformer.from_crs(4326,32648,always_xy=True)
 DISPLAY=Transformer.from_crs(32648,4326,always_xy=True)
@@ -34,12 +35,14 @@ def frame(path,layer):
 class Dataset:
     def __init__(self,path:Path):
         self.path=path
+        if not path.is_file():raise FileNotFoundError('authorized GeoPackage missing')
         demo_path=path.parent/'demo.json'
         self.demo=json.loads(demo_path.read_text()) if demo_path.exists() else {}
-        with sqlite3.connect(path) as c:
+        with sqlite3.connect(path.resolve().as_uri()+'?mode=ro',uri=True) as c:
             metadata={k:json.loads(v) for k,v in c.execute('SELECT key,value FROM graph_meta')}
         self.cfg=metadata['config'];self.qa=metadata['qa'];self.source_validation=metadata['source_validation']
         self.historical_reference=load_reference(path.parent.parent/'private_input/historical_hazards',self.cfg['bbox'])
+        self.terrain,self.terrain_paths=load_terrain(path.parent/'terrain',self.cfg['bbox'],self.qa['source_hashes'])
         if self.cfg['epsg']!=32648 or self.source_validation['checks']!='PASS':raise ValueError('database version/CRS not verified')
         node_frame=frame(path,'nodes')
         nodes={int(r.node_id):(float(r.x),float(r.y)) for r in node_frame.itertuples()}
@@ -90,27 +93,27 @@ class Dataset:
         self.population_geojson=fc({'type':'Feature','geometry':self.demand_geometry[d.id],'properties':{'demand_id':d.id,'population':d.population,'snap_status':'ok' if d.node is not None else 'unsnappable'}} for d in self.demands)
     def snap(self,lon,lat,mode):
         l,b,r,t=self.cfg['bbox']
-        if not (math.isfinite(lon) and math.isfinite(lat) and l<=lon<=r and b<=lat<=t):raise ValueError('point outside study area')
+        if not (math.isfinite(lon) and math.isfinite(lat) and l<=lon<=r and b<=lat<=t):raise ValueError('请在研究区边界内点选位置。')
         x,y=PROJECT.transform(lon,lat);ids,tree=self.snap_indexes[mode];dist,i=tree.query([x,y]);dist=float(dist)
-        if dist>self.cfg['snap_max_m']:raise ValueError(f'no legal network node within {self.cfg["snap_max_m"]} m; nearest={dist:.1f} m')
+        if dist>self.cfg['snap_max_m']:raise ValueError(f'点位 {self.cfg["snap_max_m"]} 米内没有合法网络节点；最近约 {dist:.1f} 米，请更靠近道路点选。')
         nid=ids[int(i)];p=self.graphs[mode].nodes[nid];a,b=DISPLAY.transform(*p)
         return {'node_id':nid,'lon':a,'lat':b,'origin_lon':lon,'origin_lat':lat,'snap_dist_m':dist,'access_time_s':dist/(self.cfg['walk_access_kmh']/3.6) if mode=='walk' else 0.}
     def pick_segment(self,lon,lat,mode,radius_m):
         l,b,r,t=self.cfg['buffer']
         if not (math.isfinite(lon) and math.isfinite(lat) and l<=lon<=r and b<=lat<=t):
-            raise ValueError('point outside routing buffer')
+            raise ValueError('位置超出路由缓冲范围，请在地图边界内点选道路。')
         point=Point(*PROJECT.transform(lon,lat))
         ids,tree=self.segment_trees[mode]
         i=int(tree.nearest(point))
         d=float(tree.geometries[i].distance(point))
-        if d>radius_m:raise ValueError('no eligible road near the clicked point')
+        if d>radius_m:raise ValueError('点击位置附近没有当前模式可用道路，请放大地图重新点选。')
         return {'segment_id':ids[i],'distance_m':d,'edge_ids':list(self.graphs[mode].segment_to_edges[ids[i]])}
     def candidate_by_id(self,i):
         return next((c for c in self.candidates if c.id==i),None)
     def facility_center(self,id,mode):
-        if id not in self.facilities:raise ValueError('unknown facility')
+        if id not in self.facilities:raise ValueError('设施编号不存在，请重新选择。')
         p=self.facilities[id]
         nid=p[mode+'_node_id']
-        if nid is None:raise ValueError('facility cannot snap to requested mode')
+        if nid is None:raise ValueError('该设施无法吸附到当前出行模式路网，请切换模式或选择其他设施。')
         x,y=self.graphs[mode].nodes[nid];a,b=DISPLAY.transform(x,y)
         return {'node_id':nid,'lon':a,'lat':b,'snap_dist_m':p[mode+'_snap_dist_m'],'access_time_s':p['walk_access_time_s'] if mode=='walk' else 0.}

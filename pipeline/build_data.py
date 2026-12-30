@@ -277,3 +277,5 @@ def build(raw,output):
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--raw',type=Path,default=ROOT/'data/raw');p.add_argument('--output',type=Path,default=ROOT/'data/processed/emergency_data.gpkg')
     a=p.parse_args();build(a.raw,a.output)
+    from pipeline.terrain_overlay import create
+    create(a.raw,a.output.parent/'terrain')

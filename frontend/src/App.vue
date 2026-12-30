@@ -13,8 +13,8 @@ const thresholdOptions=[5,10,15],thresholds=ref([5,10,15]),k=ref(3),maxMinutes=r
 const intent=ref(''),blocked=ref([]),polygons=ref([]),drawPoints=ref([]),damaged=ref({}),damageFactor=ref(.5)
 const result=ref(null),baseline=ref(null),isoResult=ref(null),sitingResult=ref(null),comparison=ref(null)
 const busy=ref(false),notice=ref('正在加载真实数据…'),problem=ref(''),riskVisible=ref(false),popVisible=ref(false),waterVisible=ref(true),modeLoading=ref(false)
-const mapEl=ref(),chartEl=ref(),showChart=ref(true),historicalVisible=ref(false)
-let map,roadLayer,roadsById=new Map(),hazardLayer,historicalLayer,facilityLayer,areaLayer,popLayer,originLayer,resultLayer,isoLayer,coverageLayer,drawLayer,chart=null
+const mapEl=ref(),chartEl=ref(),showChart=ref(true),historicalVisible=ref(false),terrainMode=ref('none')
+let map,roadLayer,roadsById=new Map(),hazardLayer,historicalLayer,terrainLayer,facilityLayer,areaLayer,popLayer,originLayer,resultLayer,isoLayer,coverageLayer,drawLayer,chart=null
 let routeVersion=0,workVersion=0,roadVersion=0,pickVersion=0,dead=false,lastRouteRequest=null
 let populationPromise=null,resizeObserver=null
 const roadCache=new Map()
@@ -77,7 +77,7 @@ function drawPolygons(){
 const scenarioCount=computed(()=>blocked.value.length+polygons.value.length+Object.keys(damaged.value).length)
 const scenario=()=>({blocked_segment_ids:[...blocked.value],avoid_polygons:[...polygons.value],damage_segment_factors:{...damaged.value}})
 function routeBody(){return {origin:origin.value,destination:destination.value,network_mode:mode.value,algorithm:algorithm.value,impedance:impedance.value}}
-function sitingBody(){return {k:k.value,service_threshold_sec:maxMinutes.value*60,include_geometries:true,include_demands:true}}
+function sitingBody(){return {k:k.value,service_threshold_sec:maxMinutes.value*60,include_geometries:k.value*maxMinutes.value<=12*20,include_demands:true}}
 function invalidateWork(){workVersion++;busy.value=false;isoResult.value=null;sitingResult.value=null;comparison.value=null;isoLayer?.clearLayers();coverageLayer?.clearLayers()}
 function toggleBlock(id){
   const i=blocked.value.indexOf(id)
@@ -96,9 +96,24 @@ function toggleDamage(id){
   if(origin.value&&destination.value&&tab.value==='route')plan(true)
   else invalidateWork()
 }
-function setIntent(x){if(!map)return;pickVersion++;intent.value=intent.value===x?'':x;map.getContainer().style.cursor=intent.value?'crosshair':'';if(intent.value!=='polygon'){drawPoints.value=[];drawPolygons()}}
+function setIntent(x){if(!map)return;pickVersion++;problem.value='';intent.value=intent.value===x?'':x;map.getContainer().style.cursor=intent.value?'crosshair':'';if(intent.value!=='polygon'){drawPoints.value=[];drawPolygons()}if(intent.value&&window.matchMedia('(max-width:840px)').matches)mapEl.value?.scrollIntoView({block:'center',behavior:'smooth'})}
+function inside(p,bbox){return !!bbox&&bbox[0]<=p.lon&&p.lon<=bbox[2]&&bbox[1]<=p.lat&&p.lat<=bbox[3]}
+function polygonIssue(points){
+  if(points.length<3)return '至少绘制三个不同顶点。'
+  if(points.some(p=>!inside(p,meta.value?.routing_buffer_wgs84)))return '避灾区域必须在路由缓冲区内。'
+  if(new Set(points.map(p=>p.lon+','+p.lat)).size!==points.length)return '存在重复顶点，请撤销或重新绘制。'
+  const cross=(a,b,c)=>(b.lon-a.lon)*(c.lat-a.lat)-(b.lat-a.lat)*(c.lon-a.lon),eps=1e-13
+  const sign=x=>x>eps?1:x< -eps?-1:0
+  const on=(a,b,c)=>Math.min(a.lon,b.lon)-1e-10<=c.lon&&c.lon<=Math.max(a.lon,b.lon)+1e-10&&Math.min(a.lat,b.lat)-1e-10<=c.lat&&c.lat<=Math.max(a.lat,b.lat)+1e-10
+  const intersects=(a,b,c,d)=>{const x=sign(cross(a,b,c)),y=sign(cross(a,b,d)),u=sign(cross(c,d,a)),v=sign(cross(c,d,b));return (x*y<0&&u*v<0)||(!x&&on(a,b,c))||(!y&&on(a,b,d))||(!u&&on(c,d,a))||(!v&&on(c,d,b))}
+  const n=points.length
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){if((i+1)%n===j||(j+1)%n===i)continue;if(intersects(points[i],points[(i+1)%n],points[j],points[(j+1)%n]))return '避灾区域边界自交，请撤销顶点或按顺序重新绘制。'}
+  let area=0;for(let i=1;i<n-1;i++)area+=cross(points[0],points[i],points[i+1]);if(Math.abs(area)<=eps)return '避灾区域面积过小或顶点共线。'
+  return ''
+}
+function undoPolygonPoint(){drawPoints.value=drawPoints.value.slice(0,-1);problem.value='';drawPolygons()}
 function finishPolygon(){
-  if(drawPoints.value.length<3){problem.value='至少绘制三个顶点。';return}
+  const issue=polygonIssue(drawPoints.value);if(issue){problem.value=issue;return}
   const pts=drawPoints.value.map(p=>[p.lon,p.lat]);pts.push(pts[0])
   polygons.value=[...polygons.value,{type:'Polygon',coordinates:[pts]}];drawPoints.value=[];intent.value='';map.getContainer().style.cursor='';drawPolygons()
   if(tab.value==='route'&&origin.value&&destination.value)plan(true)
@@ -119,7 +134,9 @@ async function onMapClick(e){
     try{const point=map.latLngToContainerPoint(e.latlng);const near=map.containerPointToLatLng([point.x+7,point.y]);const radius=Math.max(5,Math.min(100,map.distance(e.latlng,near)));const selected=await api('/network/pick?network_mode='+requestedMode+'&lon='+p.lon+'&lat='+p.lat+'&radius_m='+radius);if(v!==pickVersion||dead||mode.value!==requestedMode||intent.value!==requestedIntent)return;problem.value='';if(requestedIntent==='damage')toggleDamage(selected.segment_id);else toggleBlock(selected.segment_id)}catch(err){if(v===pickVersion&&!dead)problem.value=err.message}
     return
   }
-  if(intent.value==='polygon'){drawPoints.value=[...drawPoints.value,p];drawPolygons();return}
+  if(intent.value==='polygon'){if(!inside(p,meta.value?.routing_buffer_wgs84)){problem.value='请在路由缓冲边界内绘制避灾区域。';return}problem.value='';drawPoints.value=[...drawPoints.value,p];drawPolygons();return}
+  if(['origin','destination','center'].includes(intent.value)&&!inside(p,meta.value?.bbox_wgs84)){problem.value='请在深色虚线研究区范围内点选位置。';return}
+  problem.value=''
   if(intent.value==='origin'){origin.value=p;changedOD()}
   else if(intent.value==='destination'){destination.value=p;changedOD()}
   else if(intent.value==='center'){center.value=p;facility.value=null;isoResult.value=null;isoLayer?.clearLayers()}
@@ -162,7 +179,7 @@ async function iso(){
   if(!thresholds.value.length){problem.value='请选择时间阈值。';return}
   const v=++workVersion;busy.value=true;problem.value=''
   try{
-    const req={network_mode:mode.value,thresholds_sec:thresholds.value.map(t=>t*60),direction:direction.value,...scenario()}
+    const req={network_mode:mode.value,thresholds_sec:thresholds.value.map(t=>t*60),direction:direction.value,include_reachable_edges:false,...scenario()}
     if(facility.value!==null)req.facility_id=+facility.value;else req.center=center.value
     const d=await api('/service-area/isochrone',req);if(v!==workVersion||dead)return
     isoResult.value=d;paintIso(d.isochrones_geojson);notice.value='服务区计算完成'
@@ -238,6 +255,15 @@ watch([result,sitingResult,tab,showChart],()=>nextTick(updateChart))
 watch(riskVisible,paintRoads)
 watch([algorithm,impedance],()=>{baseline.value=null;if(tab.value==='route'&&origin.value&&destination.value)plan(false)})
 watch(waterVisible,v=>{if(hazardLayer){if(v)hazardLayer.addTo(map);else map.removeLayer(hazardLayer)}})
+watch(terrainMode,layer=>{
+  if(terrainLayer){map.removeLayer(terrainLayer);terrainLayer=null}
+  const info=meta.value?.terrain
+  if(layer==='none'||!info?.available)return
+  const [l,b,r,t]=info.bounds_wgs84
+  const image=L.imageOverlay('/api/v1/network/terrain/'+layer+'?v='+info.png_sha256[layer],[[b,l],[t,r]],{pane:'terrainPane',opacity:layer==='slope'?.70:.84,interactive:false,className:'terrain-image'})
+  image.on('error',()=>{if(terrainLayer===image)problem.value='地形显示图层加载失败，请检查本地数据完整性。'})
+  terrainLayer=image.addTo(map)
+})
 watch(historicalVisible,v=>{if(historicalLayer){if(v){historicalLayer.addTo(map);map.attributionControl.addAttribution("NASA GSFC / COOLR")}else{map.removeLayer(historicalLayer);map.attributionControl.removeAttribution("NASA GSFC / COOLR")}}})
 watch(mode,async()=>{pickVersion++;routeVersion++;invalidateWork();result.value=null;baseline.value=null;resultLayer?.clearLayers();await loadRoads()})
 watch([direction,facility,thresholds],()=>{if(tab.value==='service')invalidateWork()},{deep:true})
@@ -245,7 +271,7 @@ watch([k,maxMinutes],()=>{if(tab.value==='siting')invalidateWork()})
 function fit(){if(meta.value){const [l,b,r,t]=meta.value.bbox_wgs84;map.fitBounds([[b,l],[t,r]],{padding:[20,20]})}}
 onMounted(async()=>{
   map=L.map(mapEl.value,{zoomControl:true,preferCanvas:true,attributionControl:true,minZoom:9,maxZoom:19}).setView([31.005,103.64],13)
-  for(const [p,z] of [['waterPane',250],['populationPane',310],['roadPane',350]]){map.createPane(p).style.zIndex=z}
+  for(const [p,z] of [['terrainPane',210],['waterPane',250],['populationPane',310],['roadPane',350]]){map.createPane(p).style.zIndex=z}
   if(new URLSearchParams(location.search).has('e2e'))window.__GIS_MAP_TEST__=map;map.attributionControl.setPrefix(false);map.attributionControl.addAttribution('© OpenStreetMap contributors · Copernicus DEM · WorldPop 2025')
   originLayer=L.layerGroup().addTo(map);resultLayer=L.layerGroup().addTo(map);isoLayer=L.layerGroup().addTo(map);coverageLayer=L.layerGroup().addTo(map);drawLayer=L.layerGroup().addTo(map)
   map.on('click',onMapClick)
@@ -301,7 +327,7 @@ onUnmounted(()=>{dead=true;resizeObserver?.disconnect();chart?.dispose();map?.re
           <div class="split-buttons"><button data-testid="block" :class="{picking:intent==='block'}" @click="setIntent('block')">⚑ 点选道路</button><button data-testid="polygon" :class="{picking:intent==='polygon'}" @click="setIntent('polygon')">▱ 圈选区域</button></div>
           <div class="field"><label>模拟通行系数（速度折减）</label><input data-testid="damage-factor" aria-label="模拟通行系数" type="number" min="0.1" max="1" step="0.1" v-model.number="damageFactor" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbd6da;border-radius:6px;background:#fff;font:inherit"/></div>
           <button data-testid="damage" class="ghost full" :class="{picking:intent==='damage'}" @click="setIntent('damage')">⚡ 点选路段设置灾损</button>
-          <button v-if="intent==='polygon'" class="ghost full" @click="finishPolygon">确认区域 ({{drawPoints.length}} 点)</button>
+          <div v-if="intent==='polygon'" class="split-buttons"><button data-testid="undo-polygon" :disabled="!drawPoints.length" @click="undoPolygonPoint">撤销顶点</button><button class="ghost full" @click="finishPolygon">确认区域 ({{drawPoints.length}} 点)</button></div>
           <button data-testid="reset" class="ghost full" @click="resetScenario">清空阻断 / 恢复基线</button>
           <div class="disclaimer">仅用于课程研究。风险和阻断为模拟；道路、设施准入及实际灾情须另行核实。</div>
         </div>
@@ -309,14 +335,15 @@ onUnmounted(()=>{dead=true;resizeObserver?.disconnect();chart?.dispose();map?.re
       <section class="map-wrap">
         <div class="map-toolbar"><div><strong>{{meta?.study_area||'四川省都江堰市'}}</strong><span> EPSG:4326 显示 · UTM 48N 计算</span></div><button @click="fit">◎ 全域</button></div>
         <div ref="mapEl" class="map-view" data-testid="map"></div>
-        <div class="floating-tools"><button :class="{selected:riskVisible}" @click="riskVisible=!riskVisible">易灾参考</button><button :class="{selected:popVisible}" @click="togglePopulation">人口分布</button><button :class="{selected:waterVisible}" @click="waterVisible=!waterVisible">水系 / 环境</button><button v-if="meta?.historical_reference?.available" data-testid="historical-toggle" :class="{selected:historicalVisible}" @click="historicalVisible=!historicalVisible">历史报告</button></div>
-        <div class="map-guide">{{mapsHint}}</div><div class="map-legend"><span><i class="l-line"></i>道路</span><span><i class="l-line route"></i>规划路线</span><span><i class="l-line closure"></i>模拟封闭</span><span><i class="l-line damage"></i>灾损折减</span><span><i class="dot red"></i>医院</span><span><i class="dot green"></i>候选设施</span></div>
+        <div class="floating-tools"><button :class="{selected:riskVisible}" @click="riskVisible=!riskVisible">易灾参考</button><button :class="{selected:popVisible}" @click="togglePopulation">人口分布</button><button :class="{selected:waterVisible}" @click="waterVisible=!waterVisible">水系 / 环境</button><button v-if="meta?.historical_reference?.available" data-testid="historical-toggle" :class="{selected:historicalVisible}" @click="historicalVisible=!historicalVisible">历史报告</button><select v-if="meta?.terrain?.available" data-testid="terrain-select" aria-label="地形图层" v-model="terrainMode"><option value="none">地形关闭</option><option value="hillshade">地形阴影</option><option value="slope">坡度参考</option></select></div>
+        <div class="map-guide">{{mapsHint}}</div><div class="map-legend"><template v-if="terrainMode==='slope'"><b>地表坡度（非灾害概率）</b><span v-for="row in meta?.terrain?.slope_legend" :key="row.label"><i class="slope-swatch" :style="{background:row.color}"></i>{{row.label}}</span></template><span><i class="l-line"></i>道路</span><span><i class="l-line route"></i>规划路线</span><span><i class="l-line closure"></i>模拟封闭</span><span><i class="l-line damage"></i>灾损折减</span><span><i class="dot red"></i>医院</span><span><i class="dot green"></i>候选设施</span></div>
         <div v-if="busy" class="busy-overlay"><span class="spinner"></span> 执行网络分析…</div>
       </section>
       <aside class="right-panel">
         <div class="section-caption">分析结果 <span class="live-pill">本地计算</span></div>
         <div class="summary-grid"><div><small>节点数</small><strong>{{fmt(modeInfo.nodes)}}</strong></div><div><small>有向路段</small><strong>{{fmt(modeInfo.edges)}}</strong></div><div><small>人口估计</small><strong>{{fmt(meta?.population?.population_total)}}</strong></div><div><small>初筛候选</small><strong>{{fmt(candidates)}}</strong></div></div>
         <div v-if="meta?.topology_stats_by_mode?.[mode]" class="status-note" data-testid="topology-summary">无向物理路段 {{fmt(meta.topology_stats_by_mode[mode].undirected_physical_segments)}} · 端点 {{fmt(meta.topology_stats_by_mode[mode].degree_one_nodes)}}（保留合法尽端）</div>
+        <div v-if="terrainMode!=='none'" class="status-note" data-testid="terrain-summary">真实 DSM 30m {{terrainMode==='slope'?'坡度':'地形阴影'}}显示；EPSG:3857 仅用于显示，原始分析仍为 UTM 48N。非实测道路坡度。</div>
         <div v-if="historicalVisible && meta?.historical_reference?.available" class="status-note" data-testid="historical-summary">NASA 历史报告 {{meta.historical_reference.report_count}} 条；显示 {{meta.historical_reference.displayable_count}} 个定位≤1km参考及误差圈；较粗 {{meta.historical_reference.coarse_hidden_count}} 条不定位。不参与风险权重。</div>
         <div v-if="problem" role="alert" class="alert" data-testid="error">{{problem}}</div>
         <div v-else class="status-note" role="status" data-testid="notice">{{notice}}</div>
@@ -335,7 +362,7 @@ onUnmounted(()=>{dead=true;resizeObserver?.disconnect();chart?.dispose();map?.re
           <div v-else class="empty">选择医院或避难所等中心位置，生成网络服务范围。</div>
         </template>
         <template v-if="tab==='siting'">
-          <div v-if="sitingResult" class="result-card" data-testid="siting-result"><div class="card-top"><b>入站最大人口覆盖</b><span class="ok-label">贪婪求解</span></div><div class="big-metrics"><div><span>估计覆盖率</span><strong>{{fmt(sitingResult.coverage_rate_pct,2)}}%</strong></div><div><span>估计覆盖人口</span><strong>{{fmt(sitingResult.covered_population)}}</strong></div></div><div class="small-row">固定人口分母<b>{{fmt(sitingResult.total_population)}}</b></div><div class="small-row">无法吸附人口<b>{{fmt(sitingResult.unsnappable_population)}}</b></div></div>
+          <div v-if="sitingResult" class="result-card" data-testid="siting-result"><div class="card-top"><b>入站最大人口覆盖</b><span class="ok-label">贪婪求解</span></div><div class="big-metrics"><div><span>估计覆盖率</span><strong>{{fmt(sitingResult.coverage_rate_pct,2)}}%</strong></div><div><span>估计覆盖人口</span><strong>{{fmt(sitingResult.covered_population)}}</strong></div></div><div class="small-row">固定人口分母<b>{{fmt(sitingResult.total_population)}}</b></div><div class="small-row">无法吸附人口<b>{{fmt(sitingResult.unsnappable_population)}}</b></div><p v-if="sitingResult.service_area_geometries_included===false" class="hint">高数量/长阈值时隐藏逐设施服务面以降低渲染开销；全部选址与人口覆盖统计仍有效。</p></div>
           <div v-if="sitingResult" class="result-card"><b>各轮选址 · {{sitingResult.selected_facilities.length}}处</b><div class="rank" v-for="(f,i) in sitingResult.selected_facilities" :key="f.fac_id"><span>{{String(i+1).padStart(2,'0')}}</span><div><b>{{f.name||'未命名候选点'}}</b><small>{{f.category}}</small></div><strong>+{{fmt(f.marginal_population)}}</strong></div></div>
           <div v-else class="empty">设定候选点数量和时间阈值，服务区按网络入站时间计算。</div>
           <div v-if="comparison" class="result-card" data-testid="comparison"><b>场景覆盖率比较</b><div class="small-row">正常基线<b>{{fmt(comparison.siting.baseline.coverage_rate_pct,2)}}%</b></div><div class="small-row">受阻 · 原址<b>{{fmt(comparison.siting.fixed_after.coverage_rate_pct,2)}}%</b></div><div class="small-row">受阻 · 重选<b>{{fmt(comparison.siting.reselected.coverage_rate_pct,2)}}%</b></div><div class="small-row">原址下降<b>{{fmt(comparison.siting.coverage_drop_pp,2)}}pp</b></div><div class="small-row">重选变化<b>{{fmt(comparison.siting.reselection_gain_pp,2)}}pp</b></div><p v-if="comparison.siting.reselection_gain_pp<0" class="hint">贪婪重选不优于原址，建议保留原址。该解不保证全局最优。</p></div>

@@ -14,8 +14,8 @@ class UserError(Exception):
 
 def scenario_for(ds,req,mode):
     graph=ds.graphs[mode];blk=set();not_applicable=set()
-    if (set(req.blocked_segment_ids)|set(req.damage_segment_factors))-ds.all_segment_ids:raise UserError(4003,'unknown segment ID')
-    if (set(req.blocked_edge_ids)|set(req.damage_factors))-ds.all_edge_ids:raise UserError(4003,'unknown edge ID')
+    if (set(req.blocked_segment_ids)|set(req.damage_segment_factors))-ds.all_segment_ids:raise UserError(4003,'道路物理段编号不存在，请重新点选。')
+    if (set(req.blocked_edge_ids)|set(req.damage_factors))-ds.all_edge_ids:raise UserError(4003,'有向道路边编号不存在，请重新点选。')
     for sid in req.blocked_segment_ids:
         if sid in graph.segment_to_edges:blk.update(graph.segment_to_edges[sid])
         else:not_applicable.add(sid)
@@ -23,14 +23,14 @@ def scenario_for(ds,req,mode):
     for g in req.avoid_polygons:
         try:
             poly=shape(g)
-            if poly.geom_type not in ('Polygon','MultiPolygon') or poly.is_empty or not poly.is_valid:raise ValueError('invalid polygon')
-            if not box(*ds.cfg['buffer']).covers(poly):raise ValueError('polygon outside route buffer')
-            if len(poly.wkb)>500000:raise ValueError('geometry too large')
+            if poly.geom_type not in ('Polygon','MultiPolygon') or poly.is_empty or not poly.is_valid:raise ValueError('避灾区需要有效、无自交的多边形')
+            if not box(*ds.cfg['buffer']).covers(poly):raise ValueError('避灾区超出路由缓冲范围')
+            if len(poly.wkb)>500000:raise ValueError('绘制区域过于复杂')
             ids,tree=ds.segment_trees[mode]
             for index in tree.query(project(poly),predicate='intersects'):
                 blk.update(graph.segment_to_edges[ids[int(index)]])
-        except Exception as e:raise UserError(4003,f'avoid polygon error: {e}') from e
-    if any(not 0<float(v)<=1 for v in (*req.damage_factors.values(),*req.damage_segment_factors.values())):raise UserError(4003,'damage factors must be >0 and <=1')
+        except Exception as e:raise UserError(4003,f'避灾区域不能使用：{e}') from e
+    if any(not 0<float(v)<=1 for v in (*req.damage_factors.values(),*req.damage_segment_factors.values())):raise UserError(4003,'模拟通行系数必须大于0且不超过1；封闭请选择道路阻断。')
     factors={i:v for i,v in req.damage_factors.items() if i in graph.edges_by_id}
     for sid,value in req.damage_segment_factors.items():
         if sid not in graph.segment_to_edges:not_applicable.add(sid)
@@ -65,7 +65,7 @@ def route(ds,req,scenario_req=None):
             'summary':summary,'metrics':metrics,'affected_blocked_edges':sorted(s.blocked),'affected_damage_edges':sorted(i for i,v in s.factors.items() if v<1),'not_applicable_segments':na,'warnings':['估计通行时间，课堂模拟；不包含完整转向法规约束。']}
 
 def iso(ds,req,scenario_req=None):
-    if any(not 0<t<=3600 for t in req.thresholds_sec):raise UserError(4002,'threshold seconds must be in (0,3600]')
+    if any(not 0<t<=3600 for t in req.thresholds_sec):raise UserError(4002,'服务时间应大于0且不超过60分钟。')
     try:
         center=ds.facility_center(req.facility_id,req.network_mode) if req.facility_id is not None else ds.snap(req.center.lon,req.center.lat,req.network_mode)
     except ValueError as e:raise UserError(4001,str(e)) from e
@@ -78,16 +78,20 @@ def iso(ds,req,scenario_req=None):
         statistics.append(props)
         if not L.polygon.is_empty:polygons.append(feature(L.polygon,props))
     # For map bandwidth, return network portions at largest threshold plus all cumulative polygons.
-    last=levels[-1];lines=fc(feature(line,{'edge_id':i,'segment_id':sid,'fraction':f,'threshold_sec':last.threshold_s}) for i,sid,f,line in last.reached_lines)
-    return {'network_mode':req.network_mode,'direction':req.direction,'scenario_version':key,'snapped_center':center,'isochrones_geojson':fc(polygons),'reachable_edges_geojson':lines,'statistics':statistics,'affected_blocked_edges':sorted(s.blocked),'warnings':['等时圈为路网缓冲近似；覆盖人口另按网络可达与接驳估计，驾车模式不计算步行人口覆盖。']}
+    last=levels[-1];lines=fc(feature(line,{'edge_id':i,'segment_id':sid,'fraction':f,'threshold_sec':last.threshold_s}) for i,sid,f,line in last.reached_lines) if req.include_reachable_edges else fc([])
+    return {'network_mode':req.network_mode,'direction':req.direction,'scenario_version':key,'snapped_center':center,'isochrones_geojson':fc(polygons),'reachable_edges_geojson':lines,'reachable_edges_included':req.include_reachable_edges,'statistics':statistics,'affected_blocked_edges':sorted(s.blocked),'warnings':['等时圈为路网缓冲近似；覆盖人口另按网络可达与接驳估计，驾车模式不计算步行人口覆盖。']}
 
 def select_candidates(ds,req):
     c=ds.candidates
     if req.candidate_ids is not None:
         ids=set(req.candidate_ids)
-        if ids-set(x.id for x in c):raise UserError(4002,'candidate is not eligible')
+        if ids-set(x.id for x in c):raise UserError(4002,'选择了未通过初筛的候选设施。')
         c=tuple(x for x in c if x.id in ids)
-    if req.k>len(c):raise UserError(4002,f'k exceeds eligible candidate count {len(c)}')
+    if req.k>len(c):raise UserError(4002,f'选址数量超过当前可用候选点数 {len(c)}。')
+    # Exact coverage always remains available; large batches of buffered visual
+    # polygons are expensive and not needed for the optimization itself.
+    if req.include_geometries and req.k*req.service_threshold_sec>12*1200:
+        raise UserError(4002,'选址范围过大，完整覆盖结果可计算；请关闭逐设施服务面绘制 (include_geometries=false) 后重试。')
     return c
 def siting_details(ds,req,s,*,selected=None):
     candidates=select_candidates(ds,req);cov,times=coverage_map(ds.graphs['walk'],ds.demands,candidates,req.service_threshold_sec,s)
@@ -97,7 +101,7 @@ def siting_response(ds,req,result,candidates,s,key):
     rounds={x['fac_id']:x for x in result['rounds']}
     selected=[{**ds.facilities[i],**rounds.get(i,{})} for i in result['selected']]
     public={k:result[k] for k in ('total_population','covered_population','uncovered_population','coverage_rate_pct','unsnappable_population')}
-    public.update(available_candidate_count=len(candidates),selected_facilities=selected,rounds=result['rounds'],scenario_version=key)
+    public.update(available_candidate_count=len(candidates),selected_facilities=selected,rounds=result['rounds'],scenario_version=key,service_area_geometries_included=req.include_geometries)
     selected_ids=set(result['selected'])
     public['selected_facilities_geojson']=fc(f for f in ds.facilities_geojson['features'] if f['properties']['fac_id'] in selected_ids)
     assigned=result['assigned']
