@@ -42,3 +42,27 @@ def test_route_block_iso_and_siting(real):
         assert m.status_code==200 and len(m.json()['data']['selected_facilities'])==2
         s=c.post('/api/v1/scenario/compare',json={'route_request':req,'siting_request':{'k':2,'service_threshold_sec':300,'include_geometries':False,'include_demands':False},'blocked_edge_ids':[e]})
         assert s.status_code==200 and 'fixed_after' in s.json()['data']['siting']
+
+def test_actual_damage_and_topology_api(real):
+    import math
+    req=sample_route(real)
+    with TestClient(create_app(dataset=real)) as c:
+        t=c.get('/api/v1/network/topology').json()['data']
+        assert t['drive']['undirected_physical_segments']==real.qa['mode_stats']['drive']['segments']
+        base=c.post('/api/v1/route/plan',json=req).json()['data']
+        assert base['reachable']
+        graph=real.graphs['drive'];sid=graph.edges_by_id[base['summary']['edge_ids'][0]].segment_id
+        inp={**req,'damage_segment_factors':{str(sid):.5}}
+        r=c.post('/api/v1/route/plan',json=inp);assert r.status_code==200
+        a=r.json()['data']
+        assert a['reachable'] and a['metrics']['cost_consistent']
+        assert set(a['affected_damage_edges'])==set(graph.segment_to_edges[sid])
+        assert a['summary']['network_time_s']>=base['summary']['network_time_s']-1e-8
+        assert a['scenario_version']!=base['scenario_version']
+        b=c.post('/api/v1/route/plan',json=req).json()['data']
+        assert math.isclose(b['summary']['network_time_s'],base['summary']['network_time_s'])
+        d0=c.post('/api/v1/route/plan',json={**req,'impedance':'distance'}).json()['data']
+        d1=c.post('/api/v1/route/plan',json={**inp,'impedance':'distance'}).json()['data']
+        assert math.isclose(d0['summary']['optimization_cost'],d1['summary']['optimization_cost'])
+        assert c.post('/api/v1/route/plan',json={**req,'damage_segment_factors':{str(sid):0}}).status_code==400
+        assert c.post('/api/v1/route/plan',json={**req,'damage_segment_factors':{str(sid):1.1}}).status_code==400

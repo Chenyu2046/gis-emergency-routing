@@ -29,6 +29,21 @@ def main():
         sid=demo['blocked_segment_id'];road=next(f for f in roads if f['properties']['segment_id']==sid)
         page.goto(a.url+'/?e2e=1',wait_until='domcontentloaded')
         expect(page.get_by_test_id('notice')).to_contain_text('真实来源图层加载完成',timeout=90000)
+        expect(page.get_by_test_id('topology-summary')).to_contain_text('无向物理路段')
+        checks['topology_summary_visible']=True
+        # Actual map picks use pixels, not injection of application state.
+        def click_geo(lon,lat):
+            page.evaluate("([lat,lon])=>window.__GIS_MAP_TEST__.setView([lat,lon],18,{animate:false})",[lat,lon])
+            page.wait_for_timeout(250)
+            pt=page.evaluate("([lat,lon])=>{const q=window.__GIS_MAP_TEST__.latLngToContainerPoint([lat,lon]);const r=document.querySelector('[data-testid=map]').getBoundingClientRect();return [q.x+r.left,q.y+r.top]}",[lat,lon])
+            page.mouse.click(*pt)
+        page.get_by_test_id('pick-origin').click();click_geo(demo['origin']['lon'],demo['origin']['lat'])
+        page.get_by_test_id('pick-destination').click();click_geo(demo['destination']['lon'],demo['destination']['lat'])
+        with page.expect_response(lambda r:r.url.endswith('/route/plan') and r.request.method=='POST') as rr:page.get_by_test_id('plan').click()
+        manual=rr.value.json()['data'];assert manual['reachable'] and manual['metrics']['cost_consistent']
+        assert math.isclose(manual['summary']['network_time_s'],demo['baseline_time_s'],abs_tol=1e-4)
+        checks['manual_origin_destination']=True
+        page.get_by_role('button',name='◎ 全域').click()
         with page.expect_response(lambda r:r.url.endswith('/route/plan') and r.request.method=='POST') as r:
             page.get_by_test_id('demo').click()
         base=r.value.json()['data'];expect(page.get_by_test_id('route-result')).to_be_visible()
@@ -54,6 +69,19 @@ def main():
         with page.expect_response(lambda r:r.url.endswith('/route/plan') and r.request.method=='POST') as r:page.get_by_test_id('reset').click()
         assert math.isclose(r.value.json()['data']['summary']['network_time_s'],base['summary']['network_time_s'])
         checks['reset_restores']=True
+        page.get_by_test_id('damage-factor').fill('0.5')
+        page.get_by_test_id('damage').click()
+        with page.expect_response(lambda r:r.url.endswith('/route/plan') and r.request.method=='POST') as r:
+            click_geo(x,y)
+        dg=r.value.json()['data']
+        assert r.value.request.post_data_json['damage_segment_factors'][str(sid)]==.5
+        assert dg['affected_damage_edges'] and dg['metrics']['cost_consistent']
+        assert dg['summary']['network_time_s']>base['summary']['network_time_s']
+        checks['damage_factor_half']=True
+        checks['damage_route_time_s']=dg['summary']['network_time_s']
+        page.screenshot(path=str(a.out/'06_damage.png'))
+        with page.expect_response(lambda r:r.url.endswith('/route/plan') and r.request.method=='POST') as r:page.get_by_test_id('reset').click()
+        assert math.isclose(r.value.json()['data']['summary']['network_time_s'],base['summary']['network_time_s'])
         # Draw a small polygon around the same real road segment via actual map clicks.
         page.get_by_test_id('polygon').click()
         page.evaluate("([lat,lon])=>window.__GIS_MAP_TEST__.setView([lat,lon],18,{animate:false})",[y,x])
@@ -69,12 +97,20 @@ def main():
         checks['polygon_closure']=True
         with page.expect_response(lambda r:r.url.endswith('/route/plan') and r.request.method=='POST') as r:page.get_by_test_id('reset').click()
         assert math.isclose(r.value.json()['data']['summary']['network_time_s'],base['summary']['network_time_s'])
-        page.get_by_role('button',name='最短距离').click()
+        with page.expect_response(lambda r:r.url.endswith('/route/plan') and r.request.method=='POST') as r:page.get_by_role('button',name='最短距离').click()
+        assert r.value.json()['data']['impedance']=='distance'
         expect(page.get_by_test_id('route-result')).to_be_visible()
         with page.expect_response(lambda r:r.url.endswith('/route/plan') and r.request.method=='POST') as r:
             page.locator('.left-panel select').select_option('dijkstra')
         assert r.value.json()['data']['impedance']=='distance' and 'dijkstra' in r.value.json()['data']['metrics']
         checks['distance_dijkstra_switch']=True
+        with page.expect_response(lambda r:r.url.endswith('/route/plan') and r.request.method=='POST') as r:page.get_by_role('button',name='最快时间').click()
+        with page.expect_response(lambda r:r.url.endswith('/route/plan') and r.request.method=='POST') as r:page.locator('.left-panel select').select_option('both')
+        # Keep the actual blocked road through service-area and siting tabs, proving
+        # comparison uses the scenario that was created through the map.
+        page.get_by_test_id('block').click()
+        with page.expect_response(lambda r:r.url.endswith('/route/plan') and r.request.method=='POST') as r:click_geo(x,y)
+        assert sid in r.value.request.post_data_json['blocked_segment_ids']
         page.get_by_role('button',name='02 服务区分析').click()
         page.get_by_role('button',name='救援出站').click()
         hosp=next(f['properties']['fac_id'] for f in meta['facilities_geojson']['features'] if f['properties']['fac_type']=='hospital' and f['properties']['drive_node_id'] is not None)
@@ -96,8 +132,16 @@ def main():
         checks['selected_facilities']=len(sol['selected_facilities']);checks['coverage_rate_pct']=sol['coverage_rate_pct'];expect(page.get_by_test_id('siting-result')).to_be_visible()
         page.screenshot(path=str(a.out/'04_siting.png'))
         with page.expect_response(lambda r:r.url.endswith('/scenario/compare') and r.request.method=='POST',timeout=120000) as r:page.get_by_test_id('compare').click()
-        comp=r.value.json()['data'];assert comp['siting']['coverage_drop_pp']==0
+        comp=r.value.json()['data']
+        assert sid in r.value.request.post_data_json['blocked_segment_ids']
+        assert comp['route']['network_time_delta_s']>0
+        assert comp['siting']['fixed_after']['coverage_rate_pct']<=comp['siting']['baseline']['coverage_rate_pct']+1e-9
+        checks['compare_with_actual_blocked_route']=True
+        checks['compare_blocked_time_delta_s']=comp['route']['network_time_delta_s']
         expect(page.get_by_test_id('comparison')).to_be_visible();page.screenshot(path=str(a.out/'05_comparison.png'))
+        page.get_by_test_id('reset').click()
+        with page.expect_response(lambda r:r.url.endswith('/scenario/compare') and r.request.method=='POST',timeout=120000) as r:page.get_by_test_id('compare').click()
+        comp=r.value.json()['data'];assert comp['siting']['coverage_drop_pp']==0 and comp['route']['network_time_delta_s']==0
         checks['compare_baseline_no_closure']=True
         page.get_by_role('button',name='01 路径规划').click()
         with page.expect_response(lambda r:r.url.endswith('/route/plan') and r.request.method=='POST') as r:page.get_by_test_id('demo').click()

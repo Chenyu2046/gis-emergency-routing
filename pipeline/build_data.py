@@ -17,6 +17,7 @@ from shapely.ops import unary_union
 from shapely import transform
 from shapely.prepared import prep
 from pipeline.rules import access_mode, directions, base_speed, slope_factor, barrier_allows
+from backend.app.core.topology import topology_views,audit_intersections
 
 ROOT=Path(__file__).resolve().parents[1]
 CFG=json.loads((ROOT/'config/model.json').read_text())
@@ -186,7 +187,14 @@ def build_roads(raw):
                     edges.append(e)
     modes={m:components([e for e in edges if e['network_mode']==m]) for m in ('drive','walk')}
     if any(not x['edges'] for x in modes.values()):raise ValueError('empty mode graph')
-    qa={'source_way_count':len(features),'source_osm_node_count':len(source_nodes),'source_ref_pairs':sum(len(x)-1 for x in way_refs.values()),'physical_segments_clipped':physical,'mode_stats':modes,
+    topology_audit={}
+    boundary={n['node_id'] for n in node_records if n['is_boundary']}
+    for mode,q in modes.items():
+        _,_,t=topology_views(((e['edge_id'],e['segment_id'],e['u'],e['v'],e['length_m'],e['weight_time_base_s']) for e in edges if e['network_mode']==mode),boundary_nodes=boundary)
+        assert (t['directed_nodes'],t['directed_edges'],t['undirected_physical_segments'],t['weak_components'],t['strong_components'])==(q['nodes'],q['edges'],q['segments'],q['wcc_count'],q['scc_count'])
+        topology_audit[mode]=t
+    crossing_audit=audit_intersections(edges)
+    qa={'source_way_count':len(features),'source_osm_node_count':len(source_nodes),'source_ref_pairs':sum(len(x)-1 for x in way_refs.values()),'physical_segments_clipped':physical,'mode_stats':modes,'topology_audit_by_mode':topology_audit,'geometry_intersection_audit':crossing_audit,
         'geometry_diagnostics':dict(qa_count),'segment_exclusion_reasons':dict(excluded),'source_turn_restriction_count':len(restrictions),'turn_restrictions_enforced':False,
         'routing_limitations':'P0 conservative edge-based access/oneway/barrier checks; source turn/conditional rules not fully modeled; teaching only.'}
     return node_records,edges,risks,qa

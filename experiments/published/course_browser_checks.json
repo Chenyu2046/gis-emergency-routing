@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "checks": {
+    "topology_summary_visible": true,
+    "manual_origin_destination": true,
+    "baseline_time_s": 561.6327644988661,
+    "baseline_route_edges": 66,
+    "detour_time_s": 651.6625330678356,
+    "blocked_segment_clicked": true,
+    "reset_restores": true,
+    "damage_factor_half": true,
+    "damage_route_time_s": 562.0871817402915,
+    "polygon_closure": true,
+    "distance_dijkstra_switch": true,
+    "outbound_thresholds": 3,
+    "inbound_thresholds": 3,
+    "selected_facilities": 3,
+    "coverage_rate_pct": 7.269676972088221,
+    "compare_with_actual_blocked_route": true,
+    "compare_blocked_time_delta_s": 90.02976856896953,
+    "compare_baseline_no_closure": true,
+    "walk_route": true,
+    "external_network_requests": 0,
+    "browser_page_errors": 0
+  }
+}

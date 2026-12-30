@@ -26,3 +26,32 @@ def test_real_counts(real):
         assert len(g.nodes)>1000
         for e in g.edges_by_id.values():
             assert e.u in g.nodes and e.v in g.nodes and e.length_m>0 and e.time_s>0
+
+def test_undirected_dangling_and_crossing():
+    import networkx as nx
+    from shapely.geometry import LineString
+    from backend.app.core.topology import topology_views,audit_intersections
+    rows=[(1,10,0,1,10,2),(2,10,1,0,10,2),(3,11,1,2,10,3),(4,12,3,4,8,2)]
+    d,u,q=topology_views(rows,boundary_nodes={0})
+    assert isinstance(d,nx.MultiDiGraph) and isinstance(u,nx.MultiGraph) and not u.is_directed()
+    assert d.number_of_edges()==4 and u.number_of_edges()==3
+    assert q['degree_one_nodes']==4 and q['boundary_degree_one_nodes']==1
+    assert q['dangling_physical_segments']==3 and q['weak_components']==2
+    assert q['isolated_single_segment_components']==1 and nx.is_frozen(d) and nx.is_frozen(u)
+    # two geometric crossings without a shared node: one tagged bridge, one unknown
+    roads=[
+      {'segment_id':1,'u':1,'v':2,'geometry':LineString([(0,0),(10,0)]),'tags_json':{}},
+      {'segment_id':2,'u':3,'v':4,'geometry':LineString([(2,-1),(2,1)]),'tags_json':{'bridge':'yes'}},
+      {'segment_id':3,'u':5,'v':6,'geometry':LineString([(8,-1),(8,1)]),'tags_json':{}}]
+    a=audit_intersections(roads)
+    assert a['crossing_pairs']==2 and a['grade_separation_tagged']==1 and a['unresolved_manual_review']==1
+
+def test_real_networkx_and_dangling(real):
+    import networkx as nx
+    for mode,g in real.graphs.items():
+        t=real.topology_summary[mode];q=real.qa['mode_stats'][mode]
+        assert nx.is_frozen(g.nx_directed) and nx.is_frozen(g.nx_undirected)
+        assert t['directed_edges']==q['edges'] and t['undirected_physical_segments']==q['segments']
+        assert t['weak_components']==q['wcc_count'] and t['strong_components']==q['scc_count']
+        assert t['degree_one_nodes']>0 and t['dangling_physical_segments']>0
+        assert t['boundary_degree_one_nodes']+t['non_boundary_degree_one_nodes']==t['degree_one_nodes']

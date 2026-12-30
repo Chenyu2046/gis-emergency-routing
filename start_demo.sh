@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 if [ ! -x .venv/bin/python ]; then python3 -m venv .venv; fi
 PY=.venv/bin/python
-if ! "$PY" -c "import fastapi,uvicorn,geopandas,rasterio,scipy,shapely,pyproj"; then
+if ! "$PY" -c "import fastapi,uvicorn,geopandas,rasterio,scipy,shapely,pyproj,networkx"; then
   echo "First setup uses the network to install Python dependencies."
   "$PY" -m pip install -r requirements-lock.txt
 fi

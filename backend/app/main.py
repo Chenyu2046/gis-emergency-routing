@@ -42,7 +42,9 @@ def create_app(data_path=None,dataset=None):
     @app.get('/api/v1/network/meta')
     def meta():
         d=ds();q=d.qa
-        return ok({'dataset_version':d.cfg['dataset_version'],'study_area':d.cfg['study_area'],'bbox_wgs84':d.cfg['bbox'],'routing_buffer_wgs84':d.cfg['buffer'],'crs_proj':'EPSG:32648','graph_stats_by_mode':q['mode_stats'],'population':{k:v for k,v in q.items() if k.startswith('population_')},'available_candidate_count':q['actual_eligible_candidates'],'demo':d.demo,'facilities_geojson':d.facilities_geojson,'hazards_geojson':d.hazards_geojson,'aoi_geojson':d.aoi_geojson,'snap_max_m':d.cfg['snap_max_m'],'data_limits':['OSM非官方路况，人口模型估计，候选场所非官方避难所。','风险和阻断为课堂模拟，未覆盖完整交通转向约束。'],'attribution':'© OpenStreetMap contributors, Copernicus DEM, WorldPop 2025'})
+        return ok({'dataset_version':d.cfg['dataset_version'],'study_area':d.cfg['study_area'],'bbox_wgs84':d.cfg['bbox'],'routing_buffer_wgs84':d.cfg['buffer'],'crs_proj':'EPSG:32648','graph_stats_by_mode':q['mode_stats'],'topology_stats_by_mode':d.topology_summary,'population':{k:v for k,v in q.items() if k.startswith('population_')},'available_candidate_count':q['actual_eligible_candidates'],'demo':d.demo,'facilities_geojson':d.facilities_geojson,'hazards_geojson':d.hazards_geojson,'aoi_geojson':d.aoi_geojson,'snap_max_m':d.cfg['snap_max_m'],'data_limits':['OSM非官方路况，人口模型估计，候选场所非官方避难所。','风险和阻断为课堂模拟，未覆盖完整交通转向约束。'],'attribution':'© OpenStreetMap contributors, Copernicus DEM, WorldPop 2025'})
+    @app.get('/api/v1/network/topology')
+    def topology():return ok(ds().topology_summary)
     @app.get('/api/v1/network/roads')
     def roads(network_mode:str=Query(default='drive',pattern='^(drive|walk)$')):
         return ok(ds().road_features[network_mode])

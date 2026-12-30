@@ -1,0 +1,10 @@
+{
+  "original_fields_identical": true,
+  "original_field_count": 25,
+  "new_fields": [
+    "geometry_intersection_audit",
+    "topology_audit_by_mode"
+  ],
+  "actual_full_rebuild_topology_matches_runtime_audit": true,
+  "original_benchmark_gpkg_retained": true
+}

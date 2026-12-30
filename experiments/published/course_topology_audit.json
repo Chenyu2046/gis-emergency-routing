@@ -1,0 +1,49 @@
+{
+  "dataset_version": "dujiangyan-20261201-worldpop2025-copdem2021",
+  "mode_topology": {
+    "drive": {
+      "directed_nodes": 15589,
+      "directed_edges": 29639,
+      "undirected_nodes": 15589,
+      "undirected_physical_segments": 16947,
+      "weak_components": 24,
+      "largest_weak_component": 15108,
+      "strong_components": 755,
+      "largest_strong_component": 14185,
+      "degree_one_nodes": 595,
+      "boundary_degree_one_nodes": 141,
+      "non_boundary_degree_one_nodes": 454,
+      "dangling_physical_segments": 594,
+      "isolated_single_segment_components": 1,
+      "dangling_policy": "preserve valid OSM cul-de-sacs, boundary endpoints and mode-filtered ends; reject invalid/zero-length input; no fabricated joins",
+      "undirected_purpose": "physical connectivity and topology QA only; route searches use the directed legal network"
+    },
+    "walk": {
+      "directed_nodes": 18599,
+      "directed_edges": 40002,
+      "undirected_nodes": 18599,
+      "undirected_physical_segments": 20001,
+      "weak_components": 44,
+      "largest_weak_component": 17253,
+      "strong_components": 44,
+      "largest_strong_component": 17253,
+      "degree_one_nodes": 817,
+      "boundary_degree_one_nodes": 131,
+      "non_boundary_degree_one_nodes": 686,
+      "dangling_physical_segments": 814,
+      "isolated_single_segment_components": 3,
+      "dangling_policy": "preserve valid OSM cul-de-sacs, boundary endpoints and mode-filtered ends; reject invalid/zero-length input; no fabricated joins",
+      "undirected_purpose": "physical connectivity and topology QA only; route searches use the directed legal network"
+    }
+  },
+  "intersection_audit": {
+    "physical_segments_audited": 21423,
+    "unconnected_geometric_pairs": 216,
+    "grade_separation_tagged": 210,
+    "unresolved_manual_review": 6,
+    "crossing_pairs": 214,
+    "touching_pairs": 2,
+    "overlapping_other_pairs": 0
+  },
+  "interpretation": "Common OSM node IDs determine intersections. Unconnected geometric intersections are flagged; do not fabricate road joins. Degree-one valid segments are retained."
+}

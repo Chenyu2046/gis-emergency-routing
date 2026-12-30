@@ -24,7 +24,7 @@
 
 ## 功能
 
-- 路径规划：车辆/步行模式，最短距离/最快时间，自主 Dijkstra/A*；真实路段点选封闭，支持多边形模拟阻断，清空后恢复原路线。
+- 路径规划：车辆/步行模式，最短距离/最快时间，自主 Dijkstra/A*；真实路段点选封闭，支持多边形模拟阻断、物理路段非零灾损通行系数设置，清空后恢复原路线。
 - 服务区：医院向外救援和居民向避难场所的入站疏散，独立正反图，5/10/15分钟等时圈。
 - 最大覆盖：步行入站时间，锁定固定人口格网需求分母，贪婪选址和唯一 ID 去重；禁止把已覆盖人群重复统计。
 - 情景比较：相同 OD 与同一人口分母的正常路线、模拟受阻路线、沿用原址及重新选址的估计覆盖率。
@@ -58,3 +58,6 @@ OSM © OpenStreetMap contributors，ODbL: https://www.openstreetmap.org/copyrigh
 - [2,400 对去标识实测记录与图表](experiments/published/README.md)
 - [数据来源、原始版本和许可](data/README.md)
 - [完整交付范围、大小及发布限制](docs/DELIVERY.md)
+
+### 原始课程方案五专项复核
+见 [原始需求逐项复核与残余限制](docs/course_acceptance.md)。最新 17/17 自动化测试、21 项真实浏览器验证已通过；NetworkX 有向/无向拓扑审计及实际悬挂边、相交歧义诊断见 [拓扑审计](experiments/published/course_topology_audit.json)。

@@ -4,6 +4,7 @@ from types import MappingProxyType
 from collections import defaultdict
 from typing import Mapping
 import math
+from .topology import topology_views
 
 @dataclass(frozen=True,slots=True)
 class Edge:
@@ -35,7 +36,7 @@ class Scenario:
 
 EMPTY=Scenario()
 class RoadGraph:
-    def __init__(self,nodes:Mapping[int,tuple[float,float]],edges,mode='drive'):
+    def __init__(self,nodes:Mapping[int,tuple[float,float]],edges,mode='drive',*,boundary_nodes=()):
         self.mode=mode
         adj=defaultdict(list);rev=defaultdict(list);by={};segments=defaultdict(list)
         edges=sorted(edges,key=lambda e:e.edge_id)
@@ -52,6 +53,12 @@ class RoadGraph:
         self.adj=MappingProxyType({i:tuple(adj[i]) for i in self.nodes})
         self.rev_adj=MappingProxyType({i:tuple(rev[i]) for i in self.nodes})
         self.v_max_ms=max((e.length_m/e.time_s for e in edges if not e.default_blocked),default=1.)
+        # Actual NetworkX topology library views provide independent connectivity/leaf
+        # validation; Dijkstra/A*/MCLP use our immutable adjacency above.
+        self.nx_directed,self.nx_undirected,stats=topology_views(
+            ((e.edge_id,e.segment_id,e.u,e.v,e.length_m,e.time_s) for e in edges),
+            boundary_nodes=boundary_nodes)
+        self.topology_stats=MappingProxyType(stats)
     def available(self,e,scenario=EMPTY):
         return not e.default_blocked and e.edge_id not in scenario.blocked
     def iter_edges(self,u,scenario=EMPTY,reverse=False):

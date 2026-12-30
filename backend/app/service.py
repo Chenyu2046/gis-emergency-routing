@@ -14,7 +14,7 @@ class UserError(Exception):
 
 def scenario_for(ds,req,mode):
     graph=ds.graphs[mode];blk=set();not_applicable=set()
-    if set(req.blocked_segment_ids)-ds.all_segment_ids:raise UserError(4003,'unknown segment ID')
+    if (set(req.blocked_segment_ids)|set(req.damage_segment_factors))-ds.all_segment_ids:raise UserError(4003,'unknown segment ID')
     if (set(req.blocked_edge_ids)|set(req.damage_factors))-ds.all_edge_ids:raise UserError(4003,'unknown edge ID')
     for sid in req.blocked_segment_ids:
         if sid in graph.segment_to_edges:blk.update(graph.segment_to_edges[sid])
@@ -30,8 +30,12 @@ def scenario_for(ds,req,mode):
             for index in tree.query(project(poly),predicate='intersects'):
                 blk.update(graph.segment_to_edges[ids[int(index)]])
         except Exception as e:raise UserError(4003,f'avoid polygon error: {e}') from e
-    if any(not 0<float(v)<=1 for v in req.damage_factors.values()):raise UserError(4003,'damage factors must be >0 and <=1')
+    if any(not 0<float(v)<=1 for v in (*req.damage_factors.values(),*req.damage_segment_factors.values())):raise UserError(4003,'damage factors must be >0 and <=1')
     factors={i:v for i,v in req.damage_factors.items() if i in graph.edges_by_id}
+    for sid,value in req.damage_segment_factors.items():
+        if sid not in graph.segment_to_edges:not_applicable.add(sid)
+        for eid in graph.segment_to_edges.get(sid,()):
+            factors[eid]=min(factors.get(eid,1.),value)
     s=Scenario(frozenset(blk),factors)
     key=hashlib.sha256(json.dumps([mode,sorted(blk),sorted(factors.items())]).encode()).hexdigest()[:16]
     return s,sorted(not_applicable),key
@@ -58,7 +62,7 @@ def route(ds,req,scenario_req=None):
     reduction=100*(algo['dijkstra'].expanded_nodes-algo['astar'].expanded_nodes)/algo['dijkstra'].expanded_nodes if len(algo)==2 and algo['dijkstra'].expanded_nodes else None
     metrics.update(cost_consistent=consistent,node_reduction_pct=reduction)
     return {'reachable':chosen.reachable,'network_mode':req.network_mode,'impedance':req.impedance,'scenario_version':version,'snapped_origin':origin,'snapped_destination':dest,'route_geojson':geometry,
-            'summary':summary,'metrics':metrics,'affected_blocked_edges':sorted(s.blocked),'not_applicable_segments':na,'warnings':['估计通行时间，课堂模拟；不包含完整转向法规约束。']}
+            'summary':summary,'metrics':metrics,'affected_blocked_edges':sorted(s.blocked),'affected_damage_edges':sorted(i for i,v in s.factors.items() if v<1),'not_applicable_segments':na,'warnings':['估计通行时间，课堂模拟；不包含完整转向法规约束。']}
 
 def iso(ds,req,scenario_req=None):
     if any(not 0<t<=3600 for t in req.thresholds_sec):raise UserError(4002,'threshold seconds must be in (0,3600]')

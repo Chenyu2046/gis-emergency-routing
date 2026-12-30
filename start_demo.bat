@@ -11,7 +11,7 @@ if not exist .venv\Scripts\python.exe (
   python -m venv .venv
   if errorlevel 1 exit /b 1
 )
-.venv\Scripts\python.exe -c "import fastapi,uvicorn,geopandas,rasterio,scipy,pyproj,shapely" >nul 2>nul
+.venv\Scripts\python.exe -c "import fastapi,uvicorn,geopandas,rasterio,scipy,pyproj,shapely,networkx" >nul 2>nul
 if errorlevel 1 (
   echo First setup requires network to install Python dependencies.
   .venv\Scripts\python.exe -m pip install -r requirements-lock.txt

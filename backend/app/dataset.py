@@ -39,15 +39,25 @@ class Dataset:
             metadata={k:json.loads(v) for k,v in c.execute('SELECT key,value FROM graph_meta')}
         self.cfg=metadata['config'];self.qa=metadata['qa'];self.source_validation=metadata['source_validation']
         if self.cfg['epsg']!=32648 or self.source_validation['checks']!='PASS':raise ValueError('database version/CRS not verified')
-        nodes={int(r.node_id):(float(r.x),float(r.y)) for r in frame(path,'nodes').itertuples()}
+        node_frame=frame(path,'nodes')
+        nodes={int(r.node_id):(float(r.x),float(r.y)) for r in node_frame.itertuples()}
+        boundary_nodes={int(r.node_id) for r in node_frame.itertuples() if r.is_boundary}
         modes=defaultdict(list);road_attributes={}
         for r in frame(path,'edges').itertuples():
             e=Edge(int(r.edge_id),int(r.segment_id),int(r.u),int(r.v),float(r.length_m),float(r.weight_time_base_s),tuple(tuple(c) for c in r.geometry.coords),
                    str(r.road_class),int(r.risk_proxy_level),clean(r.name),clean(r.terrain_slope_mean_deg),bool(r.default_blocked))
             modes[r.network_mode].append(e)
             road_attributes[e.edge_id]={'oneway_raw':clean(r.oneway_raw),'source_osm_way_id':int(r.osm_way_id),'direction':int(r.direction)}
-        self.graphs=MappingProxyType({m:RoadGraph(nodes,es,m) for m,es in modes.items()})
+        self.graphs=MappingProxyType({m:RoadGraph(nodes,es,m,boundary_nodes=boundary_nodes) for m,es in modes.items()})
         if set(self.graphs)!= {'drive','walk'}:raise ValueError('missing network mode')
+        self.topology_summary={}
+        for m,g in self.graphs.items():
+            t=dict(g.topology_stats);q=self.qa['mode_stats'][m]
+            expected={'directed_nodes':q['nodes'],'directed_edges':q['edges'],'undirected_physical_segments':q['segments'],
+                      'weak_components':q['wcc_count'],'largest_weak_component':q['largest_wcc'],
+                      'strong_components':q['scc_count'],'largest_strong_component':q['largest_scc']}
+            if any(t[k]!=v for k,v in expected.items()):raise ValueError('NetworkX topology differs from original QA')
+            self.topology_summary[m]=t
         self.snap_indexes={};self.segment_trees={};self.road_features={}
         self.all_segment_ids=set();self.all_edge_ids=set()
         for m,g in self.graphs.items():

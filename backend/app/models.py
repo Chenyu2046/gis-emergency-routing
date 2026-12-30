@@ -9,6 +9,7 @@ class ScenarioFields(Model):
     blocked_segment_ids:list[int]=Field(default_factory=list,max_length=2000)
     blocked_edge_ids:list[int]=Field(default_factory=list,max_length=4000)
     damage_factors:dict[int,float]=Field(default_factory=dict,max_length=4000)
+    damage_segment_factors:dict[int,float]=Field(default_factory=dict,max_length=2000)
     avoid_polygons:list[dict]=Field(default_factory=list,max_length=20)
 class RouteRequest(ScenarioFields):
     origin:Coordinate
@@ -41,5 +42,5 @@ class CompareRequest(ScenarioFields):
     def choice(self):
         if self.route_request is None and self.siting_request is None:raise ValueError('at least one comparison task required')
         for r in (self.route_request,self.siting_request):
-            if r and (r.blocked_segment_ids or r.blocked_edge_ids or r.damage_factors or r.avoid_polygons):raise ValueError('comparison scenario belongs in outer request only')
+            if r and (r.blocked_segment_ids or r.blocked_edge_ids or r.damage_factors or r.damage_segment_factors or r.avoid_polygons):raise ValueError('comparison scenario belongs in outer request only')
         return self
