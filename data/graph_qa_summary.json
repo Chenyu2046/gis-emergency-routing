@@ -1,0 +1,92 @@
+{
+  "source_way_count": 2717,
+  "source_osm_node_count": 23442,
+  "source_ref_pairs": 25209,
+  "physical_segments_clipped": 21702,
+  "mode_stats": {
+    "drive": {
+      "nodes": 15589,
+      "edges": 29639,
+      "segments": 16947,
+      "wcc_count": 24,
+      "largest_wcc": 15108,
+      "largest_wcc_share": 0.9691449098723459,
+      "scc_count": 755,
+      "largest_scc": 14185,
+      "largest_scc_share": 0.909936493681442
+    },
+    "walk": {
+      "nodes": 18599,
+      "edges": 40002,
+      "segments": 20001,
+      "wcc_count": 44,
+      "largest_wcc": 17253,
+      "largest_wcc_share": 0.9276305177697726,
+      "scc_count": 44,
+      "largest_scc": 17253,
+      "largest_scc_share": 0.9276305177697726
+    }
+  },
+  "geometry_diagnostics": {
+    "boundary_segments": 157,
+    "slope_incomplete_segments": 162,
+    "outside_or_degenerate": 3507,
+    "slope_missing_segments": 46
+  },
+  "segment_exclusion_reasons": {
+    "walk:foot_permission_unknown": 862,
+    "drive:road_class": 3882,
+    "drive:access_customers": 49,
+    "walk:road_class": 745,
+    "drive:access_private": 89,
+    "walk:access_private": 63,
+    "walk:access_no": 4,
+    "drive:access_no": 31,
+    "drive:barrier": 17,
+    "walk:barrier": 14,
+    "drive:track_without_motor_permission": 677,
+    "drive:nonoperational": 10,
+    "walk:nonoperational": 10,
+    "walk:access_customers": 3
+  },
+  "source_turn_restriction_count": 1,
+  "turn_restrictions_enforced": false,
+  "routing_limitations": "P0 conservative edge-based access/oneway/barrier checks; source turn/conditional rules not fully modeled; teaching only.",
+  "population_total": 464947.5310048092,
+  "population_valid_cells": 11096,
+  "population_positive_cells": 10991,
+  "population_nodata_cells": 4456,
+  "population_unsnappable": 4031.36633634733,
+  "population_unsnappable_cells": 109,
+  "facility_count": 47,
+  "hospital_count": 3,
+  "source_candidates_eligible_default": 37,
+  "actual_eligible_candidates": 37,
+  "duplicate_source_candidates": 0,
+  "dataset_version": "dujiangyan-20261201-worldpop2025-copdem2021",
+  "processing_crs": 32648,
+  "source_hashes": {
+    "roads.geojson": "033fe0c1ac44fddbf25cc6f535ae588b10f1f055e4a9c79067e380b62033b190",
+    "roads_complete.osm": "403fba889dc5c8bba8fdd031c0d08056870058ca5198b8fcac1791eb8f4f67c0",
+    "dem_30m_wgs84.tif": "2d7a6c81008501c826cddb240882647c7b4aee37d9dacb51c6bff20223226591",
+    "dem_30m_utm48n.tif": "f9fcf0e7d6793bebb4e5d1ad6fa2fe5870350fa8135660230fa9bc0d3d8be9ae",
+    "slope_deg_utm48n.tif": "fba5c64dbe164e2edda0b39b512fe78804f36a36ff72a940986dc8804e700ca1",
+    "population_2025_100m.tif": "604771cfa2ae72653dcae9d0c638cad6f9c10483eb222996f1d922eb2948bcb1",
+    "population_cells.csv": "0baf70dc31fdd0b032dd62e7d80f656a24312e48f1d7bfab4b2beceed6fdfb6f",
+    "hospitals.geojson": "834853fa54a9a84b5a9e4fe84f0431e16b4facdf41374f694197323516c9751d",
+    "shelter_candidates.geojson": "63527eda3739f691f0ea0c73e949042d81261b86c52ac399f5f0cc7ddb96f3c3",
+    "hazard_environment.geojson": "b2f0e81cc7258a40a81954681d46229361f54d3d1b0a2a924d8c42f50b35eb6b",
+    "aoi.geojson": "eec65ace01de378c0988b0dd9b1c6f4a24f8caa728eb00e3b20178e912034c43",
+    "metadata.md": "a1b0925a5b790a797658533489d6f62f39dabce5139d7958fb9e71632a2051aa",
+    "source_manifest.json": "999f739e27e3d54b1ccb851e9f3302216e0c5767452eedb2bd85fa470c14771a",
+    "validation.json": "d65fee16c5243f09a4e3679270f1a9e1272c23938792ce6c45e4e176fa4190c6"
+  },
+  "layer_counts": {
+    "nodes": 19993,
+    "edges": 69641,
+    "demand_points": 11096,
+    "facilities": 47,
+    "hazard_environment": 164,
+    "aoi": 2
+  }
+}

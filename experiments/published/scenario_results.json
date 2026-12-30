@@ -1,0 +1,38 @@
+[
+  {
+    "scenario": "A_baseline",
+    "drive_reachable": true,
+    "drive_network_time_s": 561.6327644988661,
+    "drive_network_distance_m": 6582.722579013744,
+    "population_total": 464947.5310048092,
+    "fixed_covered_population": 33800.18359374936,
+    "fixed_coverage_pct": 7.269676972088221,
+    "reselected_covered_population": 33800.18359374936,
+    "reselected_coverage_pct": 7.269676972088221,
+    "coverage_drop_pp": 0.0
+  },
+  {
+    "scenario": "B_closure",
+    "drive_reachable": true,
+    "drive_network_time_s": 651.6625330678356,
+    "drive_network_distance_m": 6839.102188141341,
+    "population_total": 464947.5310048092,
+    "fixed_covered_population": 33800.18359374936,
+    "fixed_coverage_pct": 7.269676972088221,
+    "reselected_covered_population": 33800.18359374936,
+    "reselected_coverage_pct": 7.269676972088221,
+    "coverage_drop_pp": 0.0
+  },
+  {
+    "scenario": "C_access_stress",
+    "drive_reachable": true,
+    "drive_network_time_s": 651.6625330678356,
+    "drive_network_distance_m": 6839.102188141341,
+    "population_total": 464947.5310048092,
+    "fixed_covered_population": 20717.12524986186,
+    "fixed_coverage_pct": 4.45579852958668,
+    "reselected_covered_population": 32600.19177055446,
+    "reselected_coverage_pct": 7.011585092214902,
+    "coverage_drop_pp": 2.813878442501541
+  }
+]

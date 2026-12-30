@@ -1,0 +1,69 @@
+{
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu_count": 9,
+  "machine": "x86_64",
+  "dataset_version": "dujiangyan-20261201-worldpop2025-copdem2021",
+  "database_sha256": "117b132866f88d29255f7593661a05b225edae0bec975d92d55641848b6585a7",
+  "seed": 20261230,
+  "pairs_per_mode": 100,
+  "baseline_repeats": 5,
+  "benchmark_comparisons": 2400,
+  "algorithm_runs": 4800,
+  "generated_utc": "2026-12-30T15:23:51Z",
+  "graph_stats": {
+    "drive": {
+      "nodes": 15589,
+      "edges": 29639,
+      "segments": 16947,
+      "wcc_count": 24,
+      "largest_wcc": 15108,
+      "largest_wcc_share": 0.9691449098723459,
+      "scc_count": 755,
+      "largest_scc": 14185,
+      "largest_scc_share": 0.909936493681442
+    },
+    "walk": {
+      "nodes": 18599,
+      "edges": 40002,
+      "segments": 20001,
+      "wcc_count": 44,
+      "largest_wcc": 17253,
+      "largest_wcc_share": 0.9276305177697726,
+      "scc_count": 44,
+      "largest_scc": 17253,
+      "largest_scc_share": 0.9276305177697726
+    }
+  },
+  "model": {
+    "dataset_version": "dujiangyan-20261201-worldpop2025-copdem2021",
+    "study_area": "四川省都江堰市城区及龙门山前缘（教学研究范围）",
+    "bbox": [
+      103.58,
+      30.96,
+      103.7,
+      31.05
+    ],
+    "buffer": [
+      103.565,
+      30.95,
+      103.715,
+      31.06
+    ],
+    "epsg": 32648,
+    "snap_max_m": 300,
+    "walk_access_kmh": 4.5,
+    "slope_sample_m": 30,
+    "terrain_slope_low": 8,
+    "terrain_slope_high": 15,
+    "risk_fuel_industry_m": [
+      150,
+      300
+    ],
+    "risk_water_m": [
+      50,
+      120
+    ],
+    "isochrone_buffer_m": 80
+  }
+}

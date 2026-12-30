@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "checks": {
+    "baseline_time_s": 561.6327644988661,
+    "baseline_route_edges": 66,
+    "detour_time_s": 651.6625330678356,
+    "blocked_segment_clicked": true,
+    "reset_restores": true,
+    "inbound_thresholds": 3,
+    "selected_facilities": 3,
+    "coverage_rate_pct": 7.269676972088221,
+    "compare_baseline_no_closure": true,
+    "walk_route": true,
+    "external_network_requests": 0,
+    "browser_page_errors": 0
+  }
+}

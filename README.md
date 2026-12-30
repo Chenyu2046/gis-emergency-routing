@@ -31,11 +31,11 @@
 
 ## 数据与边界
 
-分析 BBox (lon,lat): 103.58,30.96,103.70,31.05；坐标投影 EPSG:32648；API GeoJSON EPSG:4326。固定 OSM/Geofabrik Sichuan 2026-12-01、Copernicus GLO-30 2021、WorldPop 2025 constrained R2025A v1。源数据与实际处理证据在私人包 metadata.md/source_manifest.json/validation.json。
+分析 BBox (lon,lat): 103.58,30.96,103.70,31.05；坐标投影 EPSG:32648；API GeoJSON EPSG:4326。固定 OSM/Geofabrik Sichuan 2026-12-01、Copernicus GLO-30 2021、WorldPop 2025 constrained R2025A v1。来源与许可见 [数据说明](data/README.md)；固定源文件及校验见 [source_manifest.json](data/source_manifest.json)，聚合拓扑 QA 见 [graph_qa_summary.json](data/graph_qa_summary.json)。完整地理输入、数据校验与GPKG仍在已验证的私有离线包。
 
 OSM © OpenStreetMap contributors，ODbL: https://www.openstreetmap.org/copyright ；Copernicus WorldDEM-30、WorldPop 保留数据归属和许可。候选公园/学校/体育场等为教学初筛，非官方避难所，也没有假定容量。人口是格网模型估计；坡度是 DSM 地表坡度代理；风险筛选、阻断和速度折减是课堂模拟。当前节点图未覆盖完整转向/条件交通约束，不用于真实救援导航。
 
-真实地图数据、路段与设施坐标、实际线路/实验截图、完整报告和私有数据包不提交公开仓库；私有交付完成真实数据验收。
+公共仓库包含完整源码、可运行的前端构建及第三方通知（仍需本地导入真实数据）、详细技术设计、公开版实训报告、答辩讲稿、非地图图表和去标识实测；实际地图数据、路段与设施坐标、原始场景定位明细、实景地图截图和原始答辩 PPT 仍在授权私有包，不进行未确认合规的公开分发。详见 [交付范围说明](docs/DELIVERY.md)。
 
 ## 验收与复现
 
@@ -49,3 +49,12 @@ OSM © OpenStreetMap contributors，ODbL: https://www.openstreetmap.org/copyrigh
 
 
 详见 [PStack 验收账本](docs/PSTACK.md) 与 [验证口径](docs/verification.md)。
+
+## 技术设计和可复核成果
+
+- [技术设计 v1.1（设计基线）](docs/TDD_v1.1.md)
+- [公开版实训报告](docs/report.md)
+- [公开版11页可编辑答辩 PPT（无实际地图）](docs/GIS_Plan5_Defense_Public.pptx) 和 [答辩讲稿](docs/defense_script.md)
+- [2,400 对去标识实测记录与图表](experiments/published/README.md)
+- [数据来源、原始版本和许可](data/README.md)
+- [完整交付范围、大小及发布限制](docs/DELIVERY.md)

@@ -1,0 +1,39 @@
+# 都江堰 GIS 应急疏散与救援课程数据集
+
+原始数据采集校验（UTC）：2026-12-30T13:13:51.629797+00:00；下载校验记录见 source_manifest.json。
+研究区 BBox（经度、纬度顺序）：(103.58, 30.96, 103.7, 31.05)，路网/DEM 缓冲提取范围：(103.565, 30.95, 103.715, 31.06)。
+工作投影 EPSG:32648（WGS84 / UTM 48N，米）；QGIS 中原始图层 EPSG:4326，GeoJSON 坐标为 lon,lat；均非 GCJ-02/BD-09。
+
+## 真实数据来源及许可
+
+| 类型 | 原始来源 | 源文件时点 | 原始 CRS/分辨率 | 登录 |
+|---|---|---|---|---|
+| 道路、医疗、候选避难点、水系、工业用地等 | [Geofabrik Sichuan](https://download.geofabrik.de/asia/china/sichuan/)；[sichuan-261201.osm.pbf](https://download.geofabrik.de/asia/china/sichuan/sichuan-261201.osm.pbf) | 2026-12-01 日期快照；PBF header: 2026-12-01T20:58:13Z | WGS84 / EPSG:4326；矢量无固定分辨率 | 否 |
+| 高程 | [Copernicus GLO-30 AWS](https://registry.opendata.aws/copernicus-dem/)；[Copernicus_DSM_COG_10_N30_00_E103_00_DEM](https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N30_00_E103_00_DEM/Copernicus_DSM_COG_10_N30_00_E103_00_DEM.tif)；[Copernicus_DSM_COG_10_N31_00_E103_00_DEM](https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N31_00_E103_00_DEM/Copernicus_DSM_COG_10_N31_00_E103_00_DEM.tif) | 2021 release，2022-05-09 AWS 对象时间；非2026实测高程 | WGS84 / EPSG:4326、1弧秒，垂向 EGM2008 geoid | 否 |
+| 人口估计 | [WorldPop 2025 constrained](https://worldpop-public-data.soton.ac.uk/GIS/Population/Global_2015_2030/R2025A/2025/CHN/v1/100m/constrained/chn_pop_2025_CN_100m_R2025A_v1.tif)；[产品 DOI](https://doi.org/10.5258/SOTON/WP00839) | 2025 模型估计，R2025A v1，非实时普查 | WGS84 / EPSG:4326、3弧秒（约100m，纬度影响经向大小）；人/格 | 否 |
+
+OSM © OpenStreetMap contributors, ODbL 1.0: https://www.openstreetmap.org/copyright ; https://opendatacommons.org/licenses/odbl/1-0/ . OSM-derived vector datasets preserve source tags and IDs, and are subject to ODbL 1.0. Source processed by Geofabrik GmbH.
+Copernicus DEM GLO-30 Public (DSM, includes vegetation/buildings), 2021 release, access: https://registry.opendata.aws/copernicus-dem/ ; license: https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM .
+produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Derived DEM and slope involve cropping, resampling and calculation.
+WorldPop, School of Geography and Environmental Science, University of Southampton. Bondarenko et al. (2025), constrained estimates of 2015–2030 population count at 3 arcseconds, R2025A v1, DOI 10.5258/SOTON/WP00839. License details: https://hub.worldpop.org/geodata/summary?id=72922 ; Exact population TIFF copyright metadata is CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/); retain attribution and separate from OSM vector data. This release is an alpha model estimate.
+
+## 已加工文件与实际检查（非人工编造）
+
+- roads_complete.osm：保留相交于缓冲区的原始道路 way、完整节点引用/全部几何与相关限制关系。roads.geojson：原始 way 几何及 node_ids、高速等级、oneway 等原始 tag。统计 2717 ways、23442 nodes、25209 consecutive node pairs；弱连通最大组件 23239 nodes（仅形态校验，不代表机动车均可达）。缺省 oneway 未擅自填 yes/no；后续按道路类型、access、junction、oneway=-1、桥隧及 mode 解析。
+- hospitals.geojson/.csv：3 个 OSM 医院实体（非官方医院名录，入口、重复实体、名称需现场校核）。
+- shelter_candidates.geojson/.csv：44 个真实 OSM 候选实体；公园、学校、体育场、广场以及 OSM emergency/assembly 等标签均为选址参考，未经当地主管部门确认；普通 amenity=shelter 可能仅是遮雨棚，selection_eligible_default=false，不默认参与最大覆盖选址；其余候选也须人工核验准入、容量、安全性。不要标为官方避难所或宣称容量。
+- hazard_environment.geojson：164 个实际环境参考实体。河流、水面、工业区、燃油站不等于实测隐患点，禁止由此直接判定现实危险性。
+- dem_30m_wgs84.tif：缓冲范围原生分辨率裁剪，像元 0.0002777778°；有效高程范围 659.746–1621.94 m。dem_30m_utm48n.tif：米制 30m 双线性投影；slope_deg_utm48n.tif：从该投影 DSM 派生坡度（度）。勿对经纬度高程直接算米制坡度。
+- population_2025_100m.tif：AOI 原生格网裁剪。population_cells.csv：格心位于研究区、数值≥0的 11096 个原生像元（正值 10991；排除 NoData 4456，格心出界 0）。总估计约 464,947.53 人；不要四舍五入每格或误用平均/双线性重采样作为人口总量。
+- aoi.geojson：分析范围和路网缓冲范围（研究配置，不是行政界线）。stats.json：机器实际统计和 CRS；source_manifest.json：下载地址、源文件字节数和 SHA256。
+
+## 实操注意点
+- 用 QGIS 读取各图层或自行解析；EPSG:32648 计算距离、面积、路网边坡度和权重，原生经纬度仅用于地图显示/源数据保真。
+- roads_complete.osm 保留完整相交道路，因此部分 way 可能延伸至缓冲界外；限制路网分析到缓冲范围并检查节点吸附；不要将几何相交但无共同 OSM 节点的桥隧错误打断/相连。路线边坡度在 DEM 采样缺失时应标记缺失，不能填假值；再扩展 DEM/路网缓冲。
+- 医院/公园等面对象以其真实几何在 AOI 内的代表点输出，非实际入口；同一场所可能被 OSM 同时记录为 node/way/relation，保留原始 ID 便于核实去重。
+- 最大覆盖以同一人口格心需求总数作为分母，并记录无法入网/无法到达需求，不把人口格网数值当作实际疏散人数。
+- 所有公共数据仅供课程探索；没有认证的官方避难所容量、实时灾情、道路实时拥堵或真实滑坡洪涝分布，不应作为现实行动指挥依据。
+- 原始 OSM 和其他数据许可分别保留；公开展示或发布前需遵守数据许可、地图合规与学校要求，不直接发布面向公众的实测地图。不要批量缓存 OSM 公共底图瓦片。
+
+## 公共仓库数据范围
+这里公开来源元数据、可复现采集/导入说明及数据来源校验哈希，不发布原始或衍生真实道路、栅格、POI、GPKG、具体示例路线。完整已验证数据仍在授权私有交付中。取得相应数据与合规许可后，导入本地 data/raw/ 并运行 `python -m pipeline.build_data`。

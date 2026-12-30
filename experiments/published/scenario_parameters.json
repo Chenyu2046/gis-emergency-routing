@@ -1,0 +1,9 @@
+{
+  "simulation_only": true,
+  "threshold_sec": 600.0,
+  "k": 3,
+  "method_C": {
+    "added_segment_count": 2,
+    "selection_rule": "first baseline-selected facility with at most three remaining adjacent segments; all mapped snapped-node access edges closed"
+  }
+}

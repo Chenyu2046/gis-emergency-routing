@@ -1,0 +1,31 @@
+{
+  "qa_identical": true,
+  "compared_keys": [
+    "actual_eligible_candidates",
+    "dataset_version",
+    "duplicate_source_candidates",
+    "facility_count",
+    "geometry_diagnostics",
+    "hospital_count",
+    "layer_counts",
+    "mode_stats",
+    "physical_segments_clipped",
+    "population_nodata_cells",
+    "population_positive_cells",
+    "population_total",
+    "population_unsnappable",
+    "population_unsnappable_cells",
+    "population_valid_cells",
+    "processing_crs",
+    "routing_limitations",
+    "segment_exclusion_reasons",
+    "source_candidates_eligible_default",
+    "source_hashes",
+    "source_osm_node_count",
+    "source_ref_pairs",
+    "source_turn_restriction_count",
+    "source_way_count",
+    "turn_restrictions_enforced"
+  ],
+  "original_graph_retained": true
+}

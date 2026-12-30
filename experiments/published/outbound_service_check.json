@@ -1,0 +1,32 @@
+{
+  "elapsed_ms": 5730.956331000016,
+  "statistics": [
+    {
+      "threshold_sec": 300.0,
+      "area_km2": 12.524132782479402,
+      "reachable_nodes": 1350,
+      "reachable_edge_count": 2524,
+      "complete_edge_count": 2284,
+      "covered_population": null,
+      "direction": "outbound"
+    },
+    {
+      "threshold_sec": 600.0,
+      "area_km2": 48.58877969031187,
+      "reachable_nodes": 6396,
+      "reachable_edge_count": 11806,
+      "complete_edge_count": 11481,
+      "covered_population": null,
+      "direction": "outbound"
+    },
+    {
+      "threshold_sec": 900.0,
+      "area_km2": 76.48112240456125,
+      "reachable_nodes": 10774,
+      "reachable_edge_count": 20357,
+      "complete_edge_count": 20174,
+      "covered_population": null,
+      "direction": "outbound"
+    }
+  ]
+}
