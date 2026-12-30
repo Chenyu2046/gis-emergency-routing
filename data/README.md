@@ -52,3 +52,6 @@ P14独立候选源轮廓审计：在已验证的完整四川2026-12-01 PBF上运
 - display_features.geojson 为430个真实滑坡几何（未混入6液化点），display_metadata.json 记录显示范围、CRS、统计、哈希；ground_failure_reference.gpkg 包含4个历史库存图层与21,423物理段参照图层，EPSG:32648。scenario_segments.json 为F1/F2/F3显式教学模拟，含实际空间及OD结果，仅私有使用。
 - 无外网离线复现：python -m pipeline.collect_ground_failure_inventory --source-dir data/private_input/ground_failure_inventory/source --out-dir <新的私有目标目录> --summary <新的聚合JSON>。有网源采集用新的来源目录及 --fetch（公开服务内容未来可能变化，应用只接收目前固定源SHA，不能静默接受不同源；需要重新审计及版本更新）。再次用 python -m experiments.verify_ground_failure_delivery --recreated <新目录> --recreated-summary <新聚合JSON> --out <回执JSON> 复核所有非时值、真实几何、字段、固定源/显示/情景SHA。实际独立重建证据 experiments/published/ground_failure_rebuild_audit.json。
 - 历史库存属同一2008地震，经不同团队调查可能重复，不是唯一灾害总数、现实路损或当前隐患概率。默认不改基础路权；只有显式教学模拟才封路，详见报告6.17。
+
+
+P16 候选轮廓固定运行数据：candidate_review/ 中原P14三个文件（CSV、JSON、EPSG32648 GPKG）经来源、身份、字段、面积、范围、原生产库SHA核验，供可选本地只读图层与明确筛选政策。源PBF 2026-12-01固定SHA，与公开聚合审计对应；更新版本须重新验证。不需要改变原raw数据、基础道路或人口分母。候选报告及JSON、GeoJSON、转换后真实GPKG均只随私有包，公开仅脱敏验收和复现源码。

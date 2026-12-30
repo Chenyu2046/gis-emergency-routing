@@ -114,6 +114,7 @@ def select_candidates(ds,req):
     c=ds.candidates
     if req.candidate_ids is not None:
         ids=set(req.candidate_ids)
+        if len(ids)!=len(req.candidate_ids):raise UserError(4002,'候选设施 ID 不得重复。')
         if ids-set(x.id for x in c):raise UserError(4002,'选择了未通过初筛的候选设施。')
         c=tuple(x for x in c if x.id in ids)
     if req.k>len(c):raise UserError(4002,f'选址数量超过当前可用候选点数 {len(c)}。')

@@ -57,3 +57,22 @@ test('submitted request snapshots reject stale mode, scenario, center and thresh
   }
   assert.equal(requestMatches(null,current),false)
 })
+
+test('candidate and historical provenance is actual request-derived, not a stale UI label',()=>{
+  const extended={...meta,candidate_review:{available:true,source_pbf_sha256:'fixture',warning:'teaching only',policies:[{id:'baseline_all',label:'all',count:3,candidate_ids:[1,2,3]},{id:'strict',label:'screened',count:2,candidate_ids:[1,3]}]},ground_failure_reference:{available:true,source_attribution:'historic fixture',event_date:'2008-05-12',warning:'not current'}}
+  const historic={scenario_id:'F1_fixture',simulation_only:true,blocked_segment_ids:[10,20,30]}
+  const result={scenario_version:'x'}
+  const exportOf=(kind,request)=>buildAnalysisExport({kind,meta:extended,request,result,historicalDemo:historic})
+  const x=exportOf('siting',{candidate_ids:[3,1],blocked_segment_ids:[30,10,20]})
+  assert.equal(x.analysis_context.candidate_screen.id,'strict')
+  assert.equal(x.analysis_context.historical_closure.scenario_id,'F1_fixture')
+  assert.match(x.source_attribution,/historic fixture/)
+  assert.deepEqual(buildGeoJSONExport(x).metadata.analysis_context,x.analysis_context)
+  assert.equal(exportOf('siting',{}).analysis_context.candidate_screen.id,'baseline_all')
+  assert.equal(exportOf('comparison',{siting_request:{candidate_ids:[1,3]}}).analysis_context.candidate_screen.id,'strict')
+  for(const patch of [{blocked_segment_ids:[10,20]},{damage_segment_factors:{3:.5}},{avoid_polygons:[poly.geometry]},{blocked_edge_ids:[4]}]){
+    assert.equal(exportOf('route',{blocked_segment_ids:[10,20,30],...patch}).analysis_context,undefined)
+  }
+  assert.equal(exportOf('siting',{candidate_ids:[2]}).analysis_context,undefined)
+  assert.equal(requestMatches({candidate_ids:[1,3]},{candidate_ids:[1,2,3]}),false)
+})

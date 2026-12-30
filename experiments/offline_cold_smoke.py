@@ -83,6 +83,13 @@ def smoke(output):
                 g1=c.post('/api/v1/route/plan',json={**gr,'blocked_segment_ids':gd['blocked_segment_ids']}).json()['data']
                 assert g0['metrics']['cost_consistent'] and g1['metrics']['cost_consistent'] and math.isclose(g0['summary']['network_time_s'],1367.6685752495937,abs_tol=1e-7) and math.isclose(g1['summary']['network_time_s'],3738.181753592891,abs_tol=1e-7)
                 ground_checks=['usgs_historical_inventory','usgs_history_demo_baseline','usgs_history_explicit_simulation']
+            candidate_checks=[]
+            if m.get('candidate_review',{}).get('available'):
+                cr=c.get('/api/v1/network/candidate-review');assert cr.status_code==200 and len(cr.json()['data']['feature_collection']['features'])==44
+                pp=m['candidate_review']['policies'];assert [p['count'] for p in pp]==[37,32,36,29]
+                cs=c.post('/api/v1/siting/mclp',json={'candidate_ids':pp[-1]['candidate_ids'],'k':6,'service_threshold_sec':900,'include_geometries':False,'include_demands':False}).json()['data']
+                assert cs['available_candidate_count']==29 and math.isclose(cs['coverage_rate_pct'],23.207379700905243,abs_tol=1e-8) and math.isclose(cs['total_population'],m['population']['population_total'],abs_tol=1e-7)
+                candidate_checks=['candidate_review_actual_44','explicit_strict_candidate_siting']
             d=m['demo']['drive'];req={'origin':d['origin'],'destination':d['destination'],'algorithm':'both'}
             baseline=c.post('/api/v1/route/plan',json=req).json()['data'];detour=c.post('/api/v1/route/plan',json={**req,'blocked_segment_ids':[d['blocked_segment_id']]}).json()['data']
             assert baseline['metrics']['cost_consistent'] and detour['summary']['network_time_s']>baseline['summary']['network_time_s']
@@ -94,7 +101,7 @@ def smoke(output):
             try:proc.wait(15)
             except subprocess.TimeoutExpired:proc.kill();proc.wait()
     s=log.read_text();assert 'GUARD_NEGATIVE_CONTROL_PASS' in s and 'GUARD_DENIED_NONLOOP 192.0.2.1' in s and s.count('GUARD_DENIED_NONLOOP')==1 and 'Application shutdown complete' in s and proc.returncode in (0,-15),(proc.returncode,s[-1500:])
-    result={'status':'PASS','scope':'Fresh app process with Python socket loopback guard, PROJ network OFF. Actual local HTTP paths and terrain assets, negative guard control; not OS-level network isolation. strace/unshare were unavailable (host operation not permitted).','cold_ready_ms':elapsed,'guard_control_blocked':1,'application_python_nonloop_attempts':0,'route_baseline_time_s':baseline['summary']['network_time_s'],'route_detour_time_s':detour['summary']['network_time_s'],'siting_coverage_pct':siting['coverage_rate_pct'],'database_sha256':hashlib.sha256(Path('data/processed/emergency_data.gpkg').read_bytes()).hexdigest(),'actual_http_checks':['health','index','roads','population','hillshade','slope','historical','baseline','detour','isochrone','siting']+water_check+ground_checks}
+    result={'status':'PASS','scope':'Fresh app process with Python socket loopback guard, PROJ network OFF. Actual local HTTP paths and terrain assets, negative guard control; not OS-level network isolation. strace/unshare were unavailable (host operation not permitted).','cold_ready_ms':elapsed,'guard_control_blocked':1,'application_python_nonloop_attempts':0,'route_baseline_time_s':baseline['summary']['network_time_s'],'route_detour_time_s':detour['summary']['network_time_s'],'siting_coverage_pct':siting['coverage_rate_pct'],'database_sha256':hashlib.sha256(Path('data/processed/emergency_data.gpkg').read_bytes()).hexdigest(),'actual_http_checks':['health','index','roads','population','hillshade','slope','historical','baseline','detour','isochrone','siting']+water_check+ground_checks+candidate_checks}
     output.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))
 
 if __name__=='__main__':

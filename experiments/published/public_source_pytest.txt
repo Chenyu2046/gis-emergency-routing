@@ -1,1 +1,1 @@
-Public-only isolated tree: 36 passed, 16 skipped, 2 dependency warnings in 3.17s. Real data intentionally absent. Private complete suite: 52 passed, 0 skipped.
+Public-only isolated tree: 37 passed, 18 skipped, 2 dependency warnings in 3.59s. Real data intentionally absent. Private complete suite: 55 passed, 0 skipped.

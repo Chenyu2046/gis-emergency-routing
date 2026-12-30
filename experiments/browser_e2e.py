@@ -196,7 +196,7 @@ def main():
         checks['compare_baseline_no_closure']=True
         # Large candidate selection remains available with all population stats,
         # expensive individual service-area polygons are explicitly omitted.
-        page.get_by_role('slider',name='选址数量').fill('37');page.locator('.control-body select').select_option('20')
+        page.get_by_role('slider',name='选址数量').fill('37');page.get_by_test_id('siting-threshold').select_option('20')
         with page.expect_response(lambda r:r.url.endswith('/siting/mclp') and r.request.method=='POST') as r:page.get_by_test_id('siting').click()
         high=r.value.json()['data'];assert len(high['selected_facilities'])==37 and not high['service_area_geometries_included'];expect(page.get_by_test_id('siting-result')).to_contain_text('隐藏逐设施服务面');checks['high_k_stats_preserved_geometry_budget']=True
         gx=export_result('export-geojson','high-k-coverage.geojson');assert not gx['metadata']['service_area_geometries_included'] and sum(f['properties']['analysis_layer']=='selected_facilities' for f in gx['features'])==37 and not any(f['properties']['analysis_layer']=='selected_service_areas' for f in gx['features']);checks['high_k_export_no_invented_service_geometry']=True

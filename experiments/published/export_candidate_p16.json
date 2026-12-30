@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "actual_json_sha256": "3bdf681a51f90bf0d6f9ce89b104b7bd4e092e818fd24ec49cd8a75d50197adc",
+  "geojson_sha256": "2c8e6d1b87edf6f6a18bffa50969562cfd18507b65e51d55ba2435c377ebfce7",
+  "gpkg_sha256": "d7891c8b5e0ab16a273bdcec98a4ef59b37def9ba93bf422270df158179b918e",
+  "projection": "EPSG:32648",
+  "layer_counts": {
+    "selected_demand_coverage": 11096,
+    "selected_facilities": 6,
+    "selected_service_areas": 6
+  },
+  "candidate_count": 29,
+  "selected_count": 6,
+  "covered_population": 107902.1389302702,
+  "fixed_population_denominator": 464947.5310048092,
+  "coverage_pct": 23.207379700905243,
+  "selected_ids_exact_match_independent_p14_trace": true,
+  "policy_and_exact_candidate_ids_retained_in_export": true,
+  "unique_population_grid_ids": true,
+  "private_geometry_and_specific_ids_not_published": true
+}

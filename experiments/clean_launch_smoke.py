@@ -65,13 +65,20 @@ def run(out,log):
                     h0=get('/api/v1/route/plan',hr);h1=get('/api/v1/route/plan',{**hr,'blocked_segment_ids':hd['blocked_segment_ids']})
                     assert h0['metrics']['cost_consistent'] and h1['metrics']['cost_consistent'] and math.isclose(h0['summary']['network_time_s'],1367.6685752495937,abs_tol=1e-7) and math.isclose(h1['summary']['network_time_s'],3738.181753592891,abs_tol=1e-7)
                     history_checks=['usgs_historical_inventory','usgs_history_demo_baseline','usgs_history_explicit_simulation']
+                candidate_checks=[]
+                if m.get('candidate_review',{}).get('available'):
+                    cr=get('/api/v1/network/candidate-review');assert len(cr['feature_collection']['features'])==44
+                    pp=m['candidate_review']['policies'];assert [p['count'] for p in pp]==[37,32,36,29]
+                    cs=get('/api/v1/siting/mclp',{'candidate_ids':pp[-1]['candidate_ids'],'k':6,'service_threshold_sec':900,'include_geometries':False,'include_demands':False})
+                    assert cs['available_candidate_count']==29 and math.isclose(cs['coverage_rate_pct'],23.207379700905243,abs_tol=1e-8) and math.isclose(cs['total_population'],m['population']['population_total'],abs_tol=1e-7)
+                    candidate_checks=['candidate_review_actual_44','explicit_strict_candidate_siting']
                 d=m['demo']['drive'];req={'origin':d['origin'],'destination':d['destination'],'algorithm':'both'}
                 a=get('/api/v1/route/plan',req);b=get('/api/v1/route/plan',{**req,'blocked_segment_ids':[d['blocked_segment_id']]})
                 assert a['reachable'] and a['metrics']['cost_consistent'] and b['summary']['network_time_s']>a['summary']['network_time_s']
                 cand=next(f['properties']['fac_id'] for f in m['facilities_geojson']['features'] if f['properties']['selection_eligible'])
                 iso=get('/api/v1/service-area/isochrone',{'facility_id':cand,'thresholds_sec':[300,600,900],'include_reachable_edges':False});assert len(iso['statistics'])==3
                 opt=get('/api/v1/siting/mclp',{'k':3,'service_threshold_sec':600,'include_geometries':False,'include_demands':False});assert math.isclose(opt['coverage_rate_pct'],7.269676972088221,abs_tol=1e-9)
-                result={'status':'PASS','host':'Linux CPU x86_64 CPython 3.12','fresh_environment_no_inherited_site_packages':True,'source_raw_not_present':True,'dev_dependencies_absent':True,'install_and_start_ready_ms':ready_ms,'pip_check':check.stdout.strip(),'installed_distributions':versions['packages'],'database_sha256':hashlib.sha256((root/'data/processed/emergency_data.gpkg').read_bytes()).hexdigest(),'route_time_s':a['summary']['network_time_s'],'detour_time_s':b['summary']['network_time_s'],'coverage_pct':opt['coverage_rate_pct'],'actual_http_checks':['health','index','meta','roads','population','terrain_slope','route','detour','isochrone','siting']+water_check+history_checks,'claim_boundary':'Actual clean Linux first-install and launcher, no Windows hardware execution; public PyPI was used for dependency installation.'}
+                result={'status':'PASS','host':'Linux CPU x86_64 CPython 3.12','fresh_environment_no_inherited_site_packages':True,'source_raw_not_present':True,'dev_dependencies_absent':True,'install_and_start_ready_ms':ready_ms,'pip_check':check.stdout.strip(),'installed_distributions':versions['packages'],'database_sha256':hashlib.sha256((root/'data/processed/emergency_data.gpkg').read_bytes()).hexdigest(),'route_time_s':a['summary']['network_time_s'],'detour_time_s':b['summary']['network_time_s'],'coverage_pct':opt['coverage_rate_pct'],'actual_http_checks':['health','index','meta','roads','population','terrain_slope','route','detour','isochrone','siting']+water_check+history_checks+candidate_checks,'claim_boundary':'Actual clean Linux first-install and launcher, no Windows hardware execution; public PyPI was used for dependency installation.'}
                 out.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))
             finally:
                 try:os.killpg(process.pid,signal.SIGTERM)

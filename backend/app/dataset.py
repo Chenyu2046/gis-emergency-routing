@@ -18,6 +18,7 @@ from .historical import load_reference
 from .terrain import load_terrain
 from .water_reference import load_water_reference
 from .ground_failure_reference import load_ground_failure_reference
+from .candidate_review import load_candidate_review
 
 PROJECT=Transformer.from_crs(4326,32648,always_xy=True)
 DISPLAY=Transformer.from_crs(32648,4326,always_xy=True)
@@ -92,6 +93,7 @@ class Dataset:
             facilities[p['fac_id']]=p;features.append(feature(r.geometry,p))
         self.facilities=MappingProxyType(facilities);self.facilities_geojson=fc(features)
         self.candidates=tuple(Candidate(p['fac_id'],p['walk_node_id'],p['walk_access_time_s']) for p in facilities.values() if p['selection_eligible'])
+        self.candidate_review,self.candidate_review_payload=load_candidate_review(path.parent.parent/'private_input/candidate_review',path,self.facilities,self.cfg['bbox'])
         self.hazards_geojson=fc(feature(r.geometry,{'hazard_id':int(r.hazard_id),'category':r.category,'name':clean(r.name),'source_tag':r.source_tag}) for r in frame(path,'hazard_environment').itertuples())
         self.aoi_geojson=fc(feature(r.geometry,{'name':r.name}) for r in frame(path,'aoi').itertuples())
         self.population_geojson=fc({'type':'Feature','geometry':self.demand_geometry[d.id],'properties':{'demand_id':d.id,'population':d.population,'snap_status':'ok' if d.node is not None else 'unsnappable'}} for d in self.demands)

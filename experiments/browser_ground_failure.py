@@ -70,6 +70,7 @@ def run(url,out):
         with page.expect_download() as dd:page.get_by_test_id('export-analysis').click()
         dst=out/'historical_scenario_export.json';dd.value.save_as(dst)
         ex=json.loads(dst.read_text());assert ex['input']['blocked_segment_ids']==d['blocked_segment_ids'];assert ex['kind']=='route'
+        assert ex['analysis_context']['historical_closure']['scenario_id']=='F1_xu_polygon_intersection' and ex['analysis_context']['historical_closure']['simulation_only'] is True and 'USGS GFDB' in ex['source_attribution']
         checks['actual_download_preserves_explicit_f1_ids']=True
         before=len(route_requests);toggle.click();expect(page.locator('.tiny-badge')).to_have_text('90')
         expect(page.get_by_test_id('ground-failure-summary')).to_have_count(0);assert len(route_requests)==before

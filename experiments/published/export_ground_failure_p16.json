@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "actual_download_sha256": "293a46dd24e89a159acaf6e59696d2a372cd96746f74d9269d2d228fba7d1cff",
+  "explicit_physical_segment_count": 90,
+  "mode_directed_blocked_edge_count": 130,
+  "baseline_and_scenario_path_ids_exact_against_independent_trace": true,
+  "projected_geometry_length_equals_route_summary": true,
+  "route_stats": {
+    "baseline": {
+      "time_s": 1367.6685752495932,
+      "length_m": 9275.241107554162,
+      "edge_count": 163
+    },
+    "simulated": {
+      "time_s": 3738.18175359289,
+      "length_m": 16056.02318944189,
+      "edge_count": 521
+    }
+  },
+  "privacy": "No geometry or segment IDs in public receipt; private exact download retained."
+}

@@ -62,7 +62,7 @@ OSM © OpenStreetMap contributors，ODbL: https://www.openstreetmap.org/copyrigh
 - [完整交付范围、大小及发布限制](docs/DELIVERY.md)
 
 ### 原始课程方案五专项复核
-见 [原始需求逐项复核与残余限制](docs/course_acceptance.md)。最新 52/52 Python 自动化测试、7/7 前端单元测试、47 条真实浏览器主链、3 条专项状态回归及 9 条历史情景记录已通过；NetworkX 有向/无向拓扑审计及实际悬挂边、相交歧义诊断见 [拓扑审计](experiments/published/course_topology_audit.json)。
+见 [原始需求逐项复核与残余限制](docs/course_acceptance.md)。最新 55/55 Python 自动化测试、8/8 前端单元测试、47 条真实浏览器主链、3 条专项状态、9 条历史及 11 条候选筛选记录已通过；NetworkX 有向/无向拓扑审计及实际悬挂边、相交歧义诊断见 [拓扑审计](experiments/published/course_topology_audit.json)。
 
 补充 [官方数据与相交复核](docs/official_data_review.md)、[PPT设计参考](docs/presentation_design.md)、[敏感性与独立穷举结果](experiments/published/sensitivity.json)。私有完整包可在安装前运行 `python scripts/doctor.py --manifest --no-runtime` 校验全部交付文件。
 
@@ -107,3 +107,9 @@ OSM © OpenStreetMap contributors，ODbL: https://www.openstreetmap.org/copyrigh
 - 从 USGS GFDB 官方服务获取同一2008年汶川地震历史库存82点/354面，核对服务 count/IDs、固定SHA、源3857/查询4326/分析32648；430个真实滑坡点/面显示（6液化点原始保留、不混用）。两独立面积调查和21,423物理道路几何复核；Xu/Li相交90/71，交集21。
 - 独立显示图层“历史滑坡”默认关闭、不改路权；车辆最快时间可明确选择“复现历史相交封路（模拟）”，替换当前OD及模拟情景。正常22.8→模拟62.3分钟，清空恢复；隐藏图层只关显示，当前模拟仍有效。不是实际2008封路或当前危险。
 - 3套几何历史情景F1/F2/F3，600真实OD情景组，所有SciPy/Dijkstra/A*成本、可达性一致；k3/10分钟三套覆盖无变化。依据及限制见 [真实来源审计](docs/official_data_review.md)、[实际实验](experiments/published/ground_failure_inventory_audit.json)。可选私有数据 ground_failure_inventory/ 含原始库存、5个投影图层、源及派生哈希，不公开实际地理图件。
+
+
+### P16 候选场所真实轮廓与教学筛选
+- 真实OSM 44场所参考（37初筛、33映射面、4仅点；7初筛外）可选图层。选址范围可选全部37、已映射面面积>1000m²的32、代表点DSM坡度≤10°的36、联合筛选29；这是教学敏感性，不是避难所容量、安全或准入认证。
+- 同一固定分母：k3/10分钟四种均7.27%；k6/15分钟全部24.50%、联合23.21%。旧/迟到结果不得导出；自动限制k；服务器拒绝重复/非初筛ID；比较固定当前候选范围。真实本机JSON/GeoJSON标记经请求推导的候选源和条件，独立GPKG复核。 
+- 最新真实运行：55/55 Python、8/8前端、70条实际浏览器记录；Linux真正新安装67.25秒/16HTTP，回环限制17HTTP无站外尝试。原项目真正Windows实体执行仍未验证，离线轮包可用但不等于实测。

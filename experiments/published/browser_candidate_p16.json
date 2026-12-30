@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "checks": {
+    "baseline_policy_and_overlay_default_off": true,
+    "actual_44_geometry_overlay_no_automatic_siting": true,
+    "actual_baseline_k6_15m_independent_match": true,
+    "policy_counts_area_slope_and_old_export_invalidated": true,
+    "late_actual_prior_policy_response_rejected": true,
+    "k_automatically_clamped_to_valid_cohort": true,
+    "actual_strict_cohort_k6_15m_changes_coverage_fixed_denominator": true,
+    "actual_json_geojson_exports_preserve_policy_and_candidate_ids": true,
+    "scenario_compare_preserves_current_candidate_cohort": true,
+    "hide_overlay_preserves_selected_cohort_and_result": true,
+    "narrow_layout_review_controls_within_viewport": true
+  },
+  "check_count": 11,
+  "source_reference_group": 44,
+  "candidate_counts": [
+    37,
+    32,
+    36,
+    29
+  ],
+  "actual_k6_15m_baseline_coverage_pct": 24.49688567364522,
+  "actual_strict_coverage_pct": 23.207379700905243,
+  "fixed_model_population_denominator": 464947.5310048092,
+  "external_requests": 0,
+  "page_errors": 0,
+  "claim_boundary": "Real local Chromium, real backend responses and actual private data; one response latency controlled, not fabricated. Teaching filter not official safety qualification or capacity."
+}
