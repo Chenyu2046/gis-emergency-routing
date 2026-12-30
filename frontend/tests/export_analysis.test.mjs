@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {buildAnalysisExport,buildGeoJSONExport} from '../src/export_analysis.js'
+import {buildAnalysisExport,buildGeoJSONExport,requestMatches} from '../src/export_analysis.js'
 
 // Explicitly synthetic unit fixtures; these are not the actual study area.
 const meta={dataset_version:'fixture-only',crs_proj:'EPSG:32648',attribution:'test fixture'}
@@ -46,4 +46,14 @@ test('no valid result means rejection rather than invented feature',()=>{
   assert.throws(()=>buildAnalysisExport({kind:'route',meta:null,request:{},result:null}))
   assert.throws(()=>buildGeoJSONExport({}))
   assert.deepEqual(buildGeoJSONExport(make('route',{scenario_version:'x',reachable:false,route_geojson:null})).features,[])
+})
+
+test('submitted request snapshots reject stale mode, scenario, center and thresholds',()=>{
+  const current={network_mode:'drive',center:{lon:103.6,lat:31},thresholds_sec:[300,600],blocked_segment_ids:[1],damage_segment_factors:{2:.5,3:.75},avoid_polygons:[]}
+  const reordered={damage_segment_factors:{3:.75,2:.5},blocked_segment_ids:[1],thresholds_sec:[300,600],center:{lat:31,lon:103.6},network_mode:'drive',avoid_polygons:[]}
+  assert.equal(requestMatches(current,reordered),true)
+  for(const change of [{network_mode:'walk'},{center:{lon:103.61,lat:31}},{blocked_segment_ids:[]},{thresholds_sec:[300,900]},{damage_segment_factors:{2:.25,3:.75}}]){
+    assert.equal(requestMatches(current,{...current,...change}),false)
+  }
+  assert.equal(requestMatches(null,current),false)
 })

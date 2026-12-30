@@ -41,3 +41,8 @@ Windows 原生主机尚未现场运行；首次安装 Python 包需要联网，�
 - 实际4份浏览器下载GeoJSON投影到GeoPackage、SQLite和每层EPSG验证，独立复算路线6582.722579m、3级面积、全部11,096格的固定分母及7.2697%覆盖；高k统计导出没有伪造面。另真实2份JSON核对模拟阻断和比较。结果及复核脚本见 experiments/published/export_gpkg_verification.json 与 experiments/verify_exported_results.py；具体空间输出私有。
 
 - 重复和P8相同的4客户端60周期720实际HTTP混合负载，P9全部与本阶段空闲输出语义匹配并回归原路线。P8总时长167.11秒，P9 176.99秒（单次观测约+5.91%）；围堵路线P95 654.68→859.64ms，基线路线P95 396.62→561.03ms，不能声称全量吞吐或一般路径延迟改善。极限六级请求41.88→13.29秒，响应体21.15→7.89 MB（P9解码25.78MB）；整个混合+极限阶段观测峰值930.53→675.59MiB，8秒静置后876.28→549.53MiB。P9混合期间首尾四分位采样窗RSS中位469.78/478.25MiB，不能由一次有限时长运行推断长时间无泄漏；高k37/60分钟完整统计仍实际得到97.2157%覆盖。完整证据为 experiments/published/endurance_p9_long.json，与此前P8相同业务场景但展示几何经有界优化，不做性能SLA保证。
+
+## P10 完整独立源与覆盖结果、真实状态负控
+- independent_source_audit.json：源人口全部11,096格ID/权重/几何、47 POI、207,981,340点对节点穷举。
+- independent_coverage_oracle.json：独立SciPy反向图4场景×5阈值×37×11,096=8,211,040布尔，504,154可覆盖对时长最大差0秒，独立选择/增益/分母全部相同。
+- browser_state_regression_p10.json：P9三项真实负控与P10三项真实正控，0外网/JS错误；主链43真实Chromium记录、前端7/7、真实Python43/43 (26.20秒,2警告,0skip)。另实际新导出GeoJSON/JSON转换复验，见 export_gpkg_verification_p10.json。

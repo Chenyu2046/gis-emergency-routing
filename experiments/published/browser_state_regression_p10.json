@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "baseline": {
+    "status": "REPRODUCED",
+    "actual_live_server": true,
+    "negative_control": true,
+    "checks": {
+      "stale_route_export_after_service_tab_scenario_change_reproduced": true,
+      "stale_service_export_after_route_tab_scenario_change_reproduced": true,
+      "late_real_response_restored_stale_center_reproduced": true
+    },
+    "external_network_requests": 0,
+    "browser_page_errors": 0,
+    "claim_boundary": "Real local Chromium, genuine backend responses. Only latency was controlled for one response; no fabricated data. Exact geographic results remain private."
+  },
+  "after": {
+    "status": "PASS",
+    "actual_live_server": true,
+    "negative_control": false,
+    "checks": {
+      "cross_tab_route_autorecompute_and_current_export": true,
+      "cross_tab_service_result_and_export_invalidated": true,
+      "late_real_response_ignored_and_new_center_export_current": true
+    },
+    "external_network_requests": 0,
+    "browser_page_errors": 0,
+    "claim_boundary": "Real local Chromium, genuine backend responses. Only latency was controlled for one response; no fabricated data. Exact geographic results remain private."
+  },
+  "claim": "Three genuine P9 negative cases independently reproduced and fixed on P10 production build; control of one HTTP response delivery timing only.",
+  "private_outputs": "Exact download coordinates and source inputs retained only in authorized package."
+}

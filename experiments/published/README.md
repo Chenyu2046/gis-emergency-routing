@@ -33,3 +33,8 @@
 - http_geometry_p9.json：同一GPKG、真实P8/P9 HTTP对照，协商压缩且解码语义相同，分别记录 wire 和 decoded 大小。
 - export_gpkg_verification.json：实际本地下载并独立复算4个GeoJSON/GPKG及2个JSON；仅聚合与SHA，不公开地理内容。
 - endurance_p9_long.json：同样720真实混合业务，语义一致；极限六级耗时/峰值/静置内存下降，但混合总时长与路线尾延迟回退，保留负向事实。
+
+## P10 验真
+- independent_source_audit.json：独立逐像元及47设施源核对，207,981,340次实际Euclidean点到节点穷举；吸附与接驳全一致。
+- independent_coverage_oracle.json：SQLite独立读取+SciPy逆邻接，8211040候选-需求判断全同，504154可覆盖时长差0；独立贪婪四种k，并保留D模拟限制。
+- browser_state_regression_p10.json：3个实际P9旧结果问题先复现后修复，P10同真实操作3/3；主链43、前端7/7、Python43/43；export_gpkg_verification_p10.json对新导出复核。

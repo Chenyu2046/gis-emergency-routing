@@ -5,7 +5,7 @@ import * as echarts from 'echarts/core'
 import {BarChart,LineChart} from 'echarts/charts'
 import {GridComponent,TooltipComponent,LegendComponent} from 'echarts/components'
 import {CanvasRenderer} from 'echarts/renderers'
-import {buildAnalysisExport,buildGeoJSONExport} from './export_analysis.js'
+import {buildAnalysisExport,buildGeoJSONExport,requestMatches} from './export_analysis.js'
 echarts.use([BarChart,LineChart,GridComponent,TooltipComponent,LegendComponent,CanvasRenderer])
 
 const meta=ref(null),tab=ref('route'),mode=ref('drive'),algorithm=ref('both'),impedance=ref('time')
@@ -47,14 +47,14 @@ function toggleDemoBlock(){
 
 const currentExport=computed(()=>{
   if(busy.value||!meta.value)return null
-  if(tab.value==='route'&&result.value&&lastRouteFullRequest){
+  if(tab.value==='route'&&result.value&&requestMatches(lastRouteFullRequest,{...routeBody(),...scenario()})){
     const b=baseline.value?.scenario_version!==result.value.scenario_version?baseline.value:null
     return {kind:'route',meta:meta.value,request:lastRouteFullRequest,result:result.value,baseline:b}
   }
-  if(tab.value==='service'&&isoResult.value&&lastIsoRequest)return {kind:'service',meta:meta.value,request:lastIsoRequest,result:isoResult.value}
+  if(tab.value==='service'&&isoResult.value&&requestMatches(lastIsoRequest,serviceBody()))return {kind:'service',meta:meta.value,request:lastIsoRequest,result:isoResult.value}
   if(tab.value==='siting'){
-    if(exportScope.value==='comparison'&&comparison.value&&lastCompareRequest)return {kind:'comparison',meta:meta.value,request:lastCompareRequest,result:comparison.value}
-    if(sitingResult.value&&lastSitingRequest)return {kind:'siting',meta:meta.value,request:lastSitingRequest,result:sitingResult.value}
+    if(exportScope.value==='comparison'&&comparison.value&&requestMatches(lastCompareRequest,compareBody()))return {kind:'comparison',meta:meta.value,request:lastCompareRequest,result:comparison.value}
+    if(sitingResult.value&&requestMatches(lastSitingRequest,{...sitingBody(),...scenario()}))return {kind:'siting',meta:meta.value,request:lastSitingRequest,result:sitingResult.value}
   }
   return null
 })
@@ -123,13 +123,40 @@ const scenarioCount=computed(()=>blocked.value.length+polygons.value.length+Obje
 const scenario=()=>({blocked_segment_ids:[...blocked.value],avoid_polygons:[...polygons.value],damage_segment_factors:{...damaged.value}})
 function routeBody(){return {origin:origin.value,destination:destination.value,network_mode:mode.value,algorithm:algorithm.value,impedance:impedance.value}}
 function sitingBody(){return {k:k.value,service_threshold_sec:maxMinutes.value*60,include_geometries:k.value*maxMinutes.value<=12*20,include_demands:true}}
-function invalidateWork(){workVersion++;busy.value=false;isoResult.value=null;sitingResult.value=null;comparison.value=null;isoLayer?.clearLayers();coverageLayer?.clearLayers()}
+function serviceBody(){
+  const req={network_mode:mode.value,thresholds_sec:thresholds.value.map(t=>t*60),direction:direction.value,include_reachable_edges:false,...scenario()}
+  if(facility.value!==null)req.facility_id=+facility.value;else req.center=center.value
+  return req
+}
+function compareBody(){
+  const b={siting_request:sitingBody(),...scenario()}
+  if(lastRouteRequest)b.route_request=lastRouteRequest
+  return b
+}
+function invalidateWork(){
+  workVersion++;busy.value=false;isoResult.value=null;sitingResult.value=null;comparison.value=null
+  lastIsoRequest=null;lastSitingRequest=null;lastCompareRequest=null;exportScope.value='current'
+  isoLayer?.clearLayers();coverageLayer?.clearLayers()
+}
+function invalidateRouteOutput(){
+  routeVersion++;result.value=null;lastRouteFullRequest=null;resultLayer?.clearLayers()
+}
+function invalidateScenarioAnalysis(){
+  // The scenario is shared across all three tabs. Invalidate their results
+  // together, and cancel stale response versions even while a tab is hidden.
+  invalidateRouteOutput();invalidateWork()
+}
+function scenarioChanged(){
+  invalidateScenarioAnalysis()
+  // A scenario never changes the most recent route's origin/destination:
+  // preserve lastRouteRequest for comparison, but not its stale output.
+  if(origin.value&&destination.value&&tab.value==='route')plan(true)
+}
 function toggleBlock(id){
   const i=blocked.value.indexOf(id)
   blocked.value=i>=0?blocked.value.filter(x=>x!==id):[...blocked.value,id]
   paintRoads();notice.value=(i>=0?'已解除':'已模拟封闭')+'路段 '+id
-  if(origin.value&&destination.value&&tab.value==='route')plan(true)
-  else invalidateWork()
+  scenarioChanged()
 }
 function toggleDamage(id){
   const factor=Number(damageFactor.value)
@@ -138,8 +165,7 @@ function toggleDamage(id){
   if(factor===1||next[id]===factor){delete next[id];notice.value='已恢复路段通行系数'}
   else{next[id]=factor;notice.value='已设置模拟通行系数 '+factor}
   damaged.value=next;paintRoads()
-  if(origin.value&&destination.value&&tab.value==='route')plan(true)
-  else invalidateWork()
+  scenarioChanged()
 }
 function setIntent(x){if(!map)return;pickVersion++;problem.value='';intent.value=intent.value===x?'':x;map.getContainer().style.cursor=intent.value?'crosshair':'';if(intent.value!=='polygon'){drawPoints.value=[];drawPolygons()}if(intent.value&&window.matchMedia('(max-width:840px)').matches)mapEl.value?.scrollIntoView({block:'center',behavior:'smooth'})}
 function inside(p,bbox){return !!bbox&&bbox[0]<=p.lon&&p.lon<=bbox[2]&&bbox[1]<=p.lat&&p.lat<=bbox[3]}
@@ -163,16 +189,15 @@ function finishPolygon(){
   const issue=polygonIssue(drawPoints.value);if(issue){problem.value=issue;return}
   const pts=drawPoints.value.map(p=>[p.lon,p.lat]);pts.push(pts[0])
   polygons.value=[...polygons.value,{type:'Polygon',coordinates:[pts]}];drawPoints.value=[];intent.value='';map.getContainer().style.cursor='';drawPolygons()
-  if(tab.value==='route'&&origin.value&&destination.value)plan(true)
-  else invalidateWork()
+  scenarioChanged()
 }
 function resetScenario(){
-  pickVersion++;workVersion++;routeVersion++;busy.value=false;blocked.value=[];polygons.value=[];damaged.value={};drawPoints.value=[];intent.value='';map?.getContainer().style.removeProperty('cursor');paintRoads();drawPolygons()
-  isoResult.value=null;sitingResult.value=null;comparison.value=null;isoLayer?.clearLayers();coverageLayer?.clearLayers()
+  pickVersion++;blocked.value=[];polygons.value=[];damaged.value={};drawPoints.value=[];intent.value='';map?.getContainer().style.removeProperty('cursor');paintRoads();drawPolygons()
+  invalidateScenarioAnalysis()
   if(origin.value&&destination.value&&tab.value==='route')plan(false)
 }
 function changedOD(){
-  routeVersion++;busy.value=false;result.value=null;baseline.value=null;lastRouteRequest=null;lastRouteFullRequest=null;resultLayer?.clearLayers()
+  invalidateRouteOutput();busy.value=false;baseline.value=null;lastRouteRequest=null;comparison.value=null;lastCompareRequest=null
 }
 async function onMapClick(e){
   const p={lon:+e.latlng.lng.toFixed(7),lat:+e.latlng.lat.toFixed(7)}
@@ -186,7 +211,7 @@ async function onMapClick(e){
   problem.value=''
   if(intent.value==='origin'){origin.value=p;changedOD()}
   else if(intent.value==='destination'){destination.value=p;changedOD()}
-  else if(intent.value==='center'){center.value=p;facility.value=null;isoResult.value=null;isoLayer?.clearLayers()}
+  else if(intent.value==='center'){center.value=p;facility.value=null;invalidateWork()}
   else return
   intent.value='';map.getContainer().style.cursor='';refreshPoints()
 }
@@ -226,8 +251,7 @@ async function iso(){
   if(!thresholds.value.length){problem.value='请选择时间阈值。';return}
   const v=++workVersion;busy.value=true;problem.value=''
   try{
-    const req={network_mode:mode.value,thresholds_sec:thresholds.value.map(t=>t*60),direction:direction.value,include_reachable_edges:false,...scenario()}
-    if(facility.value!==null)req.facility_id=+facility.value;else req.center=center.value
+    const req=serviceBody()
     const d=await api('/service-area/isochrone',req);if(v!==workVersion||dead)return
     lastIsoRequest=req;isoResult.value=d;paintIso(d.isochrones_geojson);notice.value='服务区计算完成'
   }catch(e){if(v===workVersion){problem.value=e.message;isoResult.value=null;isoLayer.clearLayers()}}finally{if(v===workVersion)busy.value=false}
@@ -247,8 +271,7 @@ async function siting(){
 async function compare(){
   const v=++workVersion;busy.value=true;problem.value=''
   try{
-    const b={siting_request:sitingBody(),...scenario()}
-    if(lastRouteRequest)b.route_request=lastRouteRequest
+    const b=compareBody()
     const r=await api('/scenario/compare',b);if(v!==workVersion||dead)return
     lastCompareRequest=b;const {siting_request,route_request,...capturedScenario}=b;lastSitingRequest={...siting_request,...capturedScenario};comparison.value=r;exportScope.value='comparison';sitingResult.value=r.siting.reselected;paintSiting(sitingResult.value);notice.value='基线 / 沿用原址 / 重选址已完成对比'
   }catch(e){if(v===workVersion)problem.value=e.message}finally{if(v===workVersion)busy.value=false}
@@ -257,9 +280,17 @@ async function switchTab(t){
   tab.value=t;exportScope.value='current';intent.value='';map?.getContainer().style.removeProperty('cursor');pickVersion++;workVersion++;routeVersion++;busy.value=false
   resultLayer?.clearLayers();isoLayer?.clearLayers();coverageLayer?.clearLayers()
   if(t==='siting')mode.value='walk'
-  if(t==='route'){if(result.value?.network_mode===mode.value)paintResult(result.value)}
-  if(t==='service'&&isoResult.value?.network_mode===mode.value&&isoResult.value?.direction===direction.value)paintIso(isoResult.value.isochrones_geojson)
-  if(t==='siting'&&sitingResult.value)paintSiting(sitingResult.value)
+  if(t==='route'){
+    if(result.value&&requestMatches(lastRouteFullRequest,{...routeBody(),...scenario()}))paintResult(result.value)
+    else {
+      invalidateRouteOutput()
+      // Automatically re-evaluate the previously submitted same OD when a
+      // scenario changed elsewhere; do not reinterpret an unrelated mode/OD.
+      if(origin.value&&destination.value&&requestMatches(lastRouteRequest,routeBody()))await plan(true)
+    }
+  }
+  if(t==='service'&&isoResult.value&&requestMatches(lastIsoRequest,serviceBody()))paintIso(isoResult.value.isochrones_geojson)
+  if(t==='siting'&&sitingResult.value&&requestMatches(lastSitingRequest,{...sitingBody(),...scenario()}))paintSiting(sitingResult.value)
   await nextTick();map?.invalidateSize()
 }
 async function demo(){
@@ -300,7 +331,7 @@ function updateChart(){
 }
 watch([result,sitingResult,tab,showChart],()=>nextTick(updateChart))
 watch(riskVisible,paintRoads)
-watch([algorithm,impedance],()=>{baseline.value=null;if(tab.value==='route'&&origin.value&&destination.value)plan(false)})
+watch([algorithm,impedance],()=>{baseline.value=null;invalidateRouteOutput();comparison.value=null;lastCompareRequest=null;if(tab.value==='route'&&origin.value&&destination.value)plan(false)})
 watch(waterVisible,v=>{if(hazardLayer){if(v)hazardLayer.addTo(map);else map.removeLayer(hazardLayer)}})
 watch(terrainMode,layer=>{
   if(terrainLayer){map.removeLayer(terrainLayer);terrainLayer=null}
@@ -312,7 +343,7 @@ watch(terrainMode,layer=>{
   terrainLayer=image.addTo(map)
 })
 watch(historicalVisible,v=>{if(historicalLayer){if(v){historicalLayer.addTo(map);map.attributionControl.addAttribution("NASA GSFC / COOLR")}else{map.removeLayer(historicalLayer);map.attributionControl.removeAttribution("NASA GSFC / COOLR")}}})
-watch(mode,async()=>{pickVersion++;routeVersion++;invalidateWork();result.value=null;baseline.value=null;resultLayer?.clearLayers();await loadRoads()})
+watch(mode,async()=>{pickVersion++;invalidateRouteOutput();invalidateWork();baseline.value=null;await loadRoads()})
 watch([direction,facility,thresholds],()=>{if(tab.value==='service')invalidateWork()},{deep:true})
 watch([k,maxMinutes],()=>{if(tab.value==='siting')invalidateWork()})
 function fit(){if(meta.value){const [l,b,r,t]=meta.value.bbox_wgs84;map.fitBounds([[b,l],[t,r]],{padding:[20,20]})}}

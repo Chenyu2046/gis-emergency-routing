@@ -2,6 +2,18 @@
  * GeoJSON is RFC 7946-style lon,lat features; computational metric CRS is
  * recorded separately as metadata. Inputs come from actual API results.
  */
+// Compare the submitted snapshot against every current request field. Sort
+// object keys recursively (damage-factor maps have no order semantics) while
+// retaining array order (e.g. coordinates) and rejecting missing snapshots.
+function stableRequest(v) {
+  if(Array.isArray(v))return v.map(stableRequest)
+  if(v && typeof v==='object')return Object.fromEntries(Object.keys(v).sort().filter(k=>v[k]!==undefined).map(k=>[k,stableRequest(v[k])]))
+  return v
+}
+export function requestMatches(submitted,current){
+  return !!submitted&&!!current&&JSON.stringify(stableRequest(submitted))===JSON.stringify(stableRequest(current))
+}
+
 const KINDS = new Set(['route','service','siting','comparison'])
 export function buildAnalysisExport({kind,meta,request,result,baseline=null,exportedAt=new Date().toISOString()}){
   if(!KINDS.has(kind)||!meta?.dataset_version||!request||!result)throw new Error('请选择已完成的有效分析结果。')

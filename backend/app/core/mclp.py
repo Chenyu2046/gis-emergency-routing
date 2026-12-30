@@ -21,8 +21,9 @@ class Candidate:
 
 def coverage_map(graph,demands,candidates,threshold,scenario=EMPTY):
     if threshold<=0 or not math.isfinite(threshold):raise ValueError('invalid threshold')
-    # Coverage mapping includes only positive population cells, but all valid cells
-    # remain in the denominator and status output.
+    # All valid snapped cells participate in coverage membership, including
+    # zero-population cells; their zero weight does not change the objective.
+    # All valid cells, even unsnappable ones, remain in the denominator.
     cov={};times={}
     for fac in candidates:
         c={};remaining=threshold-(fac.access_s or 0.)

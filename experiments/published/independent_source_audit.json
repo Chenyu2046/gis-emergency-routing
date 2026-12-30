@@ -1,0 +1,74 @@
+{
+  "status": "PASS",
+  "database_sha256": "117b132866f88d29255f7593661a05b225edae0bec975d92d55641848b6585a7",
+  "source_sha256": {
+    "population_2025_100m.tif": "604771cfa2ae72653dcae9d0c638cad6f9c10483eb222996f1d922eb2948bcb1",
+    "population_cells.csv": "0baf70dc31fdd0b032dd62e7d80f656a24312e48f1d7bfab4b2beceed6fdfb6f",
+    "hospitals.geojson": "834853fa54a9a84b5a9e4fe84f0431e16b4facdf41374f694197323516c9751d",
+    "shelter_candidates.geojson": "63527eda3739f691f0ea0c73e949042d81261b86c52ac399f5f0cc7ddb96f3c3"
+  },
+  "population_raw_to_gpkg": {
+    "raster_cells": 15552,
+    "valid_cells": 11096,
+    "nodata_cells": 4456,
+    "zero_population_valid_cells": 105,
+    "positive_population_cells": 10991,
+    "raster_population_total": 464947.53100479976,
+    "gpkg_population_total": 464947.5310048092,
+    "total_absolute_rounding_difference": 9.42964106798172e-09,
+    "max_cell_weight_absolute_difference": 4.999947122996673e-10,
+    "max_raster_center_vs_csv_metric_m": 7.159811224833271e-05,
+    "max_raster_center_vs_gpkg_metric_m": 7.159811224833271e-05,
+    "all_valid_raster_cell_ids_match_csv_and_gpkg": true
+  },
+  "facility_raw_to_gpkg": {
+    "actual_poi_entities": 47,
+    "source_counts": {
+      "hospitals": 3,
+      "shelter_candidates": 44
+    },
+    "source_eligible_candidates": 37,
+    "actual_eligible_candidates": 37,
+    "candidate_duplicate_exclusions": 0,
+    "official_status_or_capacity_not_fabricated": true,
+    "maximum_source_vs_gpkg_projected_difference_m": 0.0
+  },
+  "brute_force_nearest": {
+    "demand_walk": {
+      "points": 11096,
+      "all_mode_nodes": 18599,
+      "actual_euclidean_distance_pairs": 206374504,
+      "snapped": 10987,
+      "not_snapped": 109,
+      "nearest_distance_max_abs_error_m": 0.0,
+      "same_distance_nonidentical_nearest_id_ties": 0,
+      "walk_access_time_max_abs_error_s": 0.0,
+      "minimum_distance_to_300m_cutoff_m": 0.44282578189336164
+    },
+    "facility_walk": {
+      "points": 47,
+      "all_mode_nodes": 18599,
+      "actual_euclidean_distance_pairs": 874153,
+      "snapped": 47,
+      "not_snapped": 0,
+      "nearest_distance_max_abs_error_m": 0.0,
+      "same_distance_nonidentical_nearest_id_ties": 0,
+      "walk_access_time_max_abs_error_s": 0.0,
+      "minimum_distance_to_300m_cutoff_m": 102.35130783607946
+    },
+    "facility_drive": {
+      "points": 47,
+      "all_mode_nodes": 15589,
+      "actual_euclidean_distance_pairs": 732683,
+      "snapped": 46,
+      "not_snapped": 1,
+      "nearest_distance_max_abs_error_m": 0.0,
+      "same_distance_nonidentical_nearest_id_ties": 0,
+      "walk_access_time_max_abs_error_s": null,
+      "minimum_distance_to_300m_cutoff_m": 4.76041330395708
+    }
+  },
+  "all_actual_distance_pairs": 207981340,
+  "elapsed_s": 4.988381168999695,
+  "claim_boundary": "Independent internal source/projection/snap arithmetic only. Modelled cells and OSM POIs do not verify actual population, shelter authorization, entrances or access routes."
+}
