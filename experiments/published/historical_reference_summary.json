@@ -1,0 +1,13 @@
+{
+  "provider": "NASA Goddard Space Flight Center / COOLR Global Landslide Catalog",
+  "source_layer": "https://gis.earthdata.nasa.gov/portal/rest/services/Landslides/COOLR_Reports_Points/FeatureServer/0",
+  "original_crs": "EPSG:4326",
+  "queried_date": "2026-12-30",
+  "nominal_report_count_aoi": 3,
+  "nominal_report_count_buffer": 3,
+  "location_accuracy_distribution": {"1km": 1, "25km": 1, "50km": 1},
+  "displayed_nominal_reference_count": 1,
+  "coarse_unplotted_count": 2,
+  "changes_base_graph_or_routing_weights": false,
+  "scope": "Historical report nominal coordinates, not current hazards or local official records; exact locations and selected fields remain in authorized private package."
+}

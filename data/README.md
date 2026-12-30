@@ -37,3 +37,5 @@ WorldPop, School of Geography and Environmental Science, University of Southampt
 
 ## 公共仓库数据范围
 这里公开来源元数据、可复现采集/导入说明及数据来源校验哈希，不发布原始或衍生真实道路、栅格、POI、GPKG、具体示例路线。完整已验证数据仍在授权私有交付中。取得相应数据与合规许可后，导入本地 data/raw/ 并运行 `python -m pipeline.build_data`。
+
+NASA COOLR Reports Points 可选补充历史参考：公开API实际查得3个名义点，定位精度1/25/50km，不作为当地官方或实时危险源；仅1km点可显示误差圈，粗数据只计数。`pipeline/collect_historical.py`可复现查询，冻结数据、来源、精确坐标及SHA仅保留授权私有目录，参见 `docs/official_data_review.md`。

@@ -66,3 +66,51 @@ def test_actual_damage_and_topology_api(real):
         assert math.isclose(d0['summary']['optimization_cost'],d1['summary']['optimization_cost'])
         assert c.post('/api/v1/route/plan',json={**req,'damage_segment_factors':{str(sid):0}}).status_code==400
         assert c.post('/api/v1/route/plan',json={**req,'damage_segment_factors':{str(sid):1.1}}).status_code==400
+
+
+def test_invalid_scenarios_are_rejected_without_mutation(real):
+    req=sample_route(real)
+    with TestClient(create_app(dataset=real)) as c:
+        baseline=c.post('/api/v1/route/plan',json=req).json()['data'];assert baseline['reachable']
+        e=real.graphs['drive'].edges_by_id[baseline['summary']['edge_ids'][0]]
+        l,b,r,t=real.cfg['buffer'];x,y=(l+r)/2,(b+t)/2;delta=.0001
+        bow={'type':'Polygon','coordinates':[[[x-delta,y-delta],[x+delta,y+delta],[x-delta,y+delta],[x+delta,y-delta],[x-delta,y-delta]]]}
+        outside={'type':'Polygon','coordinates':[[[0.,0.],[.1,0.],[.1,.1],[0.,0.]]]}
+        for params in ({'blocked_segment_ids':[-99]}, {'blocked_edge_ids':[-99]}, {'damage_segment_factors':{'-99':.5}}, {'damage_factors':{str(e.edge_id):1.01}}, {'avoid_polygons':[bow]}, {'avoid_polygons':[outside]}, {'avoid_polygons':[{'type':'Point','coordinates':[x,y]}]}):
+            response=c.post('/api/v1/route/plan',json={**req,**params});assert response.status_code==400,response.text;assert response.json()['code']==4003
+        assert c.post('/api/v1/service-area/isochrone',json={'facility_id':999999,'thresholds_sec':[5]}).status_code==400
+        assert c.post('/api/v1/service-area/isochrone',json={'center':req['origin'],'thresholds_sec':[]}).status_code==422
+        assert c.post('/api/v1/siting/mclp',json={'k':2,'service_threshold_sec':300,'candidate_ids':[-99]}).status_code==400
+        assert c.post('/api/v1/scenario/compare',json={'route_request':{**req,'blocked_segment_ids':[e.segment_id]}}).status_code==422
+        assert c.post('/api/v1/route/plan',json=req).json()['data']['summary']['edge_ids']==baseline['summary']['edge_ids']
+
+
+def test_parallel_real_request_isolation(real):
+    from concurrent.futures import ThreadPoolExecutor
+    import math
+    req=sample_route(real)
+    with TestClient(create_app(dataset=real)) as c:
+        baseline=c.post('/api/v1/route/plan',json=req).json()['data'];assert baseline['reachable']
+        graph=real.graphs['drive'];edge=graph.edges_by_id[baseline['summary']['edge_ids'][0]]
+        cases=[{}, {'blocked_segment_ids':[edge.segment_id]}, {'damage_segment_factors':{str(edge.segment_id):.4}}]
+        expected=[c.post('/api/v1/route/plan',json={**req,**z}).json()['data'] for z in cases]
+        def call(i):
+            response=c.post('/api/v1/route/plan',json={**req,**cases[i%3]});assert response.status_code==200;return response.json()['data']
+        with ThreadPoolExecutor(max_workers=6) as pool:actual=list(pool.map(call,range(18)))
+        for j,value in enumerate(actual):
+            desired=expected[j%3];assert value['scenario_version']==desired['scenario_version'];assert value['reachable']==desired['reachable'];assert value['summary']['edge_ids']==desired['summary']['edge_ids']
+            if value['reachable']:assert math.isclose(value['summary']['network_time_s'],desired['summary']['network_time_s'],abs_tol=1e-8)
+        assert c.post('/api/v1/route/plan',json=req).json()['data']['scenario_version']==baseline['scenario_version']
+
+
+def test_historical_report_reference_isolated(real):
+    with TestClient(create_app(dataset=real)) as c:
+        meta=c.get('/api/v1/network/meta').json()['data']['historical_reference']
+        if not meta['available']:
+            # Historical overlay is optional in the authorized baseline pack.
+            assert meta['report_count']==0 and not meta['features']['features'];return
+        assert meta['report_count']==3 and meta['displayable_count']==1 and meta['coarse_hidden_count']==2
+        assert meta['accuracy_distribution']=={'50km':1,'25km':1,'1km':1}
+        assert meta['features']['features'][0]['properties']['uncertainty_m']==1000
+        assert all(f['properties']['status']=='historical_reference_only' for f in meta['features']['features'])
+        assert 'source_link' not in meta['features']['features'][0]['properties']

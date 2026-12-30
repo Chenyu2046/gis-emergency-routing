@@ -1,0 +1,2 @@
+21 passed, 9 skipped, 2 warnings in 2.16s
+All nine skips require authorized private data; separate full private suite 30/30 passed.

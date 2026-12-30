@@ -1,0 +1,313 @@
+{
+  "model": "teaching simulation; real OSM/WorldPop geographic identifiers removed",
+  "population_denominator": 464947.5310048092,
+  "candidate_count": 37,
+  "coverage_grid": [
+    {
+      "threshold_min": 5,
+      "k": 1,
+      "coverage_rate_pct": 0.39719776136937873,
+      "covered_population": 1846.7611846933
+    },
+    {
+      "threshold_min": 5,
+      "k": 2,
+      "coverage_rate_pct": 0.7880873648885985,
+      "covered_population": 3664.1927452104
+    },
+    {
+      "threshold_min": 5,
+      "k": 3,
+      "coverage_rate_pct": 1.121594172579327,
+      "covered_population": 5214.8244133013995
+    },
+    {
+      "threshold_min": 5,
+      "k": 4,
+      "coverage_rate_pct": 1.4481203844114523,
+      "covered_population": 6732.9999732984
+    },
+    {
+      "threshold_min": 5,
+      "k": 5,
+      "coverage_rate_pct": 1.7428242382579044,
+      "covered_population": 8103.2182655335
+    },
+    {
+      "threshold_min": 5,
+      "k": 6,
+      "coverage_rate_pct": 2.02882092695359,
+      "covered_population": 9432.9528083796
+    },
+    {
+      "threshold_min": 10,
+      "k": 1,
+      "coverage_rate_pct": 2.813878442501542,
+      "covered_population": 13083.0583438875
+    },
+    {
+      "threshold_min": 10,
+      "k": 2,
+      "coverage_rate_pct": 5.309137314987522,
+      "covered_population": 24684.7028636895
+    },
+    {
+      "threshold_min": 10,
+      "k": 3,
+      "coverage_rate_pct": 7.269676972088221,
+      "covered_population": 33800.18359374936
+    },
+    {
+      "threshold_min": 10,
+      "k": 4,
+      "coverage_rate_pct": 8.666614376277346,
+      "covered_population": 40295.20956420936
+    },
+    {
+      "threshold_min": 10,
+      "k": 5,
+      "coverage_rate_pct": 9.919175766335425,
+      "covered_population": 46118.96282160392
+    },
+    {
+      "threshold_min": 10,
+      "k": 6,
+      "coverage_rate_pct": 11.130047173208593,
+      "covered_population": 51748.87953150392
+    },
+    {
+      "threshold_min": 15,
+      "k": 1,
+      "coverage_rate_pct": 6.960716524465456,
+      "covered_population": 32363.6796207459
+    },
+    {
+      "threshold_min": 15,
+      "k": 2,
+      "coverage_rate_pct": 12.718645907607655,
+      "covered_population": 59135.030124666
+    },
+    {
+      "threshold_min": 15,
+      "k": 3,
+      "coverage_rate_pct": 16.599748207613832,
+      "covered_population": 77180.11944431557
+    },
+    {
+      "threshold_min": 15,
+      "k": 4,
+      "coverage_rate_pct": 19.774577594465335,
+      "covered_population": 91941.41029209677
+    },
+    {
+      "threshold_min": 15,
+      "k": 5,
+      "coverage_rate_pct": 22.31384830019718,
+      "covered_population": 103747.68674392537
+    },
+    {
+      "threshold_min": 15,
+      "k": 6,
+      "coverage_rate_pct": 24.49688567364522,
+      "covered_population": 113897.66511268428
+    },
+    {
+      "threshold_min": 20,
+      "k": 1,
+      "coverage_rate_pct": 12.771806649800954,
+      "covered_population": 59382.19968295757
+    },
+    {
+      "threshold_min": 20,
+      "k": 2,
+      "coverage_rate_pct": 21.981469358428086,
+      "covered_population": 102202.29906059007
+    },
+    {
+      "threshold_min": 20,
+      "k": 3,
+      "coverage_rate_pct": 26.951626064841562,
+      "covered_population": 125310.91995412947
+    },
+    {
+      "threshold_min": 20,
+      "k": 4,
+      "coverage_rate_pct": 31.216627130235732,
+      "covered_population": 145140.93710500846
+    },
+    {
+      "threshold_min": 20,
+      "k": 5,
+      "coverage_rate_pct": 35.32417400468993,
+      "covered_population": 164238.87488264847
+    },
+    {
+      "threshold_min": 20,
+      "k": 6,
+      "coverage_rate_pct": 39.36898716955452,
+      "covered_population": 183045.13382644384
+    }
+  ],
+  "exhaustive_checks": [
+    {
+      "threshold_min": 5,
+      "k": 1,
+      "combinations": 37,
+      "greedy_population": 1846.7611846933,
+      "exact_population": 1846.7611846933,
+      "greedy_coverage_pct": 0.39719776136937873,
+      "exact_coverage_pct": 0.39719776136937873,
+      "gap_pp": 0.0,
+      "ratio_pct": 100.0,
+      "exact_elapsed_ms": 0.09966100014935364
+    },
+    {
+      "threshold_min": 5,
+      "k": 2,
+      "combinations": 666,
+      "greedy_population": 3664.1927452104,
+      "exact_population": 3664.1927452104,
+      "greedy_coverage_pct": 0.7880873648885985,
+      "exact_coverage_pct": 0.7880873648885985,
+      "gap_pp": 0.0,
+      "ratio_pct": 100.0,
+      "exact_elapsed_ms": 1.891307000278175
+    },
+    {
+      "threshold_min": 5,
+      "k": 3,
+      "combinations": 7770,
+      "greedy_population": 5214.8244133013995,
+      "exact_population": 5214.8244133013995,
+      "greedy_coverage_pct": 1.121594172579327,
+      "exact_coverage_pct": 1.121594172579327,
+      "gap_pp": 0.0,
+      "ratio_pct": 100.0,
+      "exact_elapsed_ms": 42.22852899965801
+    },
+    {
+      "threshold_min": 10,
+      "k": 1,
+      "combinations": 37,
+      "greedy_population": 13083.0583438875,
+      "exact_population": 13083.0583438875,
+      "greedy_coverage_pct": 2.813878442501542,
+      "exact_coverage_pct": 2.813878442501542,
+      "gap_pp": 0.0,
+      "ratio_pct": 99.99999999999999,
+      "exact_elapsed_ms": 0.23217199986902415
+    },
+    {
+      "threshold_min": 10,
+      "k": 2,
+      "combinations": 666,
+      "greedy_population": 24684.7028636895,
+      "exact_population": 24684.7028636895,
+      "greedy_coverage_pct": 5.309137314987522,
+      "exact_coverage_pct": 5.309137314987522,
+      "gap_pp": 0.0,
+      "ratio_pct": 100.0,
+      "exact_elapsed_ms": 9.54371700026968
+    },
+    {
+      "threshold_min": 10,
+      "k": 3,
+      "combinations": 7770,
+      "greedy_population": 33800.18359374936,
+      "exact_population": 33800.18359374936,
+      "greedy_coverage_pct": 7.269676972088221,
+      "exact_coverage_pct": 7.269676972088221,
+      "gap_pp": 0.0,
+      "ratio_pct": 100.0,
+      "exact_elapsed_ms": 167.6753470001131
+    },
+    {
+      "threshold_min": 15,
+      "k": 1,
+      "combinations": 37,
+      "greedy_population": 32363.6796207459,
+      "exact_population": 32363.6796207459,
+      "greedy_coverage_pct": 6.960716524465456,
+      "exact_coverage_pct": 6.960716524465456,
+      "gap_pp": 0.0,
+      "ratio_pct": 100.0,
+      "exact_elapsed_ms": 0.7147729997996066
+    },
+    {
+      "threshold_min": 15,
+      "k": 2,
+      "combinations": 666,
+      "greedy_population": 59135.030124666,
+      "exact_population": 59135.030124666,
+      "greedy_coverage_pct": 12.718645907607655,
+      "exact_coverage_pct": 12.718645907607655,
+      "gap_pp": 0.0,
+      "ratio_pct": 100.0,
+      "exact_elapsed_ms": 26.00029799987169
+    },
+    {
+      "threshold_min": 15,
+      "k": 3,
+      "combinations": 7770,
+      "greedy_population": 77180.11944431557,
+      "exact_population": 77180.11944431557,
+      "greedy_coverage_pct": 16.599748207613832,
+      "exact_coverage_pct": 16.599748207613832,
+      "gap_pp": 0.0,
+      "ratio_pct": 100.0,
+      "exact_elapsed_ms": 475.5203130002883
+    }
+  ],
+  "damage_sweep": [
+    {
+      "factor": 1,
+      "closed": false,
+      "reachable": true,
+      "time_s": 561.6327644988661,
+      "distance_m": 6582.722579013744,
+      "both_algorithms_consistent": true
+    },
+    {
+      "factor": 0.75,
+      "closed": false,
+      "reachable": true,
+      "time_s": 561.7842369126745,
+      "distance_m": 6582.722579013744,
+      "both_algorithms_consistent": true
+    },
+    {
+      "factor": 0.5,
+      "closed": false,
+      "reachable": true,
+      "time_s": 562.0871817402915,
+      "distance_m": 6582.722579013744,
+      "both_algorithms_consistent": true
+    },
+    {
+      "factor": 0.25,
+      "closed": false,
+      "reachable": true,
+      "time_s": 562.9960162231424,
+      "distance_m": 6582.722579013744,
+      "both_algorithms_consistent": true
+    },
+    {
+      "factor": 0.1,
+      "closed": false,
+      "reachable": true,
+      "time_s": 565.7225196716953,
+      "distance_m": 6582.722579013744,
+      "both_algorithms_consistent": true
+    },
+    {
+      "factor": 0,
+      "closed": true,
+      "reachable": true,
+      "time_s": 651.6625330678356,
+      "distance_m": 6839.102188141341,
+      "both_algorithms_consistent": true
+    }
+  ],
+  "database_sha256": "117b132866f88d29255f7593661a05b225edae0bec975d92d55641848b6585a7",
+  "generated_utc": "2026-12-30T16:30:37Z"
+}
